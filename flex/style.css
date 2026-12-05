@@ -1,0 +1,145 @@
+/* ---------- Cajas de aviso ---------- */
+.callout,
+.aviso,
+.clave {
+  padding: 0.55rem 1rem;
+  border-radius: 0.35rem;
+  border-left: 4px solid;
+}
+.callout p, .aviso p, .clave p { margin: 0.2rem 0; }
+
+/* idea / consejo */
+.callout {
+  border-color: #facc15;
+  background: #fefce8;
+}
+/* error típico / cuidado */
+.aviso {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+/* concepto importante */
+.clave {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+/* ---------- Etiqueta de parte ---------- */
+.parte {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* ---------- Código ---------- */
+/* Tamaño de letra del código más pequeño para ficheros largos */
+.code-sm { --slidev-code-font-size: 0.68rem; --slidev-code-line-height: 1.38; }
+.code-xs { --slidev-code-font-size: 0.6rem; --slidev-code-line-height: 1.32; }
+
+/* ---------- Secciones del fichero .l ---------- */
+.seccion {
+  border: 2px solid var(--c);
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  background: color-mix(in srgb, var(--c) 8%, white);
+}
+.seccion-t {
+  font-weight: 700;
+  color: var(--c);
+  font-size: 0.9rem;
+}
+.seccion p { margin: 0.15rem 0; font-size: 0.85rem; }
+.sep {
+  font-family: 'Fira Code', ui-monospace, monospace;
+  font-weight: 700;
+  color: #64748b;
+  text-align: center;
+  margin: 0.15rem 0;
+}
+
+/* ---------- Tablas ---------- */
+.tabla-compacta th,
+.tabla-compacta td {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+.tabla-compacta { font-size: 0.85rem; }
+
+/* ---------- Pasos numerados ---------- */
+.paso {
+  display: grid;
+  grid-template-columns: 1.8rem 1fr;
+  gap: 0.6rem;
+  align-items: start;
+}
+.paso-n {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: #0f172a;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.paso p { margin: 0; }
+
+/* ---------- Enunciados de ejercicios ---------- */
+.enunciado {
+  border: 2px solid #6366f1;
+  border-radius: 0.6rem;
+  padding: 0.7rem 1.1rem;
+  background: #eef2ff;
+}
+.enunciado p { margin: 0.3rem 0; }
+
+.mini { font-size: 0.8rem; }
+.gris { color: #64748b; }
+
+/* ---------- Ajustes generales ---------- */
+/* Sin ligaduras: en flex ">=" tiene que verse como ">=", no como "≥" */
+code, pre, .slidev-code, .tokens, .flujo {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+/* Que una expresión regular en línea no se parta a la mitad */
+:not(pre) > code { white-space: nowrap; }
+/* El párrafo que sigue al título es texto normal, no un subtítulo apagado */
+.slidev-layout h1 + p { opacity: 0.85 !important; }
+/* Diapositivas pensadas para estudiar: algo más de texto por diapositiva */
+.slidev-layout { font-size: 1rem !important; }
+.slidev-layout li { line-height: 1.6; }
+.slidev-layout h3 { margin-top: 0.4rem; margin-bottom: 0.3rem; }
+/* Tablas más compactas en todas las diapositivas */
+.slidev-layout th,
+.slidev-layout td {
+  padding: 0.3rem 0.6rem;
+}
+.slidev-layout table { font-size: 0.92em; }
+
+/* ---------- Tarjetas con ejemplo (entrada / salida) ---------- */
+.tarjeta {
+  border-top: 4px solid var(--c);
+  border-radius: 0.5rem;
+  background: #f8fafc;
+  padding: 0.6rem 1rem 0.4rem;
+  font-size: 0.9rem;
+}
+.tarjeta-t { font-weight: 700; color: var(--c); margin-bottom: 0.3rem; }
+.tarjeta p { margin: 0.3rem 0; }
+.es {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 0.8rem;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+.es span { white-space: nowrap; }

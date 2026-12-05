@@ -1,0 +1,1806 @@
+% !LW recipe = pstricks
+% \documentclass[dvips,handout]{beamer}
+\documentclass[dvips]{beamer}
+
+% \usepackage{ucs}
+% \usepackage[utf8x]{inputenc}
+
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+
+\mode<presentation> {
+  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Warsaw}
+
+% \usecolortheme{seahorse}
+
+  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+
+
+\setbeamercolor{math text}{fg=green!50!black}
+\setbeamercolor{normal text in math text}{parent=math text}
+
+\usepackage{colordvi}
+
+% \documentclass[ps,ic-bn,accumulate]{prosper}
+
+\usepackage{pstricks,pst-node,pst-text,pst-3d,pst-tree}
+%\usepackage{amsmath}
+\usepackage{mathptm}
+
+\usepackage{pifont}
+
+\usepackage{epsfig}
+\usepackage{fancybox}
+\usepackage{epic,eepic}
+
+\usepackage{pifont}
+% \usepackage[usenames]{color}
+\usepackage{multicol}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{colordvi}
+
+ \usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+% comandos
+
+\newcommand{\p}{^\prime}
+\newcommand{\tp}{\textbf{T}$^\prime$}
+
+
+\newcommand{\loopaut}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[bl]([angle=60,nodesep=10pt]#1){#2}}
+
+
+
+\newcommand{\loopautb}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[br]([angle=120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\lowloop}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tl]([angle=-60,nodesep=10pt]#1){#2}}
+
+\newcommand{\lowloopb}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tr]([angle=-120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\rigloop}[2]{
+\pscurve{->}([angle=30]#1)([angle=15,nodesep=15pt]#1)([angle=0,nodesep=18pt]#1)([angle=-15,nodesep=15pt]#1)([angle=-30]#1)
+\rput[tl]([angle=0,nodesep=20pt]#1){#2}}
+
+\newcommand{\pasabatras}[4]{
+\pscurve{->}([angle=225]#1)([angle=270,nodesep=15pt]#2)([angle=-45]#3)
+\rput[bl]([angle=270,nodesep=13pt]#2){#4}}
+
+\newcommand{\inicial}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=180,nodesep=5pt]#1)([angle=180]#1)}
+
+
+\newcommand{\iniciald}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=0,nodesep=5pt]#1)([angle=0]#1)}
+
+\newrgbcolor{lyellow}{1 1 0.7}\newrgbcolor{lgreen}{0.75 1 0.75}
+\newrgbcolor{verde}{0.1 0.5 0.0}
+\newrgbcolor{rojos}{0.7 0.2 0.2}
+\newrgbcolor{gris}{0.6 0.6 0.6}
+\newrgbcolor{naranja}{1.0 0.6 0.6}
+
+
+\newrgbcolor{grisclaro}{0.6 0.6 0.6}
+
+
+\newcommand{\pasaaltras}[4]{
+\pscurve{->}([angle=135]#1)([angle=90,nodesep=20pt]#2)([angle=45]#3)
+\rput[bl]([angle=90,nodesep=22pt]#2){#4}}
+
+
+\newcommand{\BF}[1]{{\bf  #1:}\hspace{1em}\ignorespaces}
+\newcommand{\SP}{\par\bigskip\noindent}
+\newcommand{\LINE}{\noindent\rule[0.0in]{3.7in}{0.5pt}\vspace{0.1cm}}
+
+
+\newrgbcolor{lred}{1 0.7 0.7}
+\newcommand{\heading}[1]{
+  \begin{center}
+    \large
+    \shadowbox{{\RoyalBlue{#1}}}
+  \end{center}
+  \vspace{1ex minus 1ex} }
+
+
+        % actually see the overlays.
+
+
+
+\input{macros.sty}
+
+
+\newenvironment{slide}[1]{\begin{frame}{#1}}{\end{frame}}
+
+\title{Tema 5: Autómatas con Pila}
+\author{Seraf\'{\i}n Moral}
+
+
+\institute{Universidad de Granada}
+
+\date{Noviembre, 2021}
+
+
+\usepackage{macrostalf}
+
+
+% comandos
+
+\newrgbcolor{verde}{0.0 0.5 0.0}\newrgbcolor{grisclaro}{.8 0.8 0.8}
+\newrgbcolor{lyellow}{1 1 0.7}\newrgbcolor{lgreen}{0.75 1 0.75}
+\newrgbcolor{celeste}{0.2 0.2 0.6}
+
+
+
+
+
+
+
+
+
+
+% From formac.tex
+\def\bsk{\bigskip}
+\def\msk{\medskip}
+\def\ssk{\smallskip}
+\def\pagebreak{\vfill\eject}
+\def\leftdisplay#1$${\leftline{\hskip 36pt$\displaystyle{#1}$}$$}
+
+% created 18/5/90
+\newcount\commenton
+\def\comment#1 \par{\ifnum\commenton=1
+    \medskip{\it [#1]}\medskip\fi}
+
+\def\myitem#1{\par\setbox1=\hbox{#1\enspace} \noindent
+\hangindent=\wd1 \hangafter=0 \llap{#1\enspace}\ignorespaces}
+
+
+
+% In the following, \medskip replaces \ssubsectionskip (bsk)
+\def\result#1\par{\medskip\leftline{\bf
+                  #1}\nobreak\noindent}
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{slide}{Contenido}
+
+\begin{itemize}
+\item Autómatas con Pila: definición.
+\item Criterios de aceptación.
+\item Autómatas con pila deterministas.
+\item Lenguajes independientes del contexto deterministas.
+\item Equivalencia de autómatas y gramáticas.
+
+
+\end{itemize}
+
+
+\end{slide}
+
+
+\begin{slide}{AUT\'OMATAS CON PILA}
+\vspace*{-2mm}
+
+ Un \Blue{aut\'omata con pila no determinista} (APND) es una septupla {\verde $(Q,A,B,\delta ,q_0 ,Z_0 ,F)$} en la que
+
+\begin{itemize}
+        \item {$\verde Q$} es un conjunto finito de estados
+        \item {$\verde A$} es un alfabeto de entrada
+        \item  {$\verde B$} es un alfabeto para la pila
+        \item {$\verde \delta$}  es la funci\'on de transici\'on
+       \verde{ \[     \delta :Q \times (A\cup \set{\epsilon})\times B \longrightarrow
+    \wp(Q\times B^* ) \]} \black\vspace*{-3mm}
+        \item  { $\verde q_0$}  es el estado inicial
+        \item {$\verde Z_0$}  es el s\'{\i}mbolo inicial de la pila
+         \item {$\verde F$} es el conjunto de estados finales
+\end{itemize}
+
+
+\end{slide}
+
+
+
+{
+\begin{slide}{Ejemplo}
+
+${\verde M = (\set{q_1 ,q_2 },\set{0,1,c},\set{R,B,G},\delta ,q_1,R,\emptyset )}$ donde
+
+
+\verde
+\begin{center}
+\begin{math}
+\begin{array}{ll}
+\only<-2>{\delta (q_1 ,0,R) = \set{(q_1 ,BR)}}%
+ \only<3|handout:0>{\bf\Red{\delta (q_1 ,0,R) = \set{(q_1 ,BR)}}}%
+\only<4-|handout:0>{{\delta (q_1 ,0,R) = \set{(q_1 ,BR)}}}%
+\quad\quad   &
+ \rnode{t2}{ \delta(q_1 ,1,R) = \set{(q_1 ,GR)}}\\
+\only<-5>{\delta (q_1 ,0,B) = \set{(q_1 ,BB)}}%
+\only<6|handout:0>{\bf\Red{\delta (q_1 ,0,B) = \set{(q_1 ,BB)}}}%
+\only<7-|handout:0>{\delta (q_1 ,0,B) = \set{(q_1 ,BB)}}%
+            &
+ \only<-3>{\delta (q_1 ,1,B) =\set{(q_1 ,GB)}}%
+\only<4|handout:0>{\bf\Red{\delta (q_1 ,1,B) =\set{(q_1 ,GB)}}}%
+\only<5-|handout:0>{\delta (q_1 ,1,B) =\set{(q_1 ,GB)}}\\
+ \only<-4>{\delta (q_1 ,0,G) = \set{(q_1 ,BG)}}%
+\only<5|handout:0>{\bf\Red{\delta (q_1 ,0,G) = \set{(q_1 ,BG)}}}%
+\only<6-|handout:0>{\delta (q_1 ,0,G) = \set{(q_1 ,BG)}}%
+  &
+     \delta(q_1 ,1,G) =\set{(q_1 ,GG)}\\
+ {\delta (q_1 ,c,R) = \set{(q_2 ,R)}}   &
+ \only<-6>{\delta (q_1 ,c,B) = \set{(q_2,B)}}%
+ \only<7|handout:0>{\bf\Red{\delta (q_1 ,c,B) = \set{(q_2,B)}}}%
+ \only<8-|handout:0>{\delta (q_1 ,c,B) = \set{(q_2,B)}}%
+\\
+ {\delta (q_1 ,c,G) = \set{(q_2 ,G)}}   &
+ \only<-7>{\delta (q_2 ,0,B) =\set{(q_2,\epsilon)}}%
+ \only<8|handout:0>{\bf\Red{\delta (q_2 ,0,B) =\set{(q_2,\epsilon)}}}%
+ \only<9|handout:0>{\bf\Red{\delta (q_2 ,0,B) =\set{(q_2,\epsilon)}}}%
+ \only<10|handout:0>{\delta (q_2 ,0,B) =\set{(q_2,\epsilon)}}%
+ \only<11|handout:0>{\bf\Red{\delta (q_2 ,0,B) =\set{(q_2,\epsilon)}}}%
+ \only<12-|handout:0>{\delta (q_2 ,0,B) =\set{(q_2,\epsilon)}}%
+\\
+ \only<-9>{\delta (q_2 ,1,G)= \set{(q_2 ,\epsilon)}}%
+ \only<10|handout:0>{\bf\Red{\delta (q_2 ,1,G)= \set{(q_2 ,\epsilon)}}}%
+ \only<11-|handout:0>{\delta (q_2 ,1,G)= \set{(q_2 ,\epsilon)}}%
+&
+ \only<-11>{\delta (q_2,\epsilon,R) = \set{(q_2 ,\epsilon)}}%
+ \only<12|handout:0>{\bf\Red{\delta (q_2,\epsilon,R) = \set{(q_2 ,\epsilon)}}}%
+ \only<13-|handout:0>{\delta (q_2,\epsilon,R) = \set{(q_2 ,\epsilon)}}%
+\\%
+ \end{array}
+\end{math}
+\end{center}
+
+
+\black
+\pspicture(0.8,0)(15,2)
+\only<2->{
+\psset{linewidth=2pt,linecolor=blue}
+\psline(0,0)(1,0)
+\psline(0,0)(0,3)
+\psline(1,0)(1,3)
+\psset{linewidth=1pt}
+\only<2>{\rput(0.5,0.4){R}}%
+\only<2>{\psframe(2,0)(2.8,0.8)}%
+\psframe(2.8,0)(3.6,0.8)
+\psframe(3.6,0)(4.4,0.8)
+\psframe(4.4,0)(5.2,0.8)
+\psframe(5.2,0)(6,0.8)
+\psframe(6,0)(6.8,0.8)
+\psframe(6.8,0)(7.6,0.8)
+\psframe(7.6,0)(8.4,0.8)
+\psframe(8.4,0)(9.2,0.8)
+\psframe(9.2,0)(10,0.8)
+\only<2>{\rput(2.4,0.4){0}}\rput(3.2,0.4){1}\rput(4,0.4){0}\rput(4.8,0.4){0}%
+\rput(5.6,0.4){c}
+\rput(6.4,0.4){0}\rput(7.2,0.4){0}\rput(8,0.4){1}\rput(8.8,0.4){0}
+\psframe[framearc=0.2](11,0)(12.5,1.5)%
+\only<2>{\rput(11.3,0.75){$q_1$}}%
+\only<-7>{\rput(12.2,0.75){$q_2$}}%
+}%
+\only<3>{
+\rput(0.5,0.4){\bf\Red{R}}%
+\psframe[linewidth=2pt,linecolor=red](2,0)(2.8,0.8)
+\rput(2.4,0.4){\bf\Red{0}}%
+}
+\only<3->{\only<-7>{\rput(11.3,0.75){\bf $\Red{q_1}$}}}%
+\only<4->{%
+\only<-11>{\rput(0.5,0.4){{R}}}%
+\only<4>{\rput(0.5,1.0){\bf\Red{B}}
+\psframe[linewidth=2pt,linecolor=red](2.8,0)(3.6,0.8)
+\rput(3.2,0.4){\bf\Red{1}}
+}%
+\psframe(2,0)(2.8,0.8)
+\rput(2.4,0.4){{0}}
+}%
+\only<5->{%
+\only<-10>{\rput(0.5,1.0){{B}}}%
+\only<5>{\rput(0.5,1.6){\bf\Red{G}}
+\psframe[linewidth=2pt,linecolor=red](3.6,0)(4.4,0.8)
+\rput(4,0.4){\bf\Red{0}}
+}%
+}%
+\only<6->{%
+\only<-9>{\rput(0.5,1.6){{G}}}%
+\only<6>{\rput(0.5,2.2){\bf\Red{B}}
+\psframe[linewidth=2pt,linecolor=red](4.4,0)(5.2,0.8)
+\rput(4.8,0.4){\bf\Red{0}}
+}%
+}%
+\only<7->{%
+\only<-8>{\rput(0.5,2.2){{B}}}%
+\only<7>{\rput(0.5,2.8){\bf\Red{B}}%
+\psframe[linewidth=2pt,linecolor=red](5.2,0)(6,0.8)%
+\rput(5.6,0.4){\bf\Red{c}}%
+}%
+}%
+\only<8->{%
+\rput(12.2,0.75){\bf$\Red{q_2}$}%
+\rput(11.3,0.75){{$q_1$}}%
+\only<8>{\rput(0.5,2.8){\bf\Red{B}}%
+\psframe[linewidth=2pt,linecolor=red](6,0)(6.8,0.8)%
+\rput(6.4,0.4){\bf\Red{0}}%
+}%
+}%
+\only<9>{\rput(0.5,2.2){\bf\Red{B}}%
+\psframe[linewidth=2pt,linecolor=red](6.8,0)(7.6,0.8)%
+\rput(7.2,0.4){\bf\Red{0}}%
+}%
+\only<10>{\rput(0.5,1.6){\bf\Red{G}}%
+\psframe[linewidth=2pt,linecolor=red](7.6,0)(8.4,0.8)%
+\rput(8,0.4){\bf\Red{1}}%
+}%
+\only<11>{\rput(0.5,1){\bf\Red{B}}%
+\psframe[linewidth=2pt,linecolor=red](8.4,0)(9.2,0.8)%
+\rput(8.8,0.4){\bf\Red{0}}%
+}%
+\only<12>{\rput(0.5,0.4){\bf\Red{R}}%
+\psframe[linewidth=2pt,linecolor=red](9.2,0)(10,0.8)%
+}%
+\only<13>{
+\psframe[linewidth=2pt,linecolor=red](9.2,0)(10,0.8)%
+}%
+\endpspicture
+
+
+
+
+\end{slide}
+}
+
+
+
+{
+ \begin{slide}{Lenguaje aceptado}
+
+
+\begin{block}{Descripción Instantánea}
+   Se llama \alert{{\bf descripci\'on instantánea}} o \Blue{{\bf configuraci\'on}} de un
+aut\'omata  con  pila  a  una tripleta
+       \[  \verde    (q,u,\alpha ) \in  Q\times A^* \times B^* \]
+\noindent
+en la que {\verde $q$} es el estado en el se encuentra el aut\'omata, {\verde $u$} es la parte de
+la  cadena de entrada que queda por leer y {\verde $\alpha$}  el contenido de la pila (el primer
+s\'{\i}mbolo  es  el tope de la pila).
+\end{block}
+
+
+\only<2>{
+
+\begin{block}{Paso de cálculo}
+Se dice  que  de  la  configuraci\'on  {\verde $(q,au,Z\alpha )$}
+ se  puede  llegar mediante un
+\alert{{\bf paso de c\'alculo}}  a  la configuraci\'on  {\verde $(p,u,\beta \alpha)$} y se escribe
+{\verde $(q,au,Z\alpha ) \vdash  (p,u,\beta \alpha)$} si y solo si
+{\verde $(p,\beta ) \in  \delta
+(q,a,Z)$}
+donde {\verde $a$} puede ser cualquier s\'{\i}mbolo de entrada o la cadena vac\'{\i}a.
+\end{block}
+}
+\end{slide}
+}
+
+{
+\begin{slide}{Lenguaje Aceptado}
+
+
+\begin{block}{Sucesión de Pasos de Cálculo}
+Si {\verde $C_1$}  y {\verde $C_2$}  son dos configuraciones, se dice que se puede llegar de
+{\verde $C_1$}  a {\verde $C_2$} mediante una \alert{{\bf sucesi\'on de pasos de c\'alculo}}  y se
+escribe {\verde $C_1  \stackrel{*}{\vdash}   C_2$}  si y solo si exite
+             una sucesi\'on de configuraciones {\verde $T_1,\ldots,T_n$} tales que
+    {\verde $C_1  = T_1  \vdash  T_2  \vdash \ldots \vdash  T_{n-1} \vdash  T_n  = C_2 $}
+\end{block}
+
+
+
+\only<2>{  
+
+
+\begin{block}{Configuración Inicial}
+Si {\verde $M$} es un APND y {\verde $u \in A$}  se llama \alert{{\bf configuraci\'on inicial}}
+correspondiente  a esta entrada a {\verde $(q_0 ,u,Z_0 )$} donde {\verde $q_0$}  es el estado
+inicial y {\verde $Z_0$}  el s\'{\i}mbolo inicial de  la pila.
+\end{block}
+}
+
+\end{slide}
+}
+\begin{slide}{Lenguaje Aceptado}
+
+
+ En el caso del aut\'omata con pila del ejemplo anterior tenemos
+
+    {\verde  \[ (q_1 ,011c110,R) \vdash  (q_1 ,11c110,BR) \vdash  (q_1 ,1c110,GBR) \vdash  \]
+    \[ (q_1 ,c110,GGBR)
+            \vdash  (q_2 ,110,GGBR) \vdash  (q_2 ,10,GBR) \vdash \]
+     \[ (q_2 ,0,BR) \vdash  (q_2 ,\epsilon,R) \vdash  (q_2 ,\epsilon,\epsilon)   \]
+}
+
+\end{slide}
+
+{
+\begin{slide}{Lenguaje Aceptado}
+
+
+
+   Existen dos criterios para determinar el lenguaje aceptado por un APND:
+\begin{itemize}[<+->]
+  \item[a)] Lenguaje aceptado por \alert{estados finales}
+        {\verde \[ L(M) = \set{w\in A^* \st (q_0 ,w,Z_0 ) \stackrel{*}{\vdash}
+    (p,\epsilon,\gamma),  p\in F, \gamma \in B^*} \]}
+  \item[b)] Lenguaje aceptado por \alert{pila vac\'{\i}a}
+     {\verde   \[ N(M) = \set{w\in A^* \st (q_0 ,w,Z_0 ) \stackrel{*}{\vdash}
+       (p,\epsilon,\epsilon),  p\in Q}     \]
+}
+\end{itemize}
+
+\end{slide}
+}
+
+
+
+
+
+\begin{slide}{Construir Aut\'omatas con pila que acepten los siguientes lenguajes}
+
+
+\begin{itemize}
+
+\item \mbox{}\hspace{-1mm}\verde $ L = \set{0^i1^i \st i \geq 0}$
+
+   \item \mbox{}\hspace{-1mm}\verde $ L = \set{0^i1^j \st i \geq j \geq 0}$
+
+\item \mbox{}\hspace{-1mm}\verde  $L = \set{u \in \set{0,1}^* \st u = u^{-1} }$
+
+\item Conjunto de palabras en las que la cantidad de {\verde 0} \black es igual que la cantidad de {\verde 1}.
+\item Conjunto de palabras en las que la cantidad de {\verde 0} \black  es menor o igual que la cantidad de {\verde 1}.
+\item Conjunto de palabras en las que la cantidad de {\verde 0} \black es el doble que la cantidad de {\verde 1}.
+\item \mbox{}\hspace{-1mm}\verde $L = \set{0^i1^j0^j1^i \st i,j \geq 0}$
+\end{itemize}
+
+\end{slide}
+
+
+{
+\begin{slide}{$ \White{L = \set{0^i1^i \st i \geq 0}}$}
+
+
+Por pila vac\'{\i}a. \only<2>{${\celeste M = (\set{q_1 ,q_2 },\set{0,1},\set{R,X},\delta
+,q_1,R,\emptyset )}$
+}
+
+\only<2>{\[
+\verde
+\begin{array}{ll}
+\delta(q_1,0,R) =\set{(q_1,XR)} & \delta(q_1,0,X) =\set{(q_1,XX)}\\
+\delta(q_1,\epsilon,R) =\set{(q_1,\epsilon)} &  \delta(q_1,1,X) =\set{(q_2,\epsilon)}\\
+\delta(q_2,1,X) =\set{(q_2,\epsilon)}     & \delta(q_2,\epsilon,R) =\set{(q_2,\epsilon)}
+\end{array}
+\]
+}
+\end{slide}
+}
+
+{
+\begin{slide}{$ \White{L = \set{0^i1^i \st i \geq 0}}$}
+
+
+Por estados finales. \only<2>{${\celeste M = (\set{q_1 ,q_2,q_3 },\set{0,1},\set{R,X},\delta
+,q_1,R,\set{q_3} )}$
+\[
+\verde
+\begin{array}{ll}
+\delta(q_1,0,R) =\set{(q_1,XR)} & \delta(q_1,0,X) =\set{(q_1,XX)}\\
+\delta(q_1,\epsilon,R) =\set{(q_3,\epsilon)} &  \delta(q_1,1,X) =\set{(q_2,\epsilon)}\\
+\delta(q_2,1,X) =\set{(q_2,\epsilon)}     & \delta(q_2,\epsilon,R) =\set{(q_3,\epsilon)}
+\end{array}
+\]
+}
+\end{slide}
+}
+
+
+{
+\begin{slide}{$ \White{L = \set{0^i1^j \st i \geq j \geq 0}}$}
+
+
+Por pila vac\'{\i}a. ${\celeste M = (\set{q_1 ,q_2 },\set{0,1},\set{R,X},\delta
+,q_1,R,\emptyset )}$
+
+\[ \verde
+\begin{array}{ll}
+\delta(q_1,0,R) =\set{(q_1,XR)} & \delta(q_1,0,X) =\set{(q_1,XX)}\\
+\delta(q_1,\epsilon,R) =\set{(q_2,\epsilon)} &  \delta(q_1,\epsilon,X) =\set{(q_2,X)}\\
+\delta(q_2,1,X) =\set{(q_2,\epsilon)}     & \delta(q_2,\epsilon,R) =\set{(q_2,\epsilon)}\\
+\only<2>{\delta(q_2,\epsilon,X) =\set{(q_2,\epsilon)}} &
+\end{array}
+\]
+
+\end{slide}
+}
+
+{
+\begin{slide}{$\White{L = \set{u \in \set{0,1}^* \st u = u^{-1} }}$}
+
+Por pila vac\'{\i}a:
+\only<1|handout:0>{Lenguaje ${\celeste \set{wcw^{-1} \st w \in \set{0,1}^*}}$}
+\[
+\verde
+\begin{array}{ll}
+\only<1|handout:0>{\delta (q_1 ,0,R) = \set{(q_1 ,BR)}}\only<2>{\delta (q_1 ,0,R) = \set{(q_1 ,BR),(q_2 ,R)}}%
+\quad\quad   &
+\only<1|handout:0>{ \delta(q_1 ,1,R) = \set{(q_1 ,GR)}}\only<2>{ \delta(q_1 ,1,R) = \set{(q_1 ,GR),(q_2 ,R)}}\\
+\only<1|handout:0>{\delta (q_1 ,0,B) = \set{(q_1 ,BB)}}\only<2>{\delta (q_1 ,0,B) = \set{(q_1 ,BB),(q_2 ,B)}}%
+            &
+  \only<1|handout:0>{\delta (q_1 ,1,B) =\set{(q_1 ,GB)}}\only<2>{\delta (q_1 ,1,B) =\set{(q_1 ,GB),(q_2 ,B)}}\\
+ \only<1|handout:0>{\delta (q_1 ,0,G) = \set{(q_1 ,BG)}}\only<2>{\delta (q_1 ,0,G) = \set{(q_1 ,BG),(q_2 ,G)}} &
+     \only<1|handout:0>{\delta(q_1 ,1,G) =\set{(q_1 ,GG)}}\only<2>{\delta(q_1 ,1,G) =\set{(q_1 ,GG),(q_2 ,G)}}\\
+ \only<1|handout:0>{\delta (q_1 ,c,R) = \set{(q_2 ,R)}}   &
+\only<1|handout:0>{\delta (q_1 ,c,B) = \set{(q_2,B)}}%
+\\
+ \only<1|handout:0>{\delta (q_1 ,c,G) = \set{(q_2 ,G)}}   &
+{\delta (q_2 ,0,B) =\set{(q_2,\epsilon)}}%
+\\
+ {\delta (q_2 ,1,G)= \set{(q_2 ,\epsilon)}}%
+&
+{\delta (q_2,\epsilon,R) = \set{(q_2 ,\epsilon)}}%
+\\%
+\only<2>{\delta (q_1,\epsilon,R) = \set{(q_2 ,R)}} &
+\only<2>{\delta (q_1,\epsilon,B) = \set{(q_2 ,B)}}\\
+\only<2>{\delta (q_1,\epsilon,G) = \set{(q_2 ,G)}}&\\
+\end{array}
+\]
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{cantidad de 0 $\White{=}$ cantidad de 1}
+Por pila vac\'{\i}a. \only<2>{${\celeste M = (\set{q_1},\set{0,1},\set{R,X,Y},\delta
+,q_1,R,\emptyset )}$
+\[
+\verde
+\begin{array}{ll}
+\delta(q_1,0,R) =\set{(q_1,XR)} & \delta(q_1,0,X) =\set{(q_1,XX)}\\
+\delta(q_1,1,R) =\set{(q_1,YR)} &  \delta(q_1,1,Y) =\set{(q_1,YY)}\\
+\delta(q_1,1,X) =\set{(q_1,\epsilon)}  & \delta(q_1,0,Y) =\set{(q_1,\epsilon)} \\
+\delta(q_1,\epsilon,R) =\set{(q_1,\epsilon)} &
+\end{array}
+\]
+}
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{cantidad de 0 $\White{=}$ cantidad de 1}
+Por pila vac\'{\i}a (opci\'on 2). ${\celeste M =
+(\set{q_1,q_2},\set{0,1},\set{R,X},\delta ,q_1,R,\emptyset )}$
+
+\only<2>{
+\[
+\verde
+\begin{array}{ll}
+\delta(q_1,0,R) =\set{(q_1,XR)} & \delta(q_1,0,X) =\set{(q_1,XX)}\\
+\delta(q_1,1,R) =\set{(q_2,XR)} &  \delta(q_2,1,X) =\set{(q_2,XX)}\\
+\delta(q_1,1,X) =\set{(q_1,\epsilon)}  & \delta(q_2,0,X) =\set{(q_2,\epsilon)} \\
+\delta(q_1,\epsilon,R) =\set{(q_1,\epsilon)} & \delta(q_2,\epsilon,R) =\set{(q_1,R)}
+\end{array}
+\]
+}
+
+\end{slide}
+}
+
+
+
+
+
+{
+\begin{slide}{cantidad de 0 $\White{\leq}$ cantidad de 1}
+Por pila vac\'{\i}a. ${\celeste M = (\set{q_1},\set{0,1},\set{R,X,Y},\delta
+,q_1,R,\emptyset )}$ \only<1|handout:0>{Cantidad de 0 = Cantidad de 1}
+\only<2>{Cantidad de 0 $\leq$ Cantidad de 1}
+
+\[
+\verde
+\begin{array}{ll}
+\delta(q_1,0,R) =\set{(q_1,XR)} & \delta(q_1,0,X) =\set{(q_1,XX)}\\
+\delta(q_1,1,R) =\set{(q_1,YR)} &  \delta(q_1,1,Y) =\set{(q_1,YY)}\\
+\delta(q_1,1,X) =\set{(q_1,\epsilon)}  & \delta(q_1,0,Y) =\set{(q_1,\epsilon)} \\
+\delta(q_1,\epsilon,R) =\set{(q_1,\epsilon)} &
+\only<2>{\delta(q_1,\epsilon,Y) =\set{(q_1,\epsilon)}}
+\end{array}
+\]
+
+
+\end{slide}
+}
+
+
+
+{
+\begin{slide}{cantidad de 0 $\White{=}$ doble cantidad de 1}
+Por pila vac\'{\i}a. ${\celeste M = (\set{q_1,q_2},\set{0,1},\set{R,X,Y},\delta
+,q_1,R,\emptyset )}$
+
+
+\[
+\verde
+\begin{array}{ll}
+\delta(q_1,0,R) =\set{(q_1,XR)} & \delta(q_1,0,X) =\set{(q_1,XX)}\\
+\delta(q_1,1,R) =\set{(q_1,YYR)} &  \delta(q_1,1,Y) =\set{(q_1,YYY)}\\
+ \delta(q_1,0,Y) =\set{(q_1,\epsilon)} & \delta(q_1,1,X) = \only<2>{\set{(q_2,\epsilon)}}\\
+ \only<2>{\delta(q_2,\epsilon,X) =  \set{(q_1,\epsilon)}} &
+\only<2>{\delta(q_2,\epsilon,R) =  \set{(q_1,YR)}}\\
+\delta(q_1,\epsilon,R) =\set{(q_1,\epsilon)}
+\end{array}
+\]
+
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{$\White{L = \set{0^i1^j0^j1^i \st i,j \geq 0}}$}
+
+\only<2>{
+Por estados finales. ${\celeste M = (\set{q_1,q_2,q_3,q_5,q_5},\set{0,1},\set{R,X,Y},\delta
+,q_1,R,\set{q_5} )}$
+\[
+\verde
+\begin{array}{lll}
+\delta(q_1,0,R) = \set{(q_1,XR)} &
+\delta(q_1,0,X) = \set{(q_1,XX)} \\
+\delta(q_1,\epsilon,R) = \set{(q_2,R)} &
+\delta(q_1,\epsilon,X) = \set{(q_2,X)} \\
+\delta(q_2,1,R) = \set{(q_2,YR)} &
+\delta(q_2,1,X) = \set{(q_2,YX)} \\
+\delta(q_2,1,Y) = \set{(q_2,YY)} &
+\delta(q_2,\epsilon,Y) = \set{(q_3,Y)}\\
+\delta(q_2,\epsilon,X) = \set{(q_3,X)}&
+\delta(q_2,\epsilon,R) = \set{(q_3,R)} \\
+\delta(q_3,0,Y) = \set{(q_3,\epsilon)} &
+\delta(q_3,\epsilon,X) = \set{(q_4,X)}\\
+\delta(q_3,\epsilon,R) = \set{(q_4,R)} &
+\delta(q_4,1,X) = \set{(q_4,\epsilon)} \\
+\delta(q_4,\epsilon,R) = \set{(q_5,R)} &
+\end{array}
+\]
+}
+
+
+\end{slide}
+}
+
+
+\begin{frame}{Criterios de Aceptación}
+\scriptsize
+ \begin{itemize}
+  \item Está claro que los lenguajes aceptados por un autómata por el criterio de estados finales y el criterio de pila vacía serán, en general, distintos, aunque puede haber casos particulares en los que coincidan.
+  \item Sin embargo, los dos criterios son equivalentes en relación con la clase de lenguajes que definen: la clase de lenguajes aceptados por un autómata con pila por el criterio de estados finales coincide con la clase de lenguajes aceptados por un autómata con pila por el criterio de pila vacía.
+  Se puede enunciar el siguiente teorema:
+
+  \small
+  \begin{block}{Teorema}
+  \begin{itemize}
+   \item[a)] Si $L$ es el lenguaje aceptado por un autómata con pila $M = (Q,A,B,\delta,q_0,Z_0,F)$ por el criterio de pila vacía, entonces existe un autómata con pila $M_f$ que acepta el mismo lenguaje $L$ por el criterio de estados finales.
+   \item[b)] Si $L$ es el lenguaje aceptado por un autómata con pila $M = (Q,A,B,\delta,q_0,Z_0,F)$ por el criterio de estados finales, entonces existe un autómata con pila $M_n$ que acepta el mismo lenguaje $L$ por el criterio de pila vacía.
+
+
+   \end{itemize}
+  \end{block}
+
+ \end{itemize}
+
+
+
+
+\end{frame}
+
+
+
+
+{
+\begin{slide}{Pila vac\'{\i}a $\White{\rightarrow}$ Estados finales}
+
+\pspicture(12,10)
+
+\rput(10,6.6){\circlenode[doubleline=true]{final}{\verde $q_f$}}
+
+\only<2->{
+\rput(0.7,6.6){\pscirclebox{\verde $q_0^n$}}
+\psline(1.5,7.6)(1.5,6.1)(2.5,6.1)
+\psline(2.5,6.1)(2.5,7.6)
+\rput(2,6.4){\verde $Z_0^n$}
+\rput(1.6,6.8){\rnode{inicial}{\psellipse[linecolor=blue](1.9,1.1)}}
+\rput(1.6,5){Inicial}
+}
+
+\only<3->{
+\rput(5.7,8){\pscirclebox{\verde $q_0$}}
+\psline(6.5,9)(6.5,7.5)(7.5,7.5)
+\psline(7.5,7.5)(7.5,9)
+\rput(7,7.8){\verde $Z_0^n$}
+\rput(7,8.4){\verde $Z_0$}
+\rput(6.6,8.2){\rnode{antinic}{\psellipse[linecolor=blue](1.9,1.1)}}
+\ncline[nodesep=1.7]{->}{inicial}{antinic}\Aput{\verde $\epsilon$}
+}
+
+\only<4->{
+\rput(5.7,4){\pscirclebox{\verde $q$}}
+\psline(6.5,5)(6.5,3.5)(7.5,3.5)
+\psline(7.5,3.5)(7.5,5)
+\rput(7,3.8){\verde $Z_0^n$}
+\rput(6.6,4.2){\rnode{pilavac}{\psellipse[linecolor=blue](1.9,1.1)}}
+\ncarc[nodesep=1.1,linestyle=dotted]{->}{antinic}{pilavac}\Bput{Aut. Original}
+}
+
+\only<5->{\ncline[nodesepA=1.2]{->}{pilavac}{final}\Bput{\verde $\epsilon$}}
+
+\endpspicture
+
+\end{slide}
+}
+
+
+
+
+
+\begin{slide}{Pila vac\'{\i}a $\White{\rightarrow}$ Estados finales}
+
+\vspace*{-3mm}
+{\bf \blue Construcci\'on de un aut\'omata $M_f$ que acepta por el criterio de estados
+finales el mismo lenguaje que $M$ por el criterio de pila vac\'{\i}a}
+
+
+
+ Si {\verde $M = (Q,A,B,\delta,q_0,Z_0,F)$}, entonces el aut\'omata
+{\verde $M_f$} se construye a partir de {\verde $M$} siguiendo los siguientes pasos:
+
+\begin{itemize}
+\item Se a\~naden dos estados nuevos, {\verde $q^n_0$} y {\verde $q_f$}. El estado inicial
+de {\verde $M_f$} ser\'a {\verde $q^n_0$} y {\verde $q_f$} ser\'a estado final de {\verde $M_f$}.
+\item Se a\~nade un nuevo s\'{\i}mbolo a {\verde $B$}: {\verde $Z^n_0$}. Este ser\'a el nuevo s\'{\i}mbolo
+inicial de la pila.
+\item Se mantienen todas las transiciones de {\verde $M$}, a\~nadi\'endose las
+siguientes:
+
+  \begin{itemize}
+     \item \mbox{}\hspace{-1mm}\verde $\delta(q^n_0,\epsilon,Z^n_0) = \set{(q_0,Z_0Z^n_0)}$
+     \item \mbox{}\hspace{-1mm}\verde $\delta(q,\epsilon,Z^n_0) = \set{(q_f,Z^n_0)}, \quad \forall q \in Q$
+   \end{itemize}
+\end{itemize}
+
+\end{slide}
+
+
+{
+\begin{slide}{ Estados finales $\White{\rightarrow}$ Pila vac\'{\i}a}
+
+\pspicture(12,9)
+
+\rput(9,6.6){\pscirclebox{\verde $q_s$}}
+
+\psline(9.8,7.6)(9.8,6.1)(10.8,6.1)
+\psline(10.8,6.1)(10.8,7.6)
+
+\rput{L}(10.3,6.4){\verde $\alpha$}
+
+\rput(9.9,6.8){\rnode{saca}{\psellipse[linecolor=blue](1.7,1.1)}}
+
+
+\only<2->{
+\rput(9,2){\pscirclebox{\verde $q_s$}}
+\psline(9.8,3)(9.8,1.5)(10.8,1.5)
+\psline(10.8,1.5)(10.8,3)
+\rput(9.9,2.2){\rnode{sacado}{\psellipse[linecolor=blue](1.7,1.1)}}
+\ncarc[linestyle=dotted,nodesep=1.1]{->}{saca}{sacado}\Aput{\verde $\epsilon$}
+}
+
+
+
+\only<3->{
+\rput(5.7,4){\pscirclebox[doubleline=true]{\verde $q$}}
+\psline(6.5,5)(6.5,3.5)(7.5,3.5)
+\psline(7.5,3.5)(7.5,5)
+\rput{L}(7,3.8){\verde $\alpha$}
+\rput(6.6,4.2){\rnode{final}{\psellipse[linecolor=blue](1.9,1.1)}}
+\ncline[nodesep=1.1]{->}{final}{saca}\Aput{\verde $\epsilon$}
+}
+
+
+\only<4->{
+\rput(5.7,8){\pscirclebox{\verde $q_0$}}
+\psline(6.5,9)(6.5,7.5)(7.5,7.5)
+\psline(7.5,7.5)(7.5,9)
+\only<5->{\rput(7,7.8){\verde $Z_0^n$}}
+\rput(7,8.4){\verde $Z_0$}
+\rput(6.6,8.2){\rnode{antinic}{\psellipse[linecolor=blue](1.9,1.1)}}
+\ncline[nodesep=1.1,linestyle=dotted]{->}{antinic}{final}\Bput{Aut. Original}
+}
+
+
+
+
+\only<5->{
+\rput(0.7,6.6){\pscirclebox{\verde $q_0^n$}}
+\psline(1.5,7.6)(1.5,6.1)(2.5,6.1)
+\psline(2.5,6.1)(2.5,7.6)
+\rput(2,6.4){\verde $Z_0^n$}
+\rput(1.6,6.8){\rnode{inicial}{\psellipse[linecolor=blue](1.9,1.1)}}
+\rput(1.6,5){Inicial}
+\ncline[nodesep=1.7]{->}{inicial}{antinic}\Aput{\verde $\epsilon$}
+}
+
+
+
+\endpspicture
+
+
+\end{slide}
+}
+
+
+\begin{slide}{Estados Finales $\White{\rightarrow}$ Pila Vac\'{\i}a}
+
+
+\Blue{{\bf Construcci\'on de  $M_n$ que acepta por el criterio de pila vac\'{\i}a  el
+mismo lenguaje que $M$ por el criterio de estados finales}}
+
+
+
+
+ Si {\verde $M = (Q,A,B,\delta,q_0,Z_0,F)$}, entonces el aut\'omata
+ {\verde $M_n$} se construye a partir de  {\verde $M$} siguiendo los siguientes pasos:
+
+\begin{itemize}
+\item Se a\~naden dos estados, {\verde $q^n_0$} y {\verde $q_s$}. El estado incial
+de {\verde $M_n$} es {\verde $q^n_0$}.
+\item Se a\~nade un nuevo s\'{\i}mbolo a {\verde $B$}: {\verde $Z^n_0$}. Este ser\'a el nuevo s\'{\i}mbolo
+inicial de la pila.
+\item Se mantienen  las transiciones de {\verde $M$} y se a\~naden:
+
+  \begin{itemize}
+     \item  \mbox{}\hspace{-1mm}\verde $\delta(q^n_0,\epsilon,Z^n_0) = \set{(q_0,Z_0Z^n_0)}$
+     \item  \mbox{}\hspace{-1mm}\verde $\delta(q,\epsilon,H) = \set{(q_s,H)}, \quad \forall q \in F, H \in B \cup \set{Z^n_0}$
+     \item  \mbox{}\hspace{-1mm}\verde $\delta(q_s,\epsilon,H) = \set{(q_s,\epsilon)}, \quad \forall H \in B \cup \set{Z^n_0}$
+
+   \end{itemize}
+\end{itemize}
+
+
+\end{slide}
+
+
+\begin{slide}{Aut\'omatas con Pila Deterministas}
+
+Un aut\'omata con pila {\verde $M = (Q,A,B,\delta,q_0,Z_0,F)$} se dice que es \alert{\bf determinista}
+si y solo si se cumplen las siguientes condiciones:
+
+\begin{enumerate}
+\item   $\delta(q,a,X)$  tiene a lo m\'as un elemento, para todo {\verde $q\in Q,\quad a\in A\cup
+\set{\epsilon}, \quad X\in B$}.
+
+\item Si \verde $\delta(q,a,X)$ \black es no vac\'io para alg\'un {\verde $a\in A$}\black, entonces
+{\verde $\delta(q,\epsilon,X)= \emptyset$}.
+
+\end{enumerate}
+
+Una condici\'on equivalente es que para cada configuraci\'on {\verde $C_1$} existe, a lo m\'as,
+una configuraci\'on {\verde $C_2$} tal que {\verde $C_1 \vdash C_2$} ({\celeste se puede llegar de {\verde $C_1$}
+\celeste a
+{\verde $C_2$} \celeste en un paso de c\'alculo}).
+
+
+
+
+\end{slide}
+
+\begin{slide}{Ejemplo}
+El aut\'omata que hab\'{\i}amos visto que aceptaba el lenguaje {\verde $\set{wcw^{-1} \st w\in{0,1}^*}$}
+era determinista.
+
+\[
+\verde
+\begin{array}{ll}
+{\delta (q_1 ,0,R) = \set{(q_1 ,BR)}}%
+\quad\quad   &
+{ \delta(q_1 ,1,R) = \set{(q_1 ,GR)}}\\
+{\delta (q_1 ,0,B) = \set{(q_1 ,BB)}}%
+            &
+  {\delta (q_1 ,1,B) =\set{(q_1 ,GB)}}\\
+ {\delta (q_1 ,0,G) = \set{(q_1 ,BG)}} &
+     \delta(q_1 ,1,G) =\set{(q_1 ,GG)}\\
+ {\delta (q_1 ,c,R) = \set{(q_2 ,R)}}   &
+{\delta (q_1 ,c,B) = \set{(q_2,B)}}%
+\\
+ {\delta (q_1 ,c,G) = \set{(q_2 ,G)}}   &
+{\delta (q_2 ,0,B) =\set{(q_2,\epsilon)}}%
+\\
+ {\delta (q_2 ,1,G)= \set{(q_2 ,\epsilon)}}%
+&
+{\delta (q_2,\epsilon,R) = \set{(q_2 ,\epsilon)}}%
+\end{array}
+\]
+
+\end{slide}
+
+{
+\begin{slide}{Lenguajes Ind. de Contexto Deterministas}
+
+\begin{block}{Definición}
+Un lenguaje independiente del contexto se dice que es \alert{\bf determinista} si y solo si
+es aceptado por un aut\'omata con pila determinista por el {\bf \blue criterio de estados
+finales}.
+\end{block}
+
+\only<2->{
+El lenguaje anterior es determinista pues puede aceptarse por estados finales por el aut\'omata
+{\celeste $M_f=(\set{q_1,q_2,q_3},\set{0,1},\set{R,G,B},\delta,q_1,R,\set{q_3})$} donde:}
+
+\only<2->{
+\verde
+$
+\begin{array}{ll}
+{\delta (q_1 ,0,R) = \set{(q_1 ,BR)}}%
+\quad\quad   &
+{ \delta(q_1 ,1,R) = \set{(q_1 ,GR)}}\\
+{\delta (q_1 ,0,B) = \set{(q_1 ,BB)}}%
+            &
+  {\delta (q_1 ,1,B) =\set{(q_1 ,GB)}}\\
+ {\delta (q_1 ,0,G) = \set{(q_1 ,BG)}} &
+     \delta(q_1 ,1,G) =\set{(q_1 ,GG)}\\
+ {\delta (q_1 ,c,R) = \set{(q_2 ,R)}}   &
+{\delta (q_1 ,c,B) = \set{(q_2,B)}}%
+\\
+ {\delta (q_1 ,c,G) = \set{(q_2 ,G)}}   &
+{\delta (q_2 ,0,B) =\set{(q_2,\epsilon)}}%
+\\
+ {\delta (q_2 ,1,G)= \set{(q_2 ,\epsilon)}}%
+&
+\only<2|handout:0>{\Red{\delta (q_2,\epsilon,R) = \set{(q_2 ,\epsilon)}}} %
+\only<3>{\Blue{\delta (q_2,\epsilon,R) = \set{(q_3 ,R)}}} %
+\end{array}
+$
+}
+\end{slide}
+}
+
+\begin{slide}{Determinismo: Criterios No Equivalentes}
+
+ \small
+
+Si un lenguaje {\verde $L$} aceptado por un aut\'omata con pila determinista por el criterio de
+pila vacía, entonces {\verde $L$} es aceptado por un aut\'omata con el criterio estados
+finales
+({\celeste la transformaci\'on que vimos anteriormente a\~nad\'{\i}a transiciones
+deterministas}).
+
+Pero la relaci\'on inversa no es cierta ({\em \celeste las transiciones de un estado final al estado
+que dejaba la pila vac\'{\i}a eran opcionales - no determistas}).
+
+
+\begin{block}{Definición}
+Un lenguaje {\verde $L$} tiene la \alert{propiedad prefijo}  si y solo si para cada palabra
+{\verde $x \in L$}, ning\'un prefijo de {\verde $x$} (distinto de {\verde $x$}) est\'a en {\verde $L$}.
+\end{block}
+
+\begin{block}{Teorema}
+Un lenguaje puede ser aceptado por un aut\'omata determinista
+por el criterio de  pila vac\'{\i}a si y solo si es aceptado por un aut\'omata determinista por el
+criterio de estados finales y tiene la propiedad prefijo
+\end{block}
+
+
+\end{slide}
+
+
+
+\begin{slide}{Ejemplo}
+   El aut\'omata que aceptaba por pila vac\'{\i}a el conjunto de las palabras con
+   la misma cantidad de 0 que de 1: {\celeste $M =
+   (\set{q_1},\set{0,1},\set{R,X,Y},\delta ,q_1,R,\emptyset )$}.
+
+
+\[
+\verde
+\begin{array}{ll}
+\Maroon{\delta(q_1,0,R) =\set{(q_1,XR)}} &\verde  \delta(q_1,0,X) =\set{(q_1,XX)}\\
+\Maroon{\delta(q_1,1,R) =\set{(q_1,YR)}} & \verde  \delta(q_1,1,Y) =\set{(q_1,YY)}\\
+\verde \delta(q_1,1,X) =\set{(q_1,\epsilon)}  & \verde \delta(q_1,0,Y) =\set{(q_1,\epsilon)} \\
+\Maroon{\delta(q_1,\epsilon,R) =\set{(q_1,\epsilon)}} &
+\end{array}
+\]
+
+\noindent
+no es determinista, ya que {\verde $\delta(q_1,\epsilon,R) \neq \emptyset$}
+y {\verde $\delta(q_1,0,R) =\set{(q_1,XR)} \neq \emptyset$}
+y {\verde $\delta(q_1,1,R) =\set{(q_1,YR)} \neq \emptyset$}.
+
+   \end{slide}
+
+{
+\begin{slide}{Ejemplo: Estados Finales}
+
+\begin{itemize}
+
+
+ \item   El aut\'omata no se puede transformar en uno determinista que acepte el
+   mismo lenguaje por el criterio de pila vac\'{\i}a ya que el lenguaje
+   no cumple la propiedad prefijo: la palabra {\verde $001110$}
+   est\'a en el lenguaje y su prefijo  {\verde $0011$} tambi\'en.
+
+\item Sin embargo el mismo lenguaje se puede aceptar por estados finales
+por el aut\'omata {\celeste $M =
+   (\set{q_1,q_2},\set{0,1},\set{R,X,Y},\delta ,q_1,R,\set{q_2} )$}.
+   \[
+   \verde
+\begin{array}{ll}
+\only<1|handout:0>{\Maroon{\delta(q_1,0,R) =\set{(q_1,XR)}}} & \verde \delta(q_1,0,X) =\set{(q_1,XX)}\\
+\only<1|handout:0>{\Maroon{\delta(q_1,1,R) =\set{(q_1,YR)}}} & \verde  \delta(q_1,1,Y) =\set{(q_1,YY)}\\
+\verde \delta(q_1,1,X) =\set{(q_1,\epsilon)}  & \verde \delta(q_1,0,Y) =\set{(q_1,\epsilon)} \\
+\only<1|handout:0>{\Maroon{\delta(q_1,\epsilon,R) =\set{(q_1,\epsilon)}}}
+\only<2>{\Blue{\delta(q_1,\epsilon,R) =\set{(q_2,R)}}}
+&\only<2>{\Blue{\delta(q_2,0,R) =\set{(q_1,XR)}}}\\
+\only<2>{\Blue{\delta(q_2,1,R) =\set{(q_1,YR)}}}&
+\end{array}
+\]
+
+Luego el lenguaje es independiente del contexto determinista.
+
+
+
+\end{itemize}
+
+   \end{slide}
+}
+
+{
+\begin{slide}{Lenguajes deterministas y pila vac\'{\i}a}
+
+   La distinci\'on entre los dos criterios aplicados a
+   lenguajes deterministas no es sustancial.
+
+   \begin{block}{Propiedad}
+   { Si un lenguaje {\verde $L$}  es determinista (aceptado por un
+   aut\'omata determinista por el criterio de estados finales) y no
+   cumple la propiedad prefijo una sencilla transformaci\'on lo
+   convertir\'{\i}a en un lenguaje con la propiedad prefijo y, por
+   tanto, aceptado por un aut\'omata determinista por el criterio de
+   pila vac\'{\i}a:}
+
+
+\only<2>{
+\blue Se a\~nade un nuevo s\'{\i}mbolo que no est\'e en el alfabeto y
+se pone este s\'{\i}mbolo al final de todas las palabras.
+Si {\verde $\$\not\in A$}, entonces consideramos
+{\verde $L\set{\$} = \set{u\$ \st u\in L}$}.}
+
+
+
+
+\end{block}
+
+\only<2>{\gray Es como a\~nadir un fin de palabra a todas las de {\verde $L$}
+}
+
+   \end{slide}
+
+}
+
+
+\begin{slide}{Lenguajes que no son deterministas}
+   Hay lenguajes independientes de contexto que no son
+   deterministas.
+
+   \begin{block}{Ejemplo}
+   El lenguaje
+   $L = \set{u \in \set{0,1}^* \st u = u^{-1} }$ puede
+   ser aceptado por el criterio de estados finales por el siguiente
+   aut\'omata:
+
+   \vspace{4mm}
+
+ {\small
+
+   $
+  \begin{array}{ll}
+{\delta (q_1 ,0,R) = \set{(q_1 ,BR),(q_2 ,R)}}%
+   &
+{ \delta(q_1 ,1,R) = \set{(q_1 ,GR),(q_2,R)}}\\
+{\delta (q_1 ,0,B) = \set{(q_1 ,BB),(q_2,B)}}&
+  {\delta (q_1 ,1,B) =\set{(q_1 ,GB),(q_2 ,G)}}\\
+ {\delta (q_1 ,0,G) = \set{(q_1 ,BG),(q_2 ,G)}} &
+     \delta(q_1 ,1,G) =\set{(q_1 ,GG),(q_2 ,G)}\\
+{\delta (q_1,\epsilon,R) = \set{(q_2 ,R)}} &
+{\delta (q_1,\epsilon,B) = \set{(q_2 ,B)}}\\
+{\delta (q_1,\epsilon,G) = \set{(q_2 ,G)}}&
+{\delta (q_2 ,0,B) =\set{(q_2,\epsilon)}}\\%
+ {\delta (q_2 ,1,G)= \set{(q_2 ,\epsilon)}}&
+{\delta (q_2,\epsilon,R) = \set{(q_3 ,R)}}\\
+\end{array}
+$}
+
+\end{block}
+
+\only<2>{\alert{
+El problema est\'a en conocer cuando
+cambiar de $q_1$ a $q_2$.}}
+
+\end{slide}
+
+
+
+
+\begin{slide}{Equivalencia de Aut\'omatas y Gram\'aticas}
+
+\begin{block}{Teorema}
+Dada una gram\'atica libre de contexto {\celeste $G=(V,T,P,S)$}
+existe un aut\'omata con pila {\celeste $M =
+(Q,A,B,\delta,q_0,Z_0,F)$} que acepta el mismo lenguaje que genera
+$G$, y {\celeste reciprocamente}, dado un aut\'omata con pila $M$
+existe una gram\'atica libre de contexto $G$ que genera el lenguaje
+que acepta $M$.
+\end{block}
+
+El aut\'omata no tiene por qu\'e ser determinista.
+
+ \end{slide}
+
+   \begin{slide}{Gram\'atica $\White{G}$ $\White{\rightarrow}$ Aut\'omata $\White{M}$}
+
+Dada la gram\'atica {\celeste $G=(V,T,P,S)$},
+los elementos del aut\'omata ser\'an:
+
+\vspace{2mm}
+
+\begin{minipage}{5cm}
+   \begin{itemize}
+\item $\verde Q = {\celeste \set{q}}$
+      \item $\verde A =  {\celeste T}$
+      \item $\verde B =  {\celeste V \cup T}$
+      \end{itemize}
+\end{minipage}
+\begin{minipage}{5cm}
+     \begin{itemize}
+  \item $\verde q_0 =  {\celeste q}$
+      \item $\verde Z_0 =  {\celeste S}$
+      \item $\verde F= {\celeste \emptyset}$
+        \end{itemize}
+\end{minipage}
+      \begin{itemize}
+     \item $\verde \delta$ viene determinado por la siguientes
+     relaciones
+     \verde
+\[
+\begin{array}{ll}\delta(q,\epsilon,B) = & {\celeste \set{(q,\alpha)
+\st B\rightarrow \alpha \in P}} \\
+ \delta(q,a,a) = & {\celeste \set{(q,\epsilon)}}
+ \end{array}
+ \]
+
+      \end{itemize}
+
+Acepta el mismo lenguaje por el criterio de pila vacía.
+
+
+
+\end{slide}
+
+{
+\begin{slide}{Ejemplo}
+
+
+
+\BF{Gram\'atica}
+
+{\verde $
+   \begin{array}{lll}
+      S \rightarrow aSb & S \rightarrow cSb & S \rightarrow a
+     \end{array}
+   $
+}
+
+
+   \only<2>{
+    \BF{Aut\'omata con Pila}
+      \[
+ {\verde   \begin{array}{ll}
+   \delta(q,\epsilon,S) = \set{(q,aSb), (q,cSb), (q,a)}
+   &  \delta(q,a,a)= \set{(q,\epsilon)} \\
+    \delta(q,b,b)= \set{(q,\epsilon)} &    \delta(q,c,c)=
+    \set{(q,\epsilon)}
+    \end{array}}
+    \]
+    }
+
+    \blue
+
+    \only<1-|handout:0>{
+  \only<3->{
+     \psframebox{
+     $S \Rightarrow aSb \Rightarrow  acSbb \Rightarrow acabb $}}
+
+\only<3->{   \pspicture(10,3)
+     \psline(0,0)(1,0)
+\psline(0,0)(0,2)
+\psline(1,0)(1,2)
+\only<3>{\rput(0.5,0.4){S}}%
+\only<4->{\only<-10>{\rput(0.5,0.4){b}}\only<-5>{\rput(0.5,0.9){S}}}%
+\only<4>{\rput(0.5,1.4){a}}%
+\only<6->{\only<-9>{\rput(0.5,0.9){b}}\only<-7>{\rput(0.5,1.4){S}}}%
+\only<6>{\rput(0.5,1.9){c}}%
+\only<8>{\rput(0.5,1.4){a}}%
+\psset{linewidth=2pt}
+\psframe(2,0)(2.8,0.8)\only<-5>{\rput(2.4,0.4){a}}%
+\only<5->{\rput(2.4,0.4){{\gray a}}}
+\psframe(2.8,0)(3.6,0.8)\only<-6>{\rput(3.2,0.4){c}}%
+\only<7->{\rput(3.2,0.4){{\gray c}}}%
+\psframe(3.6,0)(4.4,0.8)\only<-8>{\rput(4,0.4){a}}%
+\only<9->{\rput(4,0.4){{\gray a}}}%
+\psframe(4.4,0)(5.2,0.8)\only<-9>{\rput(4.8,0.4){b}}%
+\only<10->{\rput(4.8,0.4){{\gray b}}}%
+\psframe(5.2,0)(6,0.8)\only<-10>{\rput(5.6,0.4){b}}%
+\only<11->{\rput(5.6,0.4){{\gray b}}}%
+\psframe(6,0)(6.8,0.8)
+      \endpspicture
+   }
+}
+
+   \end{slide}
+}
+
+
+{
+\begin{slide}{Aut\'omata $\White{M}$ $\White{\rightarrow}$  Gram\'atica $\White{G}$ }
+
+
+
+Sea una autómata con pila {\verde   $M = (Q,A,B,\delta ,q_0 ,Z_0 ,\emptyset )$ que acepta el lenguaje $L$ por el criterio de pila vacía.
+}
+
+\vspace{0.5cm}
+
+
+La  gram\'atica   {\verde $G  =  (V,A,P,S)$}  que genera el mismo lenguaje $L$ se
+  construye a partir de variables {\verde $S$} y todas las variables
+  de la forma {\verde $ \mbox{[}q,X,p$]}, donde {\verde $q,p\in Q, \quad X\in B$}.
+
+ \begin{block}{Idea Básica}
+
+ {\em \gray La variable {\verde $\mbox{[}q,X,p\mbox{]}$} debe de
+  generar aquellas palabras que son capaces de poder leerse de forma completa  llevando el
+  aut\'omata con pila desde el estado {\verde $q$} al estado {\verde $p$}, quitando
+  a {\verde $X$} de la pila.}
+
+ \end{block}
+
+
+  \only<2>{
+  Despu\'es se a\~naden todas las producciones de la forma:
+{\verde \[ S \rightarrow \mbox{[}q_0,Z_0,p\mbox{]}, \quad p\in Q \]}
+  }
+
+  \end{slide}
+}
+
+{
+\begin{slide}{Producciones}
+
+   Si tenemos que {\verde  $(p,\epsilon) \in \delta(q,a,C)$} entonces
+   {\gray leyendo una {\verde $a$} el aut\'omata pasa de {\verde $p$} a {\verde $q$}
+   quitando {\verde $C$} de la pila}. Por tanto hay que a\~nadir:
+  \[ {\verde \mbox{[}q,C,p\mbox{]} \rightarrow a} \]
+    {\verde $a$} puede ser un s\'{\i}mbolo de {\verde $A$} o la cadena vac\'{\i}a.
+
+   \only<2->{
+Si tenemos que {\verde $(p,D) \in \delta(q,a,C)$}. Tenemos:
+    }
+    \pspicture(0.2,0)(11,4)
+   \only<2->{
+    \rput(0.7,3){\pscirclebox{$q$}}
+\psline(1.5,3.6)(1.5,2.1)(2.5,2.1)
+\psline(2.5,2.1)(2.5,3.6)
+\rput(2,2.4){$C$}
+\rput(1.6,2.8){\rnode{inicial}{\psellipse[linecolor=blue](1.5,1.1)}}
+  \rput(4.7,3){\pscirclebox{$p$}}
+\psline(5.5,3.6)(5.5,2.1)(6.5,2.1)
+\psline(6.5,2.1)(6.5,3.6)
+\rput(6,2.4){$D$}
+\rput(5.6,2.8){\rnode{segundo}{\psellipse[linecolor=blue](1.5,1.1)}}
+\ncarc[nodesep=1.5]{->}{inicial}{segundo}\Aput{$a$}
+}
+
+  \only<3->{\rput(9.7,3){\pscirclebox{$q_1$}}
+\psline(10.5,3.6)(10.5,2.1)(11.5,2.1)
+\psline(11.5,2.1)(11.5,3.6)
+\rput(10.6,2.8){\rnode{final}{\psellipse[linecolor=blue](1.5,1.1)}}
+\ncarc[nodesep=1.5,linecolor=red]{->}{segundo}{final}\Aput{$u_1$}\only<4->{\Bput{$\mbox{[}p,D,q_1\mbox{]}$}}
+}
+
+
+
+
+\endpspicture
+
+\only<4->{\vspace*{-1cm}Se a\~nade: \verde $\mbox{[}q,C,q_1\mbox{]}
+\rightarrow a\mbox{[}p,D,q_1\mbox{]}$}
+
+
+
+
+
+   \end{slide}
+}
+
+{
+\begin{slide}{Producciones}
+
+    Si tenemos que {\verde $(p,D_1D_2) \in \delta(q,a,C)$}
+   \vspace*{1cm}
+
+      \pspicture(0.9,-0.7cm)(11,4)
+
+    \only<2->{
+    \rput(0.7,3){\pscirclebox{$q$}}
+\psline(1.5,3.6)(1.5,2.1)(2.5,2.1)
+\psline(2.5,2.1)(2.5,3.6)
+\rput(2,2.4){$C$}
+\rput(1.6,2.8){\rnode{inicial}{\psellipse[linecolor=blue](1.5,1.1)}}
+  \rput(4.7,3){\pscirclebox{$p$}}
+\psline(5.5,3.6)(5.5,2.1)(6.5,2.1)
+\psline(6.5,2.1)(6.5,3.6)
+\rput(6,2.4){$D_2$}\rput(6,3){$D_1$}
+\rput(5.6,2.8){\rnode{segundo}{\psellipse[linecolor=blue](1.5,1.1)}}
+\ncarc[nodesep=1.5]{->}{inicial}{segundo}\Aput{$a$}
+}
+
+  \only<3->{\rput(9.7,3){\pscirclebox{$q_1$}}
+\psline(10.5,3.6)(10.5,2.1)(11.5,2.1)
+\psline(11.5,2.1)(11.5,3.6)
+\rput(11,2.4){$D_2$}
+\rput(10.6,2.8){\rnode{tercero}{\psellipse[linecolor=blue](1.5,1.1)}}
+\ncarc[nodesep=1.5,linecolor=red]{->}{segundo}{tercero}\Aput{$u_1$}{\Bput{$\mbox{[}p,D_1,q_1\mbox{]}$}}
+\rput(9.7,-1){\pscirclebox{$q_2$}}
+\psline(10.5,-0.4)(10.5,-1.9)(11.5,-1.9)
+\psline(11.5,-1.9)(11.5,-0.4)
+\rput(10.6,-1.2){\rnode{final}{\psellipse[linecolor=blue](1.5,1.1)}}
+\ncarc[nodesep=1.1,linecolor=red]{->}{tercero}{final}\Aput{$u_2$}{\Bput{$\mbox{[}q_1,D_2,q_2\mbox{]}$}}
+}
+
+
+\endpspicture
+
+   \only<4->{
+   Se a\~naden todas las producciones\\
+   de la forma\\
+   \verde $\mbox{[}q,C,q_2\mbox{]}
+\rightarrow a\mbox{[}p,D_1,q_1\mbox{]}\mbox{[}q_1,D_2,q_2\mbox{]}$}
+
+     \end{slide}
+     }
+
+     {
+     \begin{slide}{Producciones}
+       Si tenemos que {\verde $(p,D_1D_2D_3) \in \delta(q,a,C)$}
+
+
+    A\~nadimos todas las producciones de la forma:
+%
+\psset{linecolor=red}
+\vspace{0.5cm}
+  \[\mbox{[}q,C,
+  \rnode{q3i}{\Red{q_3}}
+  \mbox{]}%
+\rightarrow%
+a\mbox{[}p,D_1,
+\rnode{q1i}{\Red{q_1}}
+\mbox{]}\mbox{[}%
+\rnode{q1d}{\Red{q_1}}
+,D_2,
+\rnode{q2i}{\Red{q_2}}
+\mbox{]}%
+\mbox{[}
+\rnode{q2d}{\Red{q_2}}
+,D_3,
+\rnode{q3d}{\Red{q_3}}
+\mbox{]}%
+\]%
+\SpecialCoor
+\psline{<-}([angle=90,nodesep=5pt]q2d)([angle=90,nodesep=13pt]q2d)
+\psline{->}([angle=90,nodesep=13pt]q2d)([angle=90,nodesep=13pt]q2i)([angle=90,nodesep=5pt]q2i)
+\psline{<-}([angle=90,nodesep=5pt]q1d)([angle=90,nodesep=13pt]q1d)
+\psline{->}([angle=90,nodesep=13pt]q1d)([angle=90,nodesep=13pt]q1i)([angle=90,nodesep=5pt]q1i)
+\psline{<-}([angle=-90,nodesep=5pt]q3d)([angle=-90,nodesep=13pt]q3d)
+\psline{->}([angle=-90,nodesep=13pt]q3d)([angle=-90,nodesep=13pt]q3i)([angle=-90,nodesep=5pt]q3i)
+%\ncbar[angle=90,nodesep=3pt,arm=0.4]{q1i}{q1d}
+%\ncbar[angle=-90,nodesep=3pt,arm=0.4]{q3i}{q3d}
+\NormalCoor
+
+
+
+\only<2>{ Si {\verde $Q = \{r,s\}$}
+}
+
+\only<2>{
+$ \hspace*{-1cm}  \begin{array}{ll}
+     \mbox{[}q,C,
+  {\Red{r}}
+  \mbox{]}%
+\rightarrow%
+a\mbox{[}p,D_1,
+{\Red{r}}
+\mbox{]}\mbox{[}%
+{\Red{r}}
+,D_2,
+{\Red{r}}
+\mbox{]}%
+\mbox{[}
+{\Red{r}}
+,D_3,
+{\Red{r}}
+\mbox{]}, &
+  \mbox{[}q,C,
+  {\Red{s}}
+  \mbox{]}%
+\rightarrow%
+a\mbox{[}p,D_1,
+{\Red{r}}
+\mbox{]}\mbox{[}%
+{\Red{r}}
+,D_2,
+{\Red{r}}
+\mbox{]}%
+\mbox{[}
+{\Red{r}}
+,D_3,
+{\Red{s}}
+\mbox{]}
+\\
+     \mbox{[}q,C,
+  {\Red{r}}
+  \mbox{]}%
+\rightarrow%
+a\mbox{[}p,D_1,
+{\Red{r}}
+\mbox{]}\mbox{[}%
+{\Red{r}}
+,D_2,
+{\Red{s}}
+\mbox{]}%
+\mbox{[}
+{\Red{s}}
+,D_3,
+{\Red{r}}
+\mbox{]},  &
+\mbox{[}q,C,
+  {\Red{s}}
+  \mbox{]}%
+\rightarrow%
+a\mbox{[}p,D_1,
+{\Red{r}}
+\mbox{]}
+\mbox{[}%
+{\Red{r}}
+,D_2,
+{\Red{s}}
+\mbox{]}%
+\mbox{[}
+{\Red{s}}
+,D_3,
+{\Red{s}}
+\mbox{]}\\
+    \mbox{[}q,C,
+  {\Red{r}}
+  \mbox{]}%
+\rightarrow%
+a\mbox{[}p,D_1,
+{\Red{s}}
+\mbox{]}\mbox{[}%
+{\Red{s}}
+,D_2,
+{\Red{r}}
+\mbox{]}%
+\mbox{[}
+{\Red{r}}
+,D_3,
+{\Red{r}}
+\mbox{]},
+&
+    \mbox{[}q,C,
+  {\Red{s}}
+  \mbox{]}%
+\rightarrow%
+a\mbox{[}p,D_1,
+{\Red{s}}
+\mbox{]}\mbox{[}%
+{\Red{s}}
+,D_2,
+{\Red{r}}
+\mbox{]}%
+\mbox{[}
+{\Red{r}}
+,D_3,
+{\Red{s}}
+\mbox{]}
+\\
+    \mbox{[}q,C,
+  {\Red{r}}
+  \mbox{]}%
+\rightarrow%
+a\mbox{[}p,D_1,
+{\Red{s}}
+\mbox{]}\mbox{[}%
+{\Red{s}}
+,D_2,
+{\Red{s}}
+\mbox{]}%
+\mbox{[}
+{\Red{s}}
+,D_3,
+{\Red{r}}
+\mbox{]},%
+&
+    \mbox{[}q,C,
+  {\Red{s}}
+  \mbox{]}%
+\rightarrow%
+a\mbox{[}p,D_1,
+{\Red{s}}
+\mbox{]}\mbox{[}%
+{\Red{s}}
+,D_2,
+{\Red{s}}
+\mbox{]}%
+\mbox{[}
+{\Red{s}}
+,D_3,
+{\Red{s}}
+\mbox{]}%
+  \end{array}
+$%
+}
+
+
+
+\end{slide}
+
+}
+
+    \begin{slide}{Gramática (Variables y Producciones): Resumen}
+
+Si partimos del autómata con pila  {\verde $M = (Q,A,B,\delta ,q_0 ,Z_0 ,\emptyset )$},  $L  =  N(M)$.
+
+\vspace{0.5cm}
+
+
+La  gram\'atica  {\verde $G  =  (V,A,P,S)$} que genera el mismo lenguaje  se
+  construye de la siguiente forma:
+
+\begin{itemize}
+ \item[--]\BF{Variables ($\verde V$)}  {\verde $\mbox{[}q,C,p\mbox{]}$}, \verde $\quad p,q\in Q$  y $C\in
+ B$,\\ \black
+adem\'as
+de la variable {\verde $S$} que ser\'a  la variable inicial.
+
+ \item[--] \BF{Producciones ({\verde $P$})}
+    \begin{enumerate}
+      \item  ${\verde S \rightarrow \mbox{[}q_0 ,Z_0,q\mbox{]}}$   para cada {\verde $q\in Q$}.
+      \item  $ {\verde\mbox{[}q,C,q_m   \mbox{]} \rightarrow a\mbox{[}p ,D_1,q_1 \mbox{][}q_1 ,D_2 ,q_2
+      \mbox{]}\ldots\mbox{[}q_{m-1},D_m ,q_m  \mbox{]}}$
+
+ para cada {\verde $q_1,\ldots,q_m\in Q$}, si {\verde $(p ,D_1D_2...D_m ) \in  \delta (q,a,C)$},
+ donde {\verde $a$} puede ser {\verde $\epsilon$}.
+
+\noindent
+(si {\verde $m=0$}, entonces la producci\'on es  {\verde $\mbox{[}q,A,p\mbox{]} \rightarrow a$}).
+\end{enumerate}
+\end{itemize}
+
+
+
+
+
+
+
+
+
+
+
+
+       \end{slide}
+
+
+{
+\begin{slide}{Ejemplo}
+
+
+{\verde $M = (\set{q_0,q_1},\set{0,1},\set{X,Z },\delta ,q_0,Z_0,\emptyset )$},
+ donde
+
+\[
+\begin{array}{cc}
+\only<-2>{\delta(q_0,0,Z_0) =\set{(q_0,XZ_0)},}%
+\only<3-|handout:0>{\only<-4>{\Red{\delta(q_0,0,Z_0) =\set{(q_0,XZ_0)},}}}%
+\only<5-|handout:0>{\delta(q_0,0,Z_0) =\set{(q_0,XZ_0)},}%
+ &\only<-4>{\delta (q_1,1,X) = \set{(q_1,\epsilon)}}%
+ \only<5|handout:0>{\Red{\delta (q_1,1,X) = \set{(q_1,\epsilon)}}}
+\only<6-|handout:0>{\delta (q_1,1,X) = \set{(q_1,\epsilon)}}%
+ \\
+\only<-5>{\delta (q_0,0,X) = \set{(q_0,XX)},}%
+\only<6-|handout:0>{\only<-7>{\Red{\delta (q_0,0,X) = \set{(q_0,XX)},}}}%
+\only<8-|handout:0>{\delta (q_0,0,X) = \set{(q_0,XX)},}%
+&
+\only<-7>{\delta (q_1,\epsilon,X) = \set{(q_1,\epsilon)}}%
+\only<8|handout:0>{\Red{\delta (q_1,\epsilon,X) = \set{(q_1,\epsilon)}}}%
+\only<9-|handout:0>{\delta (q_1,\epsilon,X) = \set{(q_1,\epsilon)}}%
+\\
+\only<-8>{\delta (q_0,1,X) = \set{(q_1,\epsilon)},}%
+\only<9|handout:0>{\Red{\delta (q_0,1,X) = \set{(q_1,\epsilon)},}}%
+\only<10-|handout:0>{\delta (q_0,1,X) = \set{(q_1,\epsilon)},}%
+&
+\only<-9>{\delta (q_1,\epsilon,Z_0) = \set{(q_1,\epsilon)}}%
+\only<10|handout:0>{\delta (q_1,\epsilon,Z_0) = \set{(q_1,\epsilon)}}%
+\only<11-|handout:0>{\delta (q_1,\epsilon,Z_0) = \set{(q_1,\epsilon)}}%
+\end{array}
+\]
+\blue
+
+{
+\[
+\begin{array}{l}
+S \rightarrow \mbox{[}q_0,Z_0,q_0\mbox{]}, \quad
+S \rightarrow \mbox{[}q_0,Z_0,q_1\mbox{]}
+\end{array}
+\]}
+\only<3-|handout:0>{
+\only<-4|handout:0>{
+\[\begin{array}{l}
+ \mbox{} \mbox{[}q_0,Z_0,\onslide<4>{\Red{{q_0}}}\blue\mbox{]}  \rightarrow 0  \mbox{[}q_0,X,\onslide<4>{\Red{q_0}}\blue\mbox{]} \mbox{[}\onslide<4>{\Red{q_0}}\blue,Z_0,\onslide<4>{\Red{q_0}}\blue\mbox{]} \\
+ \mbox{} \mbox{[}q_0,Z_0,\onslide<4>{\Red{q_1}}\blue\mbox{]} \rightarrow 0 \mbox{[}q_0,X,\onslide<4>{\Red{q_0}}\blue\mbox{]} \mbox{[}\onslide<4>{\Red{q_0}}\blue,Z_0,\onslide<4>{\Red{q_1}}\blue\mbox{]} \\
+ \mbox{} \mbox{[}q_0,Z_0,\onslide<4>{\Red{q_0}}\blue\mbox{]} \rightarrow 0 \mbox{[}q_0,X,\onslide<4>{\Red{q_1}}\blue\mbox{]} \mbox{[}\onslide<4>{\Red{q_1}}\blue,Z_0,\onslide<4>{\Red{q_0}}\blue\mbox{]} \\
+\mbox{}  \mbox{[}q_0,Z_0,\onslide<4>{\Red{q_1}}\blue\mbox{]} \rightarrow 0 \mbox{[}q_0,X,\onslide<4>{\Red{q_1}}\blue\mbox{]} \mbox{[}\onslide<4>{\Red{q_1}}\blue,Z_0,\onslide<4>{\Red{q_1}}\blue\mbox{]} \\
+\end{array}
+\]
+}
+}
+
+\only<5|handout:0>{
+\[\begin{array}{l}
+\mbox{} \mbox{[}q_1,X,q_1\mbox{]} \rightarrow 1
+\end{array}
+\]
+}
+\only<6-|handout:0>{
+\only<-7|handout:0>{
+\[\begin{array}{l}
+ \mbox{} \mbox{[}q_0,X,\onslide<7>{\Red{q_0}}\blue\mbox{]}  \rightarrow 0  \mbox{[}q_0,X,\onslide<7>{\Red{q_0}}\blue\mbox{]} \mbox{[}\onslide<7>{\Red{q_0}}\blue,X,\onslide<7>{\Red{q_0}}\blue\mbox{]} \\
+ \mbox{} \mbox{[}q_0,X,\onslide<7>{\Red{q_1}}\blue\mbox{]} \rightarrow 0 \mbox{[}q_0,X,\onslide<7>{\Red{q_0}}\blue\mbox{]} \mbox{[}\onslide<7>{\Red{q_0}}\blue,X,\onslide<7>{\Red{q_1}}\blue\mbox{]} \\
+ \mbox{} \mbox{[}q_0,X,\onslide<7>{\Red{q_0}}\blue\mbox{]} \rightarrow 0 \mbox{[}q_0,X,\onslide<7>{\Red{q_1}}\blue\mbox{]} \mbox{[}\onslide<7>{\Red{q_1}}\blue,X,\onslide<7>{\Red{q_0}}\blue\mbox{]} \\
+\mbox{}  \mbox{[}q_0,X,\onslide<7>{\Red{q_1}}\blue\mbox{]} \rightarrow 0 \mbox{[}q_0,X,\onslide<7>{\Red{q_1}}\blue\mbox{]} \mbox{[}\onslide<7>{\Red{q_1}}\blue,X,\onslide<7>{\Red{q_1}}\blue\mbox{]} \\
+\end{array}
+\]
+}
+}
+
+
+\only<8|handout:0>{
+\[\begin{array}{l}
+\mbox{} \mbox{[}q_1,X,q_1\mbox{]} \rightarrow \epsilon
+\end{array}
+\]
+}
+
+
+\only<9|handout:0>{
+\[\begin{array}{l}
+\mbox{} \mbox{[}q_0,X,q_1\mbox{]} \rightarrow 1
+\end{array}
+\]
+}
+
+\only<10|handout:0>{
+\[\begin{array}{l}
+\mbox{} \mbox{[}q_1,Z_0,q_1\mbox{]} \rightarrow \epsilon
+\end{array}
+\]
+}
+
+
+
+\end{slide}
+}
+
+
+\begin{slide}{Gram\'atica}
+$\verde
+\begin{array}{l}
+S \rightarrow \mbox{[}q_0,Z_0,q_0\mbox{]}, \quad
+S \rightarrow \mbox{[}q_0,Z_0,q_1\mbox{]} \\
+ \mbox{} \mbox{[}q_0,Z_0,q_0\mbox{]}  \rightarrow 0  \mbox{[}q_0,X,q_0\mbox{]} \mbox{[}q_0,Z_0,q_0\mbox{]} \\
+ \mbox{} \mbox{[}q_0,Z_0,q_1\mbox{]} \rightarrow 0 \mbox{[}q_0,X,q_0\mbox{]} \mbox{[}q_0,Z_0,q_1\mbox{]} \\
+ \mbox{} \mbox{[}q_0,Z_0,q_0\mbox{]} \rightarrow 0 \mbox{[}q_0,X,q_1\mbox{]} \mbox{[}q_1,Z_0,q_0\mbox{]} \\
+\mbox{}  \mbox{[}q_0,Z_0,q_1\mbox{]} \rightarrow 0 \mbox{[}q_0,X,q_1\mbox{]} \mbox{[}q_1,Z_0,q_1\mbox{]} \\
+  \\
+\mbox{} \mbox{[}q_0,X,q_0\mbox{]} \rightarrow 0\mbox{[}q_0,X,q_0\mbox{]}\mbox{[}q_0,X,q_0\mbox{]} \\
+\mbox{} \mbox{[}q_0,X,q_1\mbox{]} \rightarrow 0\mbox{[}q_0,X,q_0\mbox{]}\mbox{[}q_0,X,q_1\mbox{]} \\
+\mbox{} \mbox{[}q_0,X,q_0\mbox{]} \rightarrow 0\mbox{[}q_0,X,q_1\mbox{]}\mbox{[}q_1,X,q_0\mbox{]} \\
+\mbox{} \mbox{[}q_0,X,q_1\mbox{]} \rightarrow 0\mbox{[}q_0,X,q_1\mbox{]}\mbox{[}q_1,X,q_1\mbox{]} \\
+\mbox{} \mbox{[}q_0,X,q_1\mbox{]} \rightarrow 1, \quad
+\mbox{} \mbox{[}q_1,X ,q_1\mbox{]} \rightarrow 1, \quad
+\mbox{} \mbox{[}q_1,X,q_1\mbox{]} \rightarrow \epsilon,  \quad
+\mbox{} \mbox{[}q_1,Z_0,q_1\mbox{]} \rightarrow \epsilon \\
+\end{array}
+$
+
+\end{slide}
+
+\begin{slide}{Resultado}
+\vspace{0.1cm}
+   Elimando s\'{\i}mbolos y producciones in\'utiles queda:
+\[ \verde
+\begin{array}{l}
+S \rightarrow \mbox{[}q_0,Z_0,q_1\mbox{]} \\
+\mbox{} \mbox{[}q_0,Z_0,q_1\mbox{]} \rightarrow 0\mbox{[}q_0,X,q_1\mbox{]}\mbox{[}q_1,Z_0,q_1\mbox{]} \\
+\mbox{} \mbox{[}q_0,X,q_1\mbox{]} \rightarrow 0\mbox{[}q_0,X,q_1\mbox{]}\mbox{[}q_1,X,q_1\mbox{]} \\
+\mbox{} \mbox{[}q_0,X,q_1\mbox{]} \rightarrow 1, \quad \mbox{} \mbox{[}q_1,X ,q_1\mbox{]} \rightarrow 1 \\
+\mbox{} \mbox{[}q_1,X,q_1\mbox{]} \rightarrow \epsilon \\
+\mbox{} \mbox{[}q_1,Z_0,q_1\mbox{]} \rightarrow \epsilon \\
+\end{array}
+\]
+
+
+\alert{\bf Lenguaje generado:} {\verde $L(G) = \set{0^i1^j \st  i \geq j \geq 1}$}
+
+\end{slide}
+
+\begin{frame}{Consideración Final}
+\small
+\begin{block}{Pregunta}
+Si comenzamos con una autómata con pila $M$ y realizamos los siguientes pasos:
+\begin{itemize}
+    \item Construimos una gramática independiente del contexto $G$ que genera el mismo lenguaje que $M$ por el criterio de pila vacía.
+    \item Construimos a partir de $G$ un autómata $M'$ que acepta, por pila vacía, el mismo lenguaje que genera $G$
+\end{itemize}
+¿Qué relación tienen $M$ y $M'$?
+\end{block}
+\pause
+
+No tienen por qué ser el mismo autómata, pero está claro que $M$ y $M'$ aceptarán el mismo lenguaje por el criterio de pila vacía.
+
+\pause
+
+Además, $M'$ tendrá sólo un estado (por la forma de construirlo: siempre el autómata que construimos asociado a una gramática tiene un sólo estado) y entonces hemos descrito un procedimiento por el que para un autómata con pila cualquiera se puede construir otro que acepta el mismo lenguaje por el criterio de pila vacía y que tiene un sólo estado.
+\end{frame}
+
+\end{document}

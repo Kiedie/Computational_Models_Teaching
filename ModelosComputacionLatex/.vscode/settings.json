@@ -1,0 +1,45 @@
+{
+  // Ficheros auxiliares y PDFs en ./build para no ensuciar la carpeta
+  "latex-workshop.latex.outDir": "%DIR%/build",
+
+  // Recetas: la primera es la de por defecto.
+  // Para usar otra en un fichero concreto, añade en su primera línea:
+  //   % !LW recipe = pstricks
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "pdflatex",
+      "tools": ["pdflatex", "pdflatex"]
+    },
+    {
+      "name": "pstricks",
+      "tools": ["latex", "latex", "dvips", "ps2pdf"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "pdflatex",
+      "command": "pdflatex",
+      "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "-output-directory=%OUTDIR%", "%DOC%"]
+    },
+    {
+      "name": "latex",
+      "command": "latex",
+      "args": ["-interaction=nonstopmode", "-file-line-error", "-output-directory=%OUTDIR%", "%DOC%"]
+    },
+    {
+      "name": "dvips",
+      "command": "dvips",
+      "args": ["-q", "-o", "%OUTDIR%/%DOCFILE%.ps", "%OUTDIR%/%DOCFILE%.dvi"]
+    },
+    {
+      "name": "ps2pdf",
+      "command": "ps2pdf",
+      "args": ["%OUTDIR%/%DOCFILE%.ps", "%OUTDIR%/%DOCFILE%.pdf"]
+    }
+  ],
+
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.message.error.show": false
+}

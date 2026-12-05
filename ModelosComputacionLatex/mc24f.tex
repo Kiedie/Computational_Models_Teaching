@@ -1,0 +1,131 @@
+\documentclass[10pt,a4paper,aguaugr]{examen}
+
+%%\graphicspath{{./}}
+\graphicspath{{./img/}}
+%%\graphicspath{{../../../../ModeloExamen/img/}}
+
+\usepackage{hyperref}
+\usepackage{shortvrb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+% Datos de la asignatura
+\setasignatura{Modelos de Computación}
+\settitulacion{ Doble Grado de Ingeniería Informática y (Matemáticas ó ADE)}
+\setcurso{3º}
+\setanno{2023/24}
+\setfecha{15 de Enero de 2024}
+
+% Si se desea modificar la separación entre párrafos
+\parskip=4pt
+
+\setnormaspersonalizadas{
+
+\item Para la evaluación única global hay que entregar dos ejercicios adicionales (7 y 8) de problemas y se dispone de 1 hora adicional.
+
+  	
+}
+
+\begin{document}
+
+%% ------------ Instrucciones del examen
+%\Instrucciones{p}{1.5}
+\Instrucciones{p}{2:15}
+%\Instrucciones{}{2.5}
+%\Instrucciones{p}{2:30}
+%\Instrucciones{p}{0}
+
+%\Instrucciones{p}{1}
+
+
+%% ------------ Preguntas
+
+%% --------------------------------------------------------------------
+
+
+
+    
+    
+
+\begin{Pregunta}{Problema}{2.4}
+
+Construir un autómata finito determinista minimal para el lenguaje asociado a la expresión regular: $\mathbf{10(11 ∗ 0)^* 0}$
+    
+Si $f$ es un homomorfismo $f:\{0,1\}^* \rightarrow \{a,b,c\}^*$ dado por $f(0) = abc, f(1) = ca$, construir un autómata finito determinista para $f(L)$ (no es necesario que sea minimal).
+    
+    
+\end{Pregunta}
+
+
+\begin{Pregunta}{Problema}{2.4}
+
+Determinar si los siguientes lenguajes sobre el alfabeto $\{0,1\}$ son regulares y/o independientes del contexto. Justificar las respuestas.
+\begin{ListaItemsNum}
+\item $L_1$: Palíndromos con el mismo número de 0's que de 1's.
+\item $L_2$: Palabras que se pueden poner de la forma $1^ku$, donde $k\geq 1$ y $u$ tiene a lo más $k$ unos.
+\item $L_3$: Palabras en las que el número de 0's menos el número de 1's en valor absoluto es un múltiplo de 3.
+\item $L_4$: Palabras de la forma $0^i1^j$ en las que $i\neq j$ y $2i\neq j$.
+\end{ListaItemsNum}
+\end{Pregunta}
+
+
+\begin{Pregunta}{Ejercicio}{1.2}
+Decir si las siguientes afirmaciones son verdaderas o falsas. Justificar las respuestas:
+\begin{ListaItemsNum}
+\item Todo lenguaje independiente del contexto determinista satisface la propiedad prefijo.
+\item Para todo lenguaje independiente del contexto existe otro lenguaje independiente del contexto que acepta el mismo lenguaje y tiene un sólo estado.
+\item Todos los lenguajes regulares son también independientes del contexto deterministas.
+\end{ListaItemsNum}
+\end{Pregunta}
+
+
+\begin{Pregunta}{Ejercicio}{1.4}
+Proporciona expresiones regulares para los siguientes lenguajes sobre el alfabeto $\{0,1\}$:
+\begin{ListaItemsNum}
+\item Palabras en las que el número de veces que aparece la subcadena $01$ es par.
+\item Palabras que no contienen la subcadena $010$
+ \end{ListaItemsNum}
+
+
+
+\end{Pregunta}
+
+
+	
+\begin{Pregunta}{Teoría}{1.2}
+Describe prevemente las dos operaciones básicas (ELIMINA$_1$ y ELIMINA$_2$) del algoritmo para pasar a forma normal de Greibach.
+\end{Pregunta}
+
+
+\begin{Pregunta}{Cuestiones Teoría}{1.4}
+Si tenemos un autómata finito \textbf{no} determinista que acepta el lenguaje $L$, describe brevemente cómo se podría construir un autómata finito que acepte los siguientes lenguajes:
+\begin{ListaItemsNum}
+ \item El lenguaje complementario de $L$.
+ \item $L^{-1}$
+ \item $L^*$
+ \item $LL^{-1}$
+\end{ListaItemsNum}
+\end{Pregunta}
+
+
+
+\newpage
+
+
+
+\newpage
+
+
+\begin{Pregunta}{Problema}{5}
+ Defina un autómata con pila que compruebe si  paréntesis, corchetes y llaves de una expresión binaria están correctamente ba\-lan\-ceados y anidados (no se pueden abrir corchetes dentro de paréntesis ni llaves dentro de corchetes), siendo Por ejemplo, las palabras $(01)[101]$, $00[01(1)1(0)](0)11$, $00{{[(00)(0)][(0)]}[0(1)]}01$ y $(101)[[00]]$ son correctas, mientras que $[[0]$, $([10)]$,$([0])$  no lo son.
+
+\end{Pregunta}
+
+\begin{Pregunta}{Problema}{5}
+Con el alfabeto $A = \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$ encontrar un autómata finito determinista que
+genere números múltiplos de 3 de cualquier número de cifras. Construir una expresión regular a partir de dicho autómata.
+
+
+\end{Pregunta}
+\end{document}

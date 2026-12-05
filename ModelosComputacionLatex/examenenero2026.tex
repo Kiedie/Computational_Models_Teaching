@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper,aguaugr]{examen}
+
+%%\graphicspath{{./}}
+%%\graphicspath{{../../../../ModeloExamen/img/}}
+\graphicspath{{img/}}
+
+\usepackage{hyperref}
+\usepackage{shortvrb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+% Datos de la asignatura
+\setasignatura{Modelos de Computación}
+\settitulacion{ Doble Grado de Ingeniería Informática y (Matemáticas ó ADE)}
+\setcurso{3º}
+\setanno{2025/26}
+\setfecha{9 de enero de 2026}
+
+% Si se desea modificar la separación entre párrafos
+\parskip=4pt
+
+\setnormaspersonalizadas{
+\item Es conveniente seguir los procedimientos algorítmicos vistos en clase.
+\item Se deben de explicar las ideas básicas en las que se basa la construcción de un autómata o gramática.
+\item el problema 7 es opcional y puntúa como nota adicional sobre 10.
+\item Solo los que tengan evaluación única global, deben de hacer los ejercicios 8 y 9. 
+
+  	
+}
+
+\begin{document}
+
+%% ------------ Instrucciones del examen
+%\Instrucciones{p}{1.5}
+\Instrucciones{p}{2.5+1}
+%\Instrucciones{}{2.5}
+%\Instrucciones{p}{2:30}
+%\Instrucciones{p}{0}
+
+%\Instrucciones{p}{1}
+
+\begin{Pregunta}{Problema}{2}
+Decir cuales de los siguientes lenguajes sobre el alfabeto $\{0,1\}$ son regulares y/o independientes del contexto. Justificar las respuestas.
+\begin{ListaItemsNum}
+\item $L_1:$ palíndromos con un número de 0's menor o igual a 100.
+\item $L_2$: palíndromos con un número de 0's y de 1's menor o igual a 100.
+\item $L_3 = \{0^n1^m \,:\, m=n^2\}$
+\item $L_4:$ palíndromos de longitud impar con un 0 en el centro.
+\end{ListaItemsNum}
+
+
+
+  
+    
+    
+    \end{Pregunta}
+
+\begin{Pregunta}{Problema}{2}
+
+\begin{ListaItemsNum}
+    \item Realizar un autómata con pila que acepte por el criterio de pila vacía el conjunto de las palabras sobre el albabeto $\{0,1\}$ que son un palíndromo (0.5pt).
+    \item Pasar dicho autómata a gramática por el procedimiento visto en clase (0.75 pt).
+    \item ¿Es independiente del contexto el lenguaje complementario? justifica la respuesta (0.75pt).
+\end{ListaItemsNum}
+
+    
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Da un ejemplo de lenguaje independiente del contexto determinista que no se pueda aceptar por un autómata con pila determinista por el criterio de pila vacía. ¿Verifica el lenguaje la propiedad prefijo?
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Si tengo un autómata finito no-determinista, ¿cómo se puede calcular un autómata finito que acepte el lenguaje complementario?
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Describe un algoritmo que lea dos expresiones regulares y nos diga si representan el mismo lenguaje.
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Razona si son verdaderas o falsas las siguientes afirmaciones:
+
+\begin{ListaItemsNum}
+\item Si el paso de avance en el algoritmo de Early no produce ningún registro nuevo, entonces podemos parar el algoritmo y afirmar que la palabra no es generada por la gramática.
+\item El algoritmo de Coke-Younger-Kasami permite determinar si una palabra es generada y, en el caso de que lo sea, permite determinar un árbol de derivación de  la misma.
+\item Si $\mathbf{r}$ es una expresión regular, entonces $\mathbf{(rr+\epsilon)^*(r+\epsilon) = r^*}. $
+ \end{ListaItemsNum}
+
+\end{Pregunta}
+
+
+\begin{Pregunta}{Problema Adicional}{+1.0}
+Sobre el alfabeto $\{0,1\}$, consideremos una palabra $u$ de longitud $n>0$. Si $M$ es una autómata finito determinista minimal que acepta las palabras que tienen a $u$ al final, entonces demostrar que dicho autómata va a tener $n+1$ estados y que todas las transiciones en el mismo van al estado final, excepto a lo más $2n$ de ellas.
+\end{Pregunta}
+
+\newpage
+
+\begin{Pregunta}{Problema Prácticas 1}{5}
+Sea $L$ el lenguaje sobre el alfabeto $\{0,1\}$ de las palabras que no contienen ni $000$ ni $010$ como subcadena, obtener un autómata finito determinista minimal que acepte $L$. \end{Pregunta}
+
+\begin{Pregunta}{Problema Prácticas 2}{5}
+Dada la gramática
+
+$$
+\begin{array}{l}
+S \rightarrow aSb|bY |Y a\\
+Y \rightarrow bY |aY | \epsilon\\
+\end{array}
+$$
+\end{Pregunta}
+\begin{itemize}
+    \item Describe el lenguaje generado por la misma.
+    
+    \item Determina por el algoritmo de Early si la palabra $aabbb$ es generada.
+    \item Da una gramática independiente del contexto para el lenguaje complementario.
+    
+\end{itemize}
+
+
+
+\end{document}

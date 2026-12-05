@@ -1,0 +1,104 @@
+\newrgbcolor{verde}{0.0 0.5 0.0}
+\newrgbcolor{grisclaro}{.8 0.8 0.8}
+\newrgbcolor{lyellow}{1 1 0.7}
+\newrgbcolor{lgreen}{0.75 1 0.75}
+\newrgbcolor{celeste}{0.2 0.2 0.6}
+\newrgbcolor{lred}{1 0.4 0.4}
+\newrgbcolor{lceleste}{0.5 0.5 0.9}
+
+
+\newcommand{\flecha}[1]{^{\downarrow #1}}
+\newcommand{\flechab}[1]{^{\downarrow #1}}
+\newcommand{\flechaa}[1]{^{\uparrow #1}}
+\newcommand{\arab}[3]{{ \renewcommand{\arraystretch}{0.6}
+    \begin{array}{c}
+        {\scriptstyle #1}\\
+            #3\\
+        {\scriptstyle #2}\\
+            \end{array}
+               \renewcommand{\arraystretch}{1.0}}}
+\newcommand{\vm}[1]{{\verde $#1$}}     
+
+
+
+\newcommand{\resultado}[1]{
+\vspace{3mm}
+\hspace{-5mm}\psframebox[framearc=0.2,fillstyle=solid,fillcolor=lyellow]{
+\begin{minipage}{11.5cm}    #1
+\end{minipage}
+
+\vspace*{3mm}
+}}
+
+
+
+\newcommand{\ab}[2]{{
+\renewcommand{\arraystretch}{0.6}\begin{array}[t]{c} 
+#2\\
+    {\scriptstyle #1}\\
+            \end{array}
+               \renewcommand{\arraystretch}{1.0}}}
+           
+
+\def\Nats{{\mathbb N}}
+\def\Reals{{\mathbb R}}
+\def\set#1{{\{#1\}}}
+\def\prewords#1{\hbox{#1}\quad}
+\def\postwords#1{\quad\hbox{#1}}
+\def\midwords#1{\quad\hbox{#1}\quad}
+\def\st{\, : \,}    % such that---used in definition of sets
+\def\OI{{[\,0, 1\,]}}
+\def\emp{\emptyset}
+\def\upee{\overline{P}}
+\def\lpee{\underline{P}}
+\def\ue{\overline{E}}
+\def\le{\underline{E}}
+ \def\uex{\overline{E}}
+\def\lex{\underline{E}}
+
+% Other
+\def\noteq{\not=}
+\def\om{\omega}
+\def\Om{\Omega}
+\def\sup{\mbox{\rm sup }}
+\def\inf{\mbox{\rm inf }}
+\def\max{\mbox{\rm max }}
+\def\min{\mbox{\rm min }}
+\def\CH{\mbox{\rm CH}}
+
+\def\Lp{\underline{P}}
+\def\Up{\overline{P}}
+
+\def\lp{\underline{p}}
+\def\up{\overline{p}}
+
+
+\def\d{\downarrow}
+\def\V{{\cal V}}
+\def\L{{\cal L}}
+\def\M{{\cal M}}
+\def\R{{\cal R}}
+\def\K{{\cal K}}
+\def\P{{\cal P}}
+\def\A{{\cal A}}
+\def\B{{\cal B}}
+\def\C{{\cal C}}
+\def\D{{\cal D}}
+
+% \newenvironment{demos}{\begin{quote} 
+% {\sf \underline{Proof} \par \begin{em}}{\end{em}\end{quote}}
+% \newcommand{\remark}[1]{}
+
+
+\newenvironment{algorithm}{\noindent \vspace{-0.7cm} \tt\begin{tabbing}
+\quad \= \quad\= \quad\= \quad\= \\}{\end{tabbing}\rm}
+  
+\newenvironment{algo}{\noindent \vspace{-0.7cm} \begin{tabbing}
+\quad \= \quad\= \quad\= \quad\= \\}{\end{tabbing}}
+  
+\newtheorem{teorema}{Theorem}
+\newtheorem{corolario}{Corollary}
+\newtheorem{proposicion}{Proposition}
+\newtheorem{definicion}{Definition}
+\newtheorem{ejemplo}{Example}
+\newenvironment{myproof}{\noindent {\em Proof.- }}{\hfill  \rule{2mm}{2mm} \par}

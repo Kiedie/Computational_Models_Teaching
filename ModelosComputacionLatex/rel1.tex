@@ -1,0 +1,188 @@
+\documentclass{article}
+ \usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+%
+% SIZES
+%
+\setlength{\textwidth}{16truecm}
+\setlength{\textheight}{22truecm}
+\setlength{\oddsidemargin}{2mm}
+\setlength{\evensidemargin}{2mm}
+\setlength{\topmargin}{0mm}
+\def\baselinestretch{1.5}
+
+
+
+\title {}
+\author {
+        }
+\date{ \  \ }
+\begin{document}
+
+\setcounter{page}{1}
+\vspace*{-2cm}
+\begin{center}
+{\bf\LARGE MODELOS DE COMPUTACIÓN}
+
+
+{\bf RELACION DE PROBLEMAS 1}
+\end{center}
+
+\begin{enumerate}
+
+\item 
+\begin{enumerate}
+\item Describir el lenguaje generado por la siguiente gram\'atica:
+
+\[ S \rightarrow XYX\]
+\[X \rightarrow aX \mid bX \mid \epsilon \]
+\[ Y \rightarrow bbb \]
+
+
+\item Describir el lenguaje generado por la siguiente gram\'atica:
+
+\[ S \rightarrow aX \]
+\[ X \rightarrow aX\mid bX \mid \epsilon \]
+
+\item Describir el lenguaje generado por la siguiente gram\'atica:
+
+\[ S \rightarrow XaXaX \]
+\[ X \rightarrow aX \mid bX \mid \epsilon \]
+
+\item Describir el lenguage generado por la siguiente gram\'atica:
+\[ S \rightarrow SS \mid XaXaX \mid \epsilon \]
+\[ X \rightarrow bX \mid \epsilon \]
+\end{enumerate}
+
+\item 
+\begin{enumerate}
+    \item 
+Dada la gramática $G=(\{S, A\}, \{a,b\}, P,S)$ donde
+$$P=\{S\rightarrow abAS, abA \rightarrow baab, S\rightarrow a, A\rightarrow b\}.$$ Determinar el lenguaje que genera.
+
+\item Sea la gramática $G=(V, T, P, S)$ donde:
+\begin{itemize}
+\item $V=\{<numero>, <digito>\}$
+\item $T=\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$
+\item $S=<numero>$
+\item Las reglas de producción $P$ son:
+\begin{itemize}
+\item $<numero>\rightarrow <numero><digito>$
+\item $<numero>\rightarrow  <digito>$
+\item  $<digito> \rightarrow 0|1|2|3|4|5|6|7|8|9$
+\end{itemize}
+\end{itemize}
+Determinar el lenguaje que genera.
+
+\item Sea la gramática $G=(\{A,S\}, \{a,b\}, S, P)$ donde las reglas de producción son:
+\[
+\begin{array}{l} 
+S  \rightarrow aS\\
+S \rightarrow aA\\
+A \rightarrow bA\\
+A\rightarrow  b\\
+\end{array}
+\] 
+
+Determinar el lenguaje generado por la gramática
+\end{enumerate}
+
+\item Encontrar gram\'aticas de tipo 2  para los siguientes lenguajes sobre
+el alfabeto $\{a,b\}$. En cada caso determinar si los lenguajes generados
+son de tipo 3, estudiando si existe una gram\'atica de tipo 3 que los 
+genera.
+
+\begin{enumerate}
+\item Palabras en las que el numero de $b$ no es tres.
+\item Palabras que tienen 2 ó 3 $b$.
+\end{enumerate}
+
+\item Encontrar gram\'aticas de tipo 2  para los siguientes lenguajes sobre
+el alfabeto $\{a,b\}$. En cada caso determinar si los lenguajes generados
+son de tipo 3, estudiando si existe una gram\'atica de tipo 3 que los 
+genera.
+\begin{enumerate}
+\item Palabras que no contienen la subcadena $ab$
+\item Palabras que no contienen la subcadena $baa$
+\end{enumerate}
+
+%	\item Encontrar una gram\'{a}tica libre del contexto que
+%	que genere el lenguaje \[L = \{ 1u1 \mid u \in \{ 0,1\}^* \}.\]
+
+\item Encontrar una gram\'atica libre de contexto que genere
+el lenguaje sobre el alfabeto $\{a,b\}$ de las palabras que tienen
+más $a$ que $b$ (al menos una m\'as).
+
+   \item Encontrar, si es posible, una gram\'atica regular (o, si no es posible, una gram\'atica libre del contexto) que genere el lenguaje $L$ supuesto
+que $L \subset \{ a,b\}^{*}$ y verifica:
+	\begin{enumerate}
+	\item $u \in L$ si, y solamente si, verifica que $u$ no contiene dos 
+s\'{\i}mbolos $b$ consecutivos.
+
+	\item $u \in L$ si, y solamente si, verifica que $u$ contiene dos s\'{\i}mbolos $b$ consecutivos.
+\end{enumerate}
+
+
+ \item Encontrar, si es posible, una gram\'atica regular (o, si no es posible, una gram\'atica libre del contexto) que genere el lenguaje $L$ supuesto
+que $L \subset \{ a,b\}^{*}$ y verifica:
+	\begin{enumerate}
+	\item $u \in L$ si, y solamente si, verifica que contiene un n\'umero impar de s\'{\i}mbolos $a$.
+
+	\item $u \in L$ si, y solamente si, verifica que no contiene el mismo n\'umero de s\'{\i}mbolos $a$  que de s\'{\i}mbolos $b$.
+	\end{enumerate}
+ 
+
+\item
+\begin{enumerate}
+\item
+Dado el alfabeto $A= \{ a,b\}$ determinar si es posible encontrar una gram\'atica libre de contexto que genere las palabras de longitud impar, y mayor o igual que 3, tales que la primera letra coincida con la letra central de la palabra.
+\item 
+Dado el alfabeto $A= \{ a,b\}$ determinar si es posible encontrar una gram\'atica libre de contexto que genere las palabras de longitud par, y mayor o igual que 2, tales que las dos letras centrales coincidan.
+
+
+
+
+\end{enumerate}
+
+
+\item Determinar si el lenguaje generado por la gram\'atica
+\[ \begin{array}{l}
+S \rightarrow SS\\
+S \rightarrow XXX\\
+X \rightarrow aX|Xa|b\\
+\end{array}
+\]
+
+\noindent
+es regular. Justificar la respuesta.
+
+
+\item Dado un lenguaje $L$ sobre un alfabeto $A$, ¿es $L^*$ siempre numerable? ¿nunca lo es? ¿o puede serlo unas veces sí y otras, no? Pon ejemplos en este último caso.
+
+
+
+
+\item Dado un lenguaje $L$ sobre un alfabeto $A$, caracterizar cuando $L^* = L$. Esto es, dar un conjunto de propiedades sobre $L$ de manera que $L$ cumpla esas propiedades si y sólo si $L^*=L$.
+
+\item Dados dos homomorfismos $f: A^* \rightarrow B^*$,  $g: A^* \rightarrow B^*$, se dice que son iguales si $f(x) = g(x),\, \forall x \in A^*$.
+¿Existe un procedimiento algorí­tmico para comprobar si dos homomorfismos son iguales?
+
+\item Sea $L\subseteq A^*$ un lenguaje arbitrario. Sea $C_0=L$ y definamos los lenguajes $S_i$ y $C_i$, para todo $i\geq 1$, por
+$S_i = C_{i-1}^+$ y $C_i = \overline{S_i}$.
+
+\begin{enumerate}
+\item ¿Es $S_1$ siempre, nunca o a veces igual a $C_2$? justifica la respuesta
+\item Demostrar que $S_2 = C_3$, cualquiera que sea $L$. ({\em Pista:} Demuestra que $C_2$ es cerrado para la concatenación).
+\end{enumerate}
+
+\item Demuestra que, para todo alfabeto $A$, el conjunto de los lenguajes finitos sobre dicho alfabeto es numerable.
+
+
+
+
+\end{enumerate}
+ 
+   \end{document}
+
+
+

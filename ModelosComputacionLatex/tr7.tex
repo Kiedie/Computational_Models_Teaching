@@ -1,0 +1,2464 @@
+% !LW recipe = pstricks
+\documentclass[dvips]{beamer}
+% \documentclass[dvips,handout]{beamer}
+
+% \usepackage{ucs}
+% \usepackage[utf8x]{inputenc}
+
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+
+\mode<presentation> {
+  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Warsaw}
+
+% \usecolortheme{seahorse}
+
+  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+
+
+\setbeamercolor{math text}{fg=green!50!black}
+\setbeamercolor{normal text in math text}{parent=math text}
+
+\usepackage{colordvi}
+
+% \documentclass[ps,ic-bn,accumulate]{prosper}
+
+\usepackage{pstricks,pst-node,pst-text,pst-3d,pst-tree}
+%\usepackage{amsmath}
+\usepackage{mathptm}
+
+\usepackage{pifont}
+
+\usepackage{epsfig}
+\usepackage{fancybox}
+%\usepackage{epic,eepic}
+
+\usepackage{pifont}
+% \usepackage[usenames]{color}
+\usepackage{multicol}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{colordvi}
+
+ \usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{listings}
+
+% comandos
+
+\newcommand{\p}{^\prime}
+\newcommand{\tp}{\textbf{T}$^\prime$}
+
+
+\newcommand{\loopaut}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[bl]([angle=60,nodesep=10pt]#1){#2}}
+
+
+
+\newcommand{\loopautb}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[br]([angle=120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\lowloop}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tl]([angle=-60,nodesep=10pt]#1){#2}}
+
+\newcommand{\lowloopb}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tr]([angle=-120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\rigloop}[2]{
+\pscurve{->}([angle=30]#1)([angle=15,nodesep=15pt]#1)([angle=0,nodesep=18pt]#1)([angle=-15,nodesep=15pt]#1)([angle=-30]#1)
+\rput[tl]([angle=0,nodesep=20pt]#1){#2}}
+
+\newcommand{\pasabatras}[4]{
+\pscurve{->}([angle=225]#1)([angle=270,nodesep=15pt]#2)([angle=-45]#3)
+\rput[bl]([angle=270,nodesep=13pt]#2){#4}}
+
+\newcommand{\inicial}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=180,nodesep=5pt]#1)([angle=180]#1)}
+
+
+\newcommand{\iniciald}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=0,nodesep=5pt]#1)([angle=0]#1)}
+
+\newrgbcolor{lyellow}{1 1 0.7}\newrgbcolor{lgreen}{0.75 1 0.75}
+\newrgbcolor{verde}{0.1 0.5 0.0}
+\newrgbcolor{rojos}{0.7 0.2 0.2}
+\newrgbcolor{gris}{0.6 0.6 0.6}
+\newrgbcolor{naranja}{1.0 0.6 0.6}
+
+
+\newrgbcolor{grisclaro}{0.6 0.6 0.6}
+
+\setbeamercolor{theorem title}{bg=red}
+\setbeamercolor{theorem body}{bg=red!60}
+
+\setbeamercolor{udemocol}{fg=white,bg=gray}%
+\setbeamercolor{ldemocol}{fg=black,bg=gray!70}%
+
+\colorlet{bgreen}{green!32!black}
+
+\setbeamercolor{uejemplocol}{fg=white,bg=bgreen}%
+\setbeamercolor{lejemplocol}{fg=black,bg=bgreen!15}%
+
+
+\newenvironment{demo}{\begin{beamerboxesrounded}[upper=udemocol,lower=ldemocol,shadow=true]{Demostración}}
+{\end{beamerboxesrounded}}
+
+
+
+\newenvironment{ejemplo}{\begin{beamerboxesrounded}[upper=uejemplocol,lower=lejemplocol,shadow=true]{Ejemplo}}
+{\end{beamerboxesrounded}}
+
+
+\newcommand{\pasaaltras}[4]{
+\pscurve{->}([angle=135]#1)([angle=90,nodesep=20pt]#2)([angle=45]#3)
+\rput[bl]([angle=90,nodesep=22pt]#2){#4}}
+
+
+\newcommand{\BF}[1]{{\bf  #1:}\hspace{1em}\ignorespaces}
+\newcommand{\SP}{\par\bigskip\noindent}
+\newcommand{\LINE}{\noindent\rule[0.0in]{3.7in}{0.5pt}\vspace{0.1cm}}
+
+
+\newrgbcolor{lred}{1 0.7 0.7}
+\newcommand{\heading}[1]{
+  \begin{center}
+    \large
+    \shadowbox{{\RoyalBlue{#1}}}
+  \end{center}
+  \vspace{1ex minus 1ex} }
+
+
+        % actually see the overlays.
+
+
+\input{macros.sty}
+
+
+\newenvironment{slide}[1]{\begin{frame}{#1}}{\end{frame}}
+
+\title{Tema 7: Máquinas de Turing}
+\author{Seraf\'{\i}n Moral}
+
+
+\institute{Universidad de Granada}
+
+\date{Enero, 2015}
+
+
+% \usepackage{macrostalf}
+
+
+% comandos
+
+\newrgbcolor{verde}{0.0 0.5 0.0}\newrgbcolor{grisclaro}{.8 0.8 0.8}
+\newrgbcolor{lyellow}{1 1 0.7}\newrgbcolor{lgreen}{0.75 1 0.75}
+\newrgbcolor{celeste}{0.2 0.2 0.6}
+
+
+
+
+
+
+
+
+
+
+% From formac.tex
+\def\bsk{\bigskip}
+\def\msk{\medskip}
+\def\ssk{\smallskip}
+\def\pagebreak{\vfill\eject}
+\def\leftdisplay#1$${\leftline{\hskip 36pt$\displaystyle{#1}$}$$}
+
+% created 18/5/90
+\newcount\commenton
+\def\comment#1 \par{\ifnum\commenton=1
+    \medskip{\it [#1]}\medskip\fi}
+
+\def\myitem#1{\par\setbox1=\hbox{#1\enspace} \noindent
+\hangindent=\wd1 \hangafter=0 \llap{#1\enspace}\ignorespaces}
+
+
+
+% In the following, \medskip replaces \ssubsectionskip (bsk)
+\def\result#1\par{\medskip\leftline{\bf
+                  #1}\nobreak\noindent}
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Contenido}
+\scriptsize
+\begin{itemize}
+\scriptsize
+\item Introducción
+\item Máquinas de Turing
+\item Lenguajes recursivamente enumerables. Lenguajes recursivos
+\item Técnicas de construcción de Máquinas de Turing: memoria adicional, pistas múltiples, subrutinas
+\item Extensiones del concepto de MT
+\begin{itemize}
+\scriptsize
+\item Movimientos estáticos
+\item Máquinas multicinta
+\item Máquinas no deterministas
+\end{itemize}
+\item Limitaciones de las MT
+\begin{itemize}
+\scriptsize
+\item Máquinas con cintas semiilimitadas
+\end{itemize}
+\item Calculabilidad
+\begin{itemize}
+\scriptsize
+\item Codificación de cadenas y MTs
+\item El lenguaje diagonal
+\item El lenguaje universal
+\item Problemas indecidibles
+\item Teorema de Rice
+\end{itemize}
+\end{itemize}
+
+
+\end{frame}
+
+\begin{frame}{El Problema de la Parada}
+
+\begin{block}{Enunciado}
+\begin{itemize}
+\item Entrada: un programa y unos datos de entrada
+\item Salida: SI (cuando el programa termina para esos datos) y NO (cuando el programa cicla
+de forma indefinida para esos datos)
+
+\end{itemize}
+
+\end{block}
+
+
+\end{frame}
+
+
+
+\begin{frame}{¿Por qué es difícil saber si un programa termina?}
+
+
+\lstset{basicstyle=\scriptsize,language=C}
+
+\lstinputlisting{programa.c}
+
+
+
+
+
+
+\end{frame}
+
+\begin{frame}{Motivación}
+
+\begin{itemize}
+\item El programa termina para una entrada $n$ si y solo si existen números enteros positivos $x,y,z$ tales que
+\[x^n + y^n = z^n\]
+
+\item Ahora se sabe que no termina para $n>2$ según el {\em último teorema de Fermat}, pero hace algunos años
+esto no se sabía.
+
+\item El teorema fue enunciado en 1637, pero no fue demostrado hasta 1995 por el matemático Andrew Wiles
+
+\item Se han necesitado más de 300 años para saber si un programa concreto termina, pero nosotros queremos un algoritmo
+que nos diga si cualquier programa termina!!
+
+\item Este es un problema indecidible. La teoría para demostrar esto la haremos usando Máquinas de Turing. La podríamos
+hacer usando programas en C, pero las demostraciones matemáticas serían más complejas.
+
+
+\end{itemize}
+
+
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+\begin{frame}{Máquinas de Turing}
+\vspace*{-2mm}
+
+ Una \alert{Máquina de Turing} (MT) es una séptupla {$(Q,A,B,\delta ,q_0 , \#,F)$} en la que
+
+\begin{itemize}
+        \item {$\verde Q$} es un conjunto finito de estados
+        \item {$\verde A$} es un alfabeto de entrada
+        \item  {$\verde B$} es el alfabeto de símbolos de la cinta que incluye a $A$
+        \item {$\verde \delta$}  es la funci\'on de transici\'on que asigna a cada estado $q\in Q$
+        y símbolo $b\in B$, el valor $\delta(q,b)$ que puede ser vacío (no definido) o una tripleta
+        $(p,c,M)$ donde $p\in Q, c\in B, M\in \{I,D\}$ donde $I$ indica izquierda y $D$ indica derecha.
+        \item  { $\verde q_0$}  es el estado inicial
+        \item {$\#$}  es un símbolo de $B\setminus A$ llamado símbolo blanco
+         \item {$\verde F$} es el conjunto de estados finales
+\end{itemize}
+
+
+\end{frame}
+
+
+\begin{frame}{Ejemplo}
+Consideremos la MT $M=(\{q_0,q_1,q_2,q_3,q_4\}, \{0,1\}, \{0,1,X,Y,\#\}, \delta,q_0,\#,\{q_4\})$
+donde las transiciones no nulas son las siguientes:
+
+\[
+\begin{array}{ll}
+\delta(q_0,0) = (q_1,X,D) & \delta(q_0,Y) = (q_3,Y,D) \\
+\delta(q_1,0) = (q_1,0,D) & \delta(q_1,1) = (q_2,Y,I)\\
+\delta(q_1,Y) = (q_1,Y,D) & \delta(q_2,0) = (q_2,0,I)\\
+\delta(q_2,X) = (q_0,X,D) & \delta(q_2,Y) = (q_2,Y,I)\\
+\delta(q_3,Y) = (q_3,Y,D) & \delta(q_3,\#) = (q_4,\#,D)\\
+\end{array}
+\]
+
+
+\end{frame}
+
+\begin{frame}{Funcionamiento}
+\[
+\begin{array}{lll}
+\delta(q_0,0) = (q_1,X,D) & \delta(q_0,Y) = (q_3,Y,D)& \delta(q_1,0) = (q_1,0,D) \\
+  \delta(q_1,1) = (q_2,Y,I)& \delta(q_1,Y) = (q_1,Y,D) & \delta(q_2,0) = (q_2,0,I)\\
+\delta(q_2,X) = (q_0,X,D) & \delta(q_2,Y) = (q_2,Y,I)\\
+\delta(q_3,Y) = (q_3,Y,D) & \delta(q_3,\#) = (q_4,\#,D)\\
+\end{array}
+\]
+
+
+\pspicture(0.8,0)(15,4)
+\only<26>{\rput(7,3.5){La palabra $000111$ es aceptada}}
+
+
+\psset{linewidth=1pt}
+\psframe(0.4,0)(1.2,0.8)
+\psframe(1.2,0)(2,0.8)
+{\psframe(2,0)(2.8,0.8)}%
+\psframe(2.8,0)(3.6,0.8)
+\psframe(3.6,0)(4.4,0.8)
+\psframe(4.4,0)(5.2,0.8)
+\psframe(5.2,0)(6,0.8)
+\psframe(6,0)(6.8,0.8)
+\psframe(6.8,0)(7.6,0.8)
+\psframe(7.6,0)(8.4,0.8)
+\psframe(8.4,0)(9.2,0.8)
+\psframe(9.2,0)(10,0.8)
+\rput(1.6,0.4){$\#$}
+\rput(0.8,0.4){\ldots}
+\only<1>{\rput(2.4,0.4){\red 0}}\only<2-6,8-|handout:0>{\rput(2.4,0.4){X}}\only<7|handout:0>{\rput(2.4,0.4){\red X}}
+\only<1>{\rput(3.2,0.4){0}}\only<2,6,8|handout:0>{\rput(3.2,0.4){\red 0}}\only<3-5,7|handout:0>{\rput(3.2,0.4){0}}\only<9-13,15-|handout:0>{\rput(3.2,0.4){X}}\only<14|handout:0>{\rput(3.2,0.4){\red X}}
+\only<-2>{\rput(4,0.4){0}}\only<3,5,9,13,15|handout:0>{\rput(4,0.4){\red 0}}\only<4,6-8,10-12,14|handout:0>{\rput(4,0.4){0}}\only<16-20,22-|handout:0>{\rput(4,0.4){X}}\only<21|handout:0>{\rput(4,0.4){\red X}}
+\only<-3>{\rput(4.8,0.4){1}}\only<4|handout:0>{\rput(4.8,0.4){\red 1}}\only<5-9,11,13-15,17-19,21,23-|handout:0>{\rput(4.8,0.4){Y}}\only<10,12,16,20,22|handout:0>{\rput(4.8,0.4){\red Y}}
+\only<-10>{\rput(5.6,0.4){1}}\only<11|handout:0>{\rput(5.6,0.4){\red 1}}\only<12-16,18,20-22,24-|handout:0>{\rput(5.6,0.4){Y}}\only<17,19,23|handout:0>{\rput(5.6,0.4){\red Y}}
+\only<-17>{\rput(6.4,0.4){1}}\only<18|handout:0>{\rput(6.4,0.4){\red 1}}\only<19-23,25-|handout:0>{\rput(6.4,0.4){Y}}\only<24|handout:0>{\rput(6.4,0.4){\red Y}}
+\only<-24,26|handout:0>{\rput(7.2,0.4){\#}}\only<25|handout:0>{\rput(7.2,0.4){\red \#}}
+\only<-25|handout:0>{\rput(8,0.4){\#}}\only<26|handout:0>{\rput(8,0.4){\red \#}}
+\rput(8.8,0.4){\#}
+\rput(9.6,0.4){\ldots}
+\psframe[framearc=0.2](4.4,1.5)(8.6,2.5)%
+\only<1,8,15,22>{\rput(4.9,2){$\red q_0$}}\only<2-7,9-14,16-21,23->{\rput(4.9,2){$q_0$}}
+\only<1,5-8,12-15,19->{\rput(5.7,2){$q_1$}}\only<2-4,9-11,16-18>{\rput(5.7,2){$\red q_1$}}
+\only<-4,8-11,15-18,22->{\rput(6.5,2){$q_2$}}\only<5-7,12-14,19-21>{\rput(6.5,2){$\red q_2$}}
+\only<-22,26>{\rput(7.3,2){$q_3$}}\only<23-25>{\rput(7.3,2){$\red q_3$}}
+\only<-25>{\rput(8.1,2){$q_4$}}\only<26>{\rput(8.1,2){$\red q_4$}}
+\only<1,7>{\psline[linewidth=1pt]{->}(6.5,1.5)(2.4,0.8)}
+\only<2,6,8,14|handout:0>{\psline[linewidth=1pt]{->}(6.5,1.5)(3.2,0.8)}
+\only<3,5,9,13,15,21|handout:0>{\psline[linewidth=1pt]{->}(6.5,1.5)(4,0.8)}
+\only<4,10,12,16,20,22|handout:0>{\psline[linewidth=1pt]{->}(6.5,1.5)(4.8,0.8)}
+\only<11,17,19,23|handout:0>{\psline[linewidth=1pt]{->}(6.5,1.5)(5.6,0.8)}
+\only<18,24|handout:0>{\psline[linewidth=1pt]{->}(6.5,1.5)(6.4,0.8)}
+\only<25|handout:0>{\psline[linewidth=1pt]{->}(6.5,1.5)(7.2,0.8)}
+\only<26|handout:0>{\psline[linewidth=1pt]{->}(6.5,1.5)(8,0.8)}
+%
+
+
+\endpspicture
+
+\end{frame}
+
+
+\begin{frame}{Lenguaje Aceptado por una MT}
+
+\begin{block}{Lenguaje aceptado por una Máquina de Turing}
+Si $M$ es una máquina de Turing, entonces el lenguaje aceptado es el conjunto de palabras $L(M)$ tales que
+comenzando con esa palabra en la cinta de entrada con el cabezal de lectura al principio de la palabra, entonces podemos llegar a una configuración en la que estamos en un estado final.
+
+
+\end{block}
+
+
+
+\begin{block}{Definición: Recursivamente Enumerable}
+Un lenguaje $L\subseteq A^*$ se dice \alert{recursivamente enumerable (e.r.)} si y solo si existe una máquina de Turing $M = (Q,A,C,\delta ,q_0 , \#,F)$
+tal que $L(M) = L$.
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Parada de una MT}
+
+\begin{block}{Parada en las Máquinas de Turing}
+Una máquina \alert{para} cuando en el estado actual y símbolo de la cinta no hay ninguna transición definida.
+
+Cuando se llega a un estado final $q\in F$ podemos suponer que la Máquina de Turing para, es decir no hay ninguna transición definida.
+
+\end{block}
+
+Existe otro criterio de aceptación: una palabra es aceptada cuando la MT para. La clase de lenguajes aceptada por este criterio es también la
+clase de los lenguajes recursivamente enumerables.
+
+\end{frame}
+
+\begin{frame}{Lenguaje Recursivo}
+
+\begin{block}{Definición}
+Un lenguaje se dice \alert{recursivo} si es aceptado por una MT que siempre para.
+\end{block}
+
+Un lenguaje recursivo es siempre recursivamente enumerable. Los lenguajes recursivos son aquellos cuyo problema de aceptación pueder
+ser resuelto mediante un algoritmo.
+
+En el caso de lenguajes recursivos, podemos suponer que hay dos tipos de estados finales: de aceptación y de rechazo. La máquina acepta cuando
+se llega a un estado de aceptación y rechaza cuando llega a un estado de rechazo.
+
+
+
+
+\end{frame}
+
+\begin{frame}{Máquinas de Turing Calculadoras}
+
+\begin{itemize}
+    \item 
+Una MT tiene siempre asociada una función definida en el conjunto de las entradas $D\subseteq A^*$ en las que la MT para. Si $u\in D$, entonces $f(u)$ es el contenido de la cinta cuando la MT termina (excluyendo los infinitos blancos a la derecha y a la izquierda de lo que hay escrito).
+
+\item Una función calculada por una MT se dice que es \alert{parcialmente calculable}.
+
+\item Cuando la función está definida para todo $A^*$ se dice \alert{calculable total}. 
+
+\end{itemize}
+
+
+
+
+\end{frame}
+
+
+
+
+\begin{frame}{Problemas}
+\scriptsize
+\begin{block}{Definición}
+Un problema ${\rm PROBLEMA(x)}$ ó ${\rm PROBLEMA}$ consta de:
+
+\begin{itemize}
+\item Un conjunto $X$ de \alert{entradas}. Un elemento $x\in X$ se llama una entrada.
+\item Un conjunto $Y$ de \alert{solución}. Un elemento $y\in Y$ se llama una solución.
+\item Una aplicación $R: X \times Y \rightarrow \{0,1\}$ que representa la relación que debe de existir entre las entradas y las soluciones.
+Si $R(x,y) = 1$ también escribiremos $R(x,y)$ simplemente y si $R(x,y)=0$ escribiremos también $\neg R(x,y)$.
+
+
+\end{itemize}
+
+\end{block}
+
+\pause
+
+\begin{block}{Ejemplo}
+Búsqueda de caminos en grafos dirigidos:
+
+\begin{itemize}
+\item Entradas $X$: conjunto formado por las tripletas $(G,ns,nl)$, donde $G$ es un grafo dirigido, $ns$ es un nodo de salida, $nl$ es un nodo de llegada.
+\item Conjunto $Y$: lista de nodos $(n_1,\ldots,n_k)$ ó NO
+\item La relación que debe de haber entre las entradas y las soluciones es que $n_1=ns, n_k=nl$ y todas las parejas $(n_i,n_{i+1})$ sean arcos de $G$.
+La solucíón es NO cuando no existe camino entre los dos nodos.
+
+
+\end{itemize}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Resolución de Problemas}
+
+\begin{itemize}
+\item Los problemas se resuelven mediante algoritmos.
+\item ¿Qué es un algoritmo? En esta asignatura vamos a considerar dos conceptos que son equivalentes:
+
+\begin{itemize}
+\item Un programa en Phyton (Ph) bien escrito sintácticamente y con, al menos, una función definida, la primera de las cuales es la función principal (más adecuados para una resolución efectiva de problemas).
+\item Una Máquina de Turing  (MT) que definiremos en el siguiente tema (más adecuadas para el razonamientos teórico-matemáticos).
+\end{itemize}
+
+\item Un algoritmo ALG \alert{resuelve} un problema ${\rm PROBLEMA}(x)$  cuando el argumento de dicho algoritmo es un elemento $x \in X$ y $ALG(x)$ es un $y\in Y$ tal que $R(x,y)=1$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Problemas y su codificación}
+\small
+\begin{itemize}
+\item Si queremos resolver un problema en un ordenador habrá que codificar las entradas y las soluciones en unos datos que pueda entender el ordenador.
+\item Nosotros vamos a suponer que las entradas y soluciones están siempre codificadas como palabras o cadenas de caracteres.
+\item Esto no supone ninguna restricción ya que cualquier tipo de entrada a un programa se puede representar mediante una cadena de caracteres, así como cualquier tipo de salida.
+\item También supondremos que hay sólo una palabra de entrada y una palabra de salida. Esto tampoco supone restricción ya que un conjunto de palabras se pueden codificar como una sola palabra en la que aparecen las palabras originales encadenadas con un separador para indicar el final de una y el comienzo de la siguiente.
+\item A partir de ahora, en términos generales hablaremos sólo sobre problemas en las que las entradas y las salidas son palabras sobre un alfabeto (\alert{Problema Computacional}), aunque al hablar de un problema concreto hablaremos de grafos, números u otros elementos.
+
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Problemas y su Codificación}
+\begin{itemize}
+
+
+
+\item Cualquier problema se transforma en un problema computacional con un sistema de codificación de las entradas y salidas. 
+\item Puede haber palabras que no sean una codificación correcta de una entrada del problema original. En ese caso, supondremos que a esa entrada le corresponde una salida especial: 'NO'.
+\item En general, nuestro estudio teórico se hará sobre problemas computacionales, pero su resultado se aplicará también a problemas en general, ya que estos resultados no dependerán de la codificación elegida (siempre que ésta sea razonable).
+
+\end{itemize}
+
+
+\end{frame}
+
+\begin{frame}{Codificando Grafos}
+\pspicture(0,2)(5,6)
+\psset{fillstyle=solid,fillcolor=lred}
+\cnode(1.3,5.5){0.15}{a}\rput(0.9,5.7){\small  $a$}
+\cnode(3.3,5.5){0.15}{b}\rput(3.7,5.7){\small  $b$}
+\cnode(1.3,2.5){0.15}{c}\rput(0.9,2.3){\small  $c$}
+\cnode(3.3,2.5){0.15}{d}\rput(3.7,2.3){\small  $d$}
+\cnode(5.3,2.5){0.15}{e}\rput(5.7,2.7){\small  $e$}
+
+
+
+\ncline{a}{b}
+\ncline{b}{d}
+\ncline{c}{d}
+\ncline{a}{c}
+\ncline{d}{e}
+
+\psset{linewidth=2pt,linecolor=red}
+
+
+\only<2>{\ncline{a}{b}
+\ncline{b}{d}
+\ncline{d}{e}
+}
+
+
+\only<3>{\ncline{a}{b}
+\ncline{b}{d}
+\ncline{d}{c}
+\ncline{c}{a}
+}
+
+\endpspicture
+
+Grafo: \texttt{a,b b,d c,d a,c d,e}
+
+\only<2>{
+Camino: \texttt{a,b,d,e}
+}
+
+\only<3>{ 
+Ciclo: \texttt{a,b,d,c}
+}
+
+
+\end{frame}
+
+\begin{frame}{Codificando Grafos Dirigidos}
+\pspicture(0,2)(5,6)
+\psset{fillstyle=solid,fillcolor=lred,arrows=->}
+\cnode(1.3,5.5){0.15}{a}\rput(0.9,5.7){\small  $a$}
+\cnode(3.3,5.5){0.15}{b}\rput(3.7,5.7){\small  $b$}
+\cnode(1.3,2.5){0.15}{c}\rput(0.9,2.3){\small  $c$}
+\cnode(3.3,2.5){0.15}{d}\rput(3.7,2.3){\small  $d$}
+\cnode(5.3,2.5){0.15}{e}\rput(5.7,2.7){\small  $e$}
+
+
+
+\ncline{a}{b}
+\ncline{b}{d}
+\ncline{c}{d}
+\ncline{a}{c}
+\ncline{d}{e}
+
+
+
+
+\endpspicture
+
+Grafo dirigido: \texttt{a,b b,d c,d a,c d,e}
+
+
+
+\end{frame}
+
+
+
+\begin{frame}{Codificando Grafos Con Pesos}
+\pspicture(0,2)(5,6)
+\psset{fillstyle=solid,fillcolor=lred}
+\cnode(1.3,5.5){0.15}{a}\rput(0.9,5.7){\small  $a$}
+\cnode(3.3,5.5){0.15}{b}\rput(3.7,5.7){\small  $b$}
+\cnode(1.3,2.5){0.15}{c}\rput(0.9,2.3){\small  $c$}
+\cnode(3.3,2.5){0.15}{d}\rput(3.7,2.3){\small  $d$}
+\cnode(5.3,2.5){0.15}{e}\rput(5.7,2.7){\small  $e$}
+
+
+
+\ncline{a}{b}\Aput{7}
+\ncline{b}{d}\Aput{3}
+\ncline{c}{d}\Aput{4}
+\ncline{a}{c}\Aput{2}
+\ncline{d}{e}\Aput{5}
+
+
+
+
+\endpspicture
+
+Grafo con pesos: \texttt{a,b,7 b,d,3 c,d,4 a,c,2 d,e,5}
+
+
+
+\end{frame}
+
+\begin{frame}{Tipos de Problemas}
+\begin{itemize}
+\item \alert{Problemas de Búsqueda}: Para una entrada $x$ el problema consiste en encontrar una solución $y$ tal que $R(x,y)$ cuando esta exista y decir 'NO' en caso contrario.
+Ejemplo: dado un grafo no dirigido encontrar un circuito hamiltoniano.
+\item \alert{Problemas de Decisión}: Son aquellos en los que las soluciones son $Y=\{SI,NO\}$ y cada entrada $x$ tiene una única solución. Ejemplo: dado un grafo determinar si tiene un circuito hamiltoniano.
+\item \alert{Problemas de Optimización}: La solución optimiza (minimiza o maximiza) una función definida sobre un conjunto de soluciones factibles asociadas a la entrada. Ejemplo: el problema del viajante de comercio.
+\item \alert{Problemas de función:} Cada entrada $x$ tiene siembre una y sólo una solución. Por ejemplo, dado un número $n$ calcular su cuadrado $n^2$. 
+A la solución que corresponde a la entrada $x$ se le denota también por ${\rm PROBLEMA(x)}$ (también en problemas de decisión).
+
+\end{itemize}
+
+
+\end{frame}
+
+\begin{frame}{Versión Decisión de los problemas}
+Los probemas de decisión son especialmente importantes ya que son simples y es fácil razonar sobre ellos y además cualquier otro problema tiene asociado un problema de decisión:
+
+\begin{itemize}
+\item \alert{Problemas de umbral para problemas de optimización}: Los mismos datos de un problema de optimización más un umbral $K$ y ahora se pregunta si existe una solución de valor mayor o menor que el valor $K$ según sea un problema de máximo o mínimo. Ejemplo: dado un caso del problema del viajante de comercio y un valor $K$ determinar si existe un circuito de coste menor o igual que $K$.
+\item \alert{Problemas de existencia para problemas de búsqueda:} Dado un $x$, determinar si existe un $y$ tal que sea una solución de $x$.
+\item \alert{Problemas de comprobación para problemas de función y búsqueda:} Dado $x$ y una posible solución $y$ determinar si $y$ es una solución de $x$.
+
+
+\end{itemize}
+
+
+\end{frame}
+
+\begin{frame}{Ejemplo}
+
+\begin{itemize}
+\item {\bf Camino mínimo:} Dado un grafo y dos nodos, encontrar un camino de longitud mínima entre estos nodos si este existe (problema de optimización).
+\item {\bf Busqueda de caminos:} Dado un grafo y dos nodos, encontrar un camino entre ambos nodos, en caso de que exista, decir 'NO' en caso contrario.
+\item {\bf Existencia de Caminos:} Dado un grafo y dos nodos, determinar si existe un camino entre ellos (problema de existencia).
+\item {\bf Umbral del camino mínimo:} Dado un grafo, dos nodos, y un umbral $K$ determinar si existe un camino entre estos nodos de longitud menor o igual a $K$ (problema de umbral).
+\item {\bf Problema de comprobación:} Dado un grafo, dos nodos, y un camino, determinar si es un camino que une esos dos nodos (problema de comprobación).  
+
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Problemas de Decisión y Lenguajes}
+
+Un problema  computacional de decisión en el que las entradas se codifican
+como palabras del alfabeto $A$ con el lenguaje de las entradas que tienen respuesta 'SI': {$L({\rm PROBLEMA(x)}) = \set{x\in A^* \st {\rm PROBLEMA}(x) = 'SI'}$}.
+
+
+
+\begin{itemize}
+
+\item Es decir los casos con respuesta {\blue afirmativa}.
+
+\item Un lenguaje $L$ sobre un alfabeto $A$, siempre define también un problema de decisión: dada $x\in A^*$ determinar si $x\in L$.
+
+
+
+
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Problemas y Lenguajes}
+
+\linespread{0.95}\small
+
+\pspicture(10,4)
+\psset{fillstyle=solid}
+
+\psellipse[fillcolor=lyellow](4,2.5)(1.8,1.3)
+\rput(4,4){Palabras de $A^*$}
+\psellipse[fillcolor=lceleste](4,2.3)(1.2,0.9)
+\rput(4,2.9){\tiny Correctas}
+\psellipse[fillcolor=lgreen](4,2.3)(0.7,0.4)
+\rput(4,2.3){\small SI}
+\psline[arrows=->](6.5,1.8)(4.65,2.2)
+\rput(7.6,1.8){Lenguaje}
+
+\endpspicture
+
+
+\vspace*{-10mm}
+\small
+
+
+\begin{itemize}
+
+
+
+\item En muchos casos, la teoría se desarrolla hablando de lenguajes.
+
+
+\item Cuando comenzamos con un problema genérico de decisión y lo transformamos en un problema computacional mediante una codificación de las entradas, las palabras que no son una codificaci\'on correcta de un
+ejemplo del problema se meten en el mismo 'saco' que los casos en los que la respuesta es 'NO'.
+
+
+\item La identificación de las codificaciones correctas (palabras que corresponden
+realmente a un ejemplo del problema) se considera que no es importante desde
+el punto de vista computacional y no se tendrá en cuenta. 
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Problemas y Lenguajes}
+
+\begin{center}
+{\scriptsize \alert{
+Un problema de decisión + Una codificación $\equiv$ Problema Computacional 'SI' 'NO'} }
+
+{\scriptsize \alert{
+ $\equiv$ Problema Computacional 'SI' 'NO' $\equiv$ Lenguaje}}
+\end{center}
+
+
+
+
+\begin{itemize}
+
+
+
+\item Las definiciones sobre lenguajes se pueden transformar en definiciones sobre
+los problemas asociados. Los problemas cuyos lenguajes son recursivos se llaman \alert{decidibles} o \alert{calculable} y los que no lo son \alert{indecidibles} o \alert{no calculables}. Esta terminología se aplica también a los lenguajes.
+
+\item Los problemas cuyos lenguajes son r.e. se llaman \alert{semidecidibles} o \alert{parcialmente calculables}.
+
+\item La identificación de las codificaciones correctas (palabras que corresponden
+realmente a un ejemplo del problema) se considera que no es importante desde
+el punto de vista computacional (en todos los ejemplos el reconocimiento de una entrada correcta se puede
+realizar en tiempo lineal).
+
+\end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Problema Contrario}
+\small
+Dado un problema de decisión ${\rm PROBLEMA}$, el problema contrario de ${\rm PROBLEMA}$, es el problema ${{\rm C-PROBLEMA}}$ que intercambia las salidas 'SI' y 'N0' o de forma
+más precisa ${\rm PROBLEMA}(x) = 'SI' \Leftrightarrow {{\rm C-PROBLEMA}}(x) = 'NO'$.
+
+\begin{block}{Problemas contrarios y lenguajes}
+El lenguaje asociado al problema contrario de ${\rm PROBLEMA}$ es el lenguaje complementario del lenguaje del lenguaje asociado a ${\rm PROBLEMA}$:
+
+\[ L({{\rm C-PROBLEMA}}) = \overline{L({\rm PROBLEMA})} \]
+
+\end{block}
+
+\pause
+
+\alert{Nota:} Cuando hablamos de problemas genéricos, esto no es del todo exacto: ya que las codificaciones incorrectas estarán englobadas con el 'SI' en el lenguaje complementario o problema contrario, pero nosotros consideraremos que esta propiedad también se aplica a los problemas genéricos sin tener esto en cuenta: en realidad no importa como se traten las codificaciones incorrectas, ya que estas son siempre fáciles de detectar.
+
+
+\end{frame}
+
+
+
+\begin{frame}{Ejemplo: Isomorfismo de subgrafos}
+
+\begin{itemize}
+
+
+\item  {$X$}: \Blue{Datos}
+
+\RedViolet{Dos grafos} {$G_1=(V_1,E_1)$} \RedViolet{y} {$G_2=(V_2,E_2)$}
+
+
+\item {$Y$}: \Blue{'SI','NO'} (Problema de Decisión)
+
+\RedViolet{{\bf Relación:} \Black{Respuesta 'SI' corresponde a} ¿Contiene {\verde $G_1$} \RedViolet{un subgrafo isomorfo a} {\verde $G_2$}\RedViolet{?}}
+
+Es decir, existe un subconjunto {$V'\subseteq V_1$} y un subconjunto
+de aristas
+{ $E' \subseteq E_1$} tal que {\verde $E' \subseteq  V'\times V'$}
+ y existe una aplicación biyectiva
+{$f:V_2 \rightarrow V'$} de tal manera que se verifica
+{ \[ (u,v) \in E_2 \Leftrightarrow (f(u),f(v)) \in E' \]
+}
+
+\end{itemize}
+\end{frame}
+
+
+
+
+\begin{frame}{Ejemplo: restar números en unario}
+
+\begin{itemize}
+\item Vamos a diseñar una MT que resta números en unario.
+
+\item Para dos números naturales $n,m\in \mathbb{N}$ calcula $f(n,m)$ que es igual a $n-m$ si $n\geq m$ y 0 si
+$n<m$.
+
+\item La entrada debe de ser $0^n10^m$ y la salida debe de ser una confiración en la que en la cinta esté $0^{f(n,m)}$
+rodeado de blancos. No nos preocupa cual es la salida si la entrada no es correcta (no corresponde a dos series de ceros
+separadas por un 1).
+
+\item La MT será $M=(\{\{q_0,q_1,q_2,q_3,q_4,q_5,q_6\},\{0,1\},\{0,1,\#\},\delta,q_0,\#,q_6)$
+
+
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Restar números en unario: función de transición}
+$\delta$ viene dada por la siguiente tabla:
+
+\begin{tabular}{c|ccc}
+Estado & $0$ & $1$ & $\#$ \\\hline
+$q_0$ & $(q_1,\#,D)$ &  $(q_5,\#,D)$ & -- \\
+$q_1$ & $(q_1,0,D)$ &  $(q_2,1,D)$ & -- \\
+$q_2$ & $(q_3,1,I)$ &  $(q_2,1,D)$ & $(q_4,\#,I)$ \\
+$q_3$ & $(q_3,0,I)$ &  $(q_3,1,I)$ & $(q_0,\#,D)$ \\
+$q_4$ & $(q_4,0,I)$ &  $(q_4,\#,I)$ & $(q_6,0,D)$ \\
+$q_5$ & $(q_5,\#,D)$ &  $(q_5,\#,D)$ & $(q_6,\#,D)$ \\
+$q_6$ & -- &  --  & -- \\
+\end{tabular}
+
+
+\end{frame}
+
+
+\begin{frame}{Programación de Máquinas de Turing: recordando símbolos}
+
+\begin{itemize}
+\item Una MT puede diseñarse para que recuerde un símbolo del alfabeto de trabajo (o del alfabeto de entrada).
+
+\item Por ejemplo, si queremos que se recuerde un símbolo de $B$ cuando está en el estado $q$, entonces basta
+con cambiar el estado $q$ por las parejas de estados $[q,b]$ donde $b\in B$.
+
+\item A menudo queremos que se recuerde un símbolo en cualquier estado y entonces el conjunto de estados
+sería el conjunto de las parejas $Q'\times B$ formadas por un elemento $q\in Q'$ y un símbolo $b\in B$.
+
+\item Escribir los estados de esta forma ayuda a comprender el significado de los mismos.
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Ejemplo}
+Vamos a hacer una máquina de Turing que reconozca el lenguaje $\mathbf{01^*+10^*}$: la Máquina tiene que recordar
+el primer símbolo leído y después comprobar que nunca más aparezca.
+
+La Máquina es $M=(Q,\{0,1\},\{0,1,\#\},\delta,[q_0,\#],\{[q_1,\#]\})$ donde
+\begin{itemize}
+\item $Q=\{q_0,q_1\}\times \{0,1,\#\}$
+\item Las posibles transiciones de $\delta$ son:
+\begin{enumerate}
+\item $\delta([q_0,B],a) = ([q_1,a],a,D)$ para $a=0$ o $a=1$.
+\item $\delta([q_1,a],\overline{a}) = ([q_1,a],\overline{a},D)$, donde $\overline{a}$ es el complementario de $a$ (esto es, $\overline{a}=1$ si $a=0$ y
+ $\overline{a}=0$ si $a=1$).
+ \item $\delta([q_1,a],\#) = ([q_1,\#],\#,D)$
+
+\end{enumerate}
+
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Programación de Máquinas de Turing: pistas múltiples}
+\small
+\begin{itemize}
+\item A menudo es útil pensar que la MT tiene una cinta con varias pistas: en lugar de tener una sola casilla, disponemos
+de varias casillas en cada posición donde poder escribir un símbolo.
+\item Tener dos cintas equivale a suponer que el alfabeto de trabajo está formado por los elementos de $B\times B$ y tener $k$ cintas a suponer
+que el alfabeto de trabajo es $B^k$.
+
+
+
+\end{itemize}
+
+\pspicture(0.8,0)(15,4)
+
+
+\psset{linewidth=1pt}
+\psframe(0.4,0)(1.2,0.8)
+\psframe(1.2,0)(2,0.8)
+{\psframe(2,0)(2.8,0.8)}
+\psframe[linecolor=red](2.8,0)(3.6,0.8)
+\psframe(3.6,0)(4.4,0.8)
+\psframe(4.4,0)(5.2,0.8)
+\psframe(5.2,0)(6,0.8)
+\psframe(6,0)(6.8,0.8)
+\psframe(6.8,0)(7.6,0.8)
+\psframe(7.6,0)(8.4,0.8)
+\psframe(8.4,0)(9.2,0.8)
+\psframe(9.2,0)(10,0.8)
+
+\psframe(0.4,0.8)(1.2,1.6)
+\psframe(1.2,0.8)(2,1.6)
+{\psframe(2,0.8)(2.8,1.6)}%
+\psframe[linecolor=red](2.8,0.8)(3.6,1.6)
+\psframe(3.6,0.8)(4.4,1.6)
+\psframe(4.4,0.8)(5.2,1.6)
+\psframe(5.2,0.8)(6,1.6)
+\psframe(6,0.8)(6.8,1.6)
+\psframe(6.8,0.8)(7.6,1.6)
+\psframe(7.6,0.8)(8.4,1.6)
+\psframe(8.4,0.8)(9.2,1.6)
+\psframe(9.2,0.8)(10,1.6)
+
+\psframe(0.4,1.6)(1.2,2.4)
+\psframe(1.2,1.6)(2,2.4)
+{\psframe(2,1.6)(2.8,2.4)}%
+\psframe[linecolor=red](2.8,1.6)(3.6,2.4)
+\psframe(3.6,1.6)(4.4,2.4)
+\psframe(4.4,1.6)(5.2,2.4)
+\psframe(5.2,1.6)(6,2.4)
+\psframe(6,1.6)(6.8,2.4)
+\psframe(6.8,1.6)(7.6,2.4)
+\psframe(7.6,1.6)(8.4,2.4)
+\psframe(8.4,1.6)(9.2,2.4)
+\psframe(9.2,1.6)(10,2.4)
+
+\rput(3.2,0.4){X}
+\rput(3.2,1.2){Y}
+\rput(3.2,2.0){Z}
+
+\rput(0,0.5){
+\psframe[framearc=0.2](4.4,2.5)(8.6,3.5)%
+{\rput(5.3,3){$\red q$} \psframe(7.1,2.6)(7.9,3.4) \rput(7.5,3){A}
+ }}
+
+\psline[linewidth=1pt,linecolor=red]{->}(6.5,3)(3.2,2.4)
+\endpspicture
+
+\end{frame}
+
+\begin{frame}{Ejemplo}
+
+Una forma de utilizar las pistas múltiples es imaginar que una pista se usa para los datos y otra para poner una marca.
+Vamos a diseñar una MT que acepte el lenguaje $L = \{ wcw \,|\, w \in \{0,1\}^+\}$.
+
+La MT tiene los siguientes elementos $M=(Q,A,B,\delta, [q_1,\#], [\#,\#], \{[q_9,\#]\})$ donde
+\begin{itemize}
+\item $Q=\{q_1,q_2,\ldots,q_9\}\times [0,1]$ (podemos recordar $0,1$.
+
+\item $B=\{0,1,c,\#\}\times \{\#,*\}$
+\item $A=\{0,1,c\}$. $0$ se identifica con $[0,\#]$ y $1$ se identifica con $[1,\#]$
+
+\item La función de transición $\delta$ se especifica en la siguiente pantalla.
+
+\end{itemize}
+
+
+
+\end{frame}
+
+
+\begin{frame}{Ejemplo: Función de Transición}
+\small
+$a$ y $b$ pueden ser $0,1$.
+\[
+\begin{array}{ll}
+\delta([q_1,\#],[a,\#]) = ([q_2,a],[a,*],D) & \delta([q_2,a],[b,\#]) = ([q_2,a],[b,\#],D)\\
+\delta([q_2,a],[c,\#]) = ([q_3,a],[c,\#],D) & \delta([q_3,a],[b,*]) = ([q_3,a],[b,*],D)\\
+\delta([q_3,a],[a,\#]) = ([q_4,\#],[a,*],I) & \delta([q_4,\#],[a,*]) = ([q_4,\#],[a,*],I)\\
+\delta([q_4,\#],[c,\#]) = ([q_5,\#],[c,\#],I) & \delta([q_5,\#],[a,\#]) = ([q_6,\#],[a,\#],I)\\
+\delta([q_6,\#],[a,\#]) = ([q_6,\#],[a,\#],I) & \delta([q_6,\#],[a,*]) = ([q_1,\#],[a,*],D)\\
+\delta([q_5,\#],[a,*]) = ([q_7,\#],[a,*],D) & \delta([q_7,\#],[c,\#]) = ([q_8,\#],[c,\#],D)\\
+\delta([q_8,\#],[a,*]) = ([q_8,\#],[a,*],D) & \delta([q_8,\#],[\#,\#]) = ([q_9,\#],[\#,\#],D)\\
+\end{array}
+\]
+
+
+
+
+\end{frame}
+
+
+\begin{frame}{Subrutinas}
+\scriptsize
+\begin{itemize}
+\item Una \alert{subrutina} en una MT es un conjunto de estados que realiza una acción concreta.
+\item En este
+conjunto de estados habrá un estado inicial y otro estado que sirve como estado de retorno.
+\item No se añade ninguna funcionalidad nueva, sólo es una forma de organizar los estados de una MT
+agrupando aquellos que realizan una tarea concreta y suponiendo que siempre podemos movermos
+a ese conjunto de estados.
+\item La MT no tiene un sistema de llamadas que permita saber a qué posición y en qué estado hay que volver.
+\item La posición se puede recordar con una pista adicional y un símbolo extra que indique la casilla en la que
+se tiene que posicionar.
+\item El estado se puede determinar haciendo varias copias del último estado de la subrutina, una para cada estado al que
+haya que volver. El número de copias es finito.
+\item Siempre que hagamos un conjunto de estados para una tarea determinada, por ejemplo, desplazar el contenido
+de todas las casillas a partir de la posición actual un lugar a la derecha, supondremos que esta tarea siempre
+la podemos hacer en una MT sin necesidad de especificar los estados.
+
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ejemplo}
+\begin{itemize}
+\item Vamos a diseñar una MT que multiplique números en binario escritos en base 1: la MT comenzará con una cadena de la
+forma $0^m10^n$ en la cinta, y terminará con $0^{mn}$ al final. No nos preocupamos se la MT tienen una entrada mal escrita. Finalizará con algo en la cinta que no tendrá sentido, en general.
+\item En etapas sucesivas, la cinta va a contener cadenas de la forma $0^i10^n10^{kn}$ donde $i+k=m$ para valores de $k=1,\ldots,m$.
+\item En un paso básico se cambia el primer cero del primer grupo por un blanco y se añaden $n$ ceros al último grupo: se pasa de  $0^i10^n10^{kn}$ a  $0^{i-1}10^n10^{(k+1)n}$.
+    \item Finalmente la subcadena $10^n1$ se sustituye por blancos.
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Ejemplo: Subrutina}
+
+Vamos a diseñar un conjunto de estados que copia $n$ ceros al final de la  cinta cuando está situada justo al principio de la serie de $n$ ceros. Termina en la misma posición de la cinta en el estado $q_5$.
+
+Tiene los siguientes estados y estructura:
+
+\[
+\begin{array}{ll}
+\delta(q_1,0) = (q_2,X,D) & \\
+\delta(q_2,0) = (q_2,0,D) & \delta(q_2,1) = (q_2,1,D)\\
+\delta(q_2,\#) = (q_3,0,I) &\\
+\delta(q_3,0) = (q_3,0,I) & \delta(q_3,1) = (q_3,1,I)\\
+\delta(q_3,X) = (q_1,X,D) & \delta(q_1,1) = (q_4,1,I)\\
+\delta(q_4,X) = (q_4,0,I) & \delta(q_4,1) = (q_5,1,D)\\
+\end{array}
+\]
+
+
+
+
+
+
+\end{frame}
+
+
+
+
+\begin{frame}{Estructura del Programa}
+
+ \begin{itemize}
+ \item Pasamos de la configuración en la que hay  $0^m10^n$ en la cinta y estamos colocados al principio de esta
+ palabra a la configuración en la que en la cinta hay $0^m10^n1$ y estamos colocados al principio de la palabra.
+
+  \[
+\begin{array}{ll}
+\delta(q_0,0) = (q_{0},0,D) & \delta(q_0,1) = (q_{0},1,D)\\
+\delta(q_0,\#) = (q_{13},1,I) & \delta(q_{13},0) = (q_{13},0,I)\\
+\delta(q_{13},1) = (q_{13},1,I) & \delta(q_{13},\#) = (q_{14},\#,D)\\
+\end{array}
+\]
+
+
+  \item Miramos si hay un $0$ al principio, lo sustituimos por un blanco, $\#$, y nos ponemos en situación para copiar $n$ ceros al final.
+
+  \[
+\begin{array}{ll}
+\delta(q_{14},0) = (q_6,\#,D) & \\
+\delta(q_6,0) = (q_6,0,D) & \delta(q_6,1) = (q_1,1,D)\\
+\end{array}
+\]
+
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Estructura del Programa (II)}
+
+ \begin{itemize}
+\item Después de hacer la copia, estamos en $q_5$ y desde este estado, volvemos a la posición inicial si hay más $0$ en la primera serie o finalizamos si ya no hay más ceros ($q_{12}$ es el estado final de parada):
+ \[
+\begin{array}{ll}
+\delta(q_5,0) = (q_7,0,I) & \delta(q_7,1) = (q_8,1,I) \\
+\delta(q_8,0) = (q_9,0,I) & \delta(q_8,\#) = (q_{10},\#,D)\\
+\delta(q_9,0) = (q_9,0,I) & \delta(q_9,\#) = (q_{14},\#,D)\\
+\delta(q_{10},1) = (q_{11},\#,D) & \\
+\delta(q_{11},0) = (q_{11},\#,D) &  \delta(q_{11},1) = (q_{12},\#,D)
+\end{array}
+\]
+
+
+ \end{itemize}
+
+
+
+\end{frame}
+
+
+\begin{frame}{Ejercicios}
+ \begin{itemize}
+  \item Rediseñar las MT de los ejercicios anteriores introduciendo las técnicas de programación de almacenamiento de símbolo, multipista o subrutinas.
+  \item Diseñar una subrutina que desplace todos los símbolos desde la posición actual a la derecha, dejando un espacio  en dicha posición en el que se pueda escribir un carácter. Debe de terminar con la cabeza de lectura en la misma posición en la que se terminó.
+  \item Escribir una subrutina que comience en una posición con un cero y se mueva a la derecha de todos los ceros hasta que alcance un uno o un blanco. Se suponen que en la cinta solo hay caracteres del conjunto $\{0,1,\#\}$. Si se comienza con un carácter que es distinto de cero, la MT debe de pararse. Utilizar dicha rutina para escribir una MT que acepte todas las cadenas de ceros y unos, que no tengan dos unos consecutivos.
+ \end{itemize}
+
+
+\end{frame}
+
+
+
+\begin{frame}{Variaciones de la MT básica}
+  \begin{itemize}
+   \item Extensiones:
+
+
+ \begin{itemize}
+  \item \alert{MT que se pueden quedar en la misma posición en un paso}: no es necesario moverse a la izquierda o derecha y pueden quedarse en el mismo sitio (S).
+  \item \alert{MT con múltiples cintas}: hay distintas cintas en las que se puede leer o escibir y una cabeza de lectura para cada una de ellas.
+  \item \alert{MT no deterministas}: hay distintas transiciones que puede realizar una MT en una configuración dada.
+ \end{itemize}
+ \item Limitaciones:
+ \begin{itemize}
+  \item \alert{MT con cintas semiilimitadas}: la cinta de la MT es ilimitada sólo por la derecha y en la izquierda tiene un tope.
+ \end{itemize}
+
+\end{itemize}
+Ninguna de estas modificaciones cambiará la potencialidad de las MT.
+
+\end{frame}
+
+\begin{frame}{MT que se pueden quedar en la misma posición en un paso}
+ \begin{itemize}
+  \item En estas MT se supondrá que  $\delta(q,b)$  puede ser vacío (no definido) o una tripleta
+        $(p,c,M)$ donde $p\in Q, c\in B, M\in \{I,D,S\}$.
+	El símbolo $S$ indica que el cabezal de lectura no se mueve en ninguna dirección y permanece en el mismo sitio.
+ \item Esto no supone ninguna potencialidad adicional, ya que si $\delta(q,b) = (p,c,S)$, esto lo podemos simular
+ con un nuevo estado $r_p$ por cada estado $p$ de la MT con estos movimientos haciendo, $\delta(q,b) = (r_p,d,D)$ y desde
+  todos los estados $r_p$ lo único que se puede hader es movernos a la izquierda: $\delta(r_p,d) = (p,d,I)$ para todo estado $r_p$ y todo símbolo $d$ de $B$.
+  \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{MT con Múltiples Cintas}
+
+ \begin{itemize}
+  \item En estas MTs suponemos que existen $k$ cintas ilimitadas en las que leer y escribir.
+  \item Las diferencias entre múltiples pistas y múltiples cintas son:
+    \begin{itemize}
+     \item Múltiples pistas no supone una modificación de la definición de MT, simplemente es una forma de visualizar
+     la cinta de una MT en la que el alfabeto de trabajo es un producto cartesiano $B= B'\times B'$, es decir cada símbolo está formado por una pareja de símbolos básicos. El tener múltiples cintas si implicará una modificación de la definición. Ahora a cada $(q,b_1,\ldots,b_k)$, $\delta$ le podrá asignar un vector $(p,c_1,\ldots,c_k,M_1,\ldots,M_k)$.
+     \item Cuando hay múltiples cintas, el cabezal de lectura podrá estar en una posición distinta en cada cinta. Por eso hay que especificar qué movimiento $M_i$ hay que realizar en cada cinta $i$, además de lo que se ve en cada cinta $b_i$ y lo que se escribe en cada una $c_i$. Suponemos que el movimiento de cada cinta puede ser $\{I,D,S\}$.
+    \end{itemize}
+
+ \end{itemize}
+
+
+\end{frame}
+
+
+
+
+
+\begin{frame}{MT con Múltiples Cintas}
+
+ \begin{block}{Configuración}
+  Será un vector $(q,u_1,w_1,u_2,w_2,\ldots,u_k,w_k)$, donde $q$ es el estado en el que está la MT, $u_i$ es la parte
+  de la palabra que hay a la izquierda del cabezal de lectura de la cinta $i$ y $w_i$ la parte de la palabra que hay
+  en la cinta $i$ a partir del cabezal de lectura de esa cinta hacia la derecha (incluyendo el símbolo que se lee en ese momento).
+ \end{block}
+
+
+\pspicture(0.8,0)(15,4)
+
+
+\psset{linewidth=1pt}
+\psframe(0.4,0)(1.2,0.8)
+\psframe(1.2,0)(2,0.8)
+{\psframe(2,0)(2.8,0.8)}%
+\psframe(2.8,0)(3.6,0.8)
+\psframe(3.6,0)(4.4,0.8)
+\only<1>{\psframe[linecolor=red](4.4,0)(5.2,0.8)}\only<2|handout:0>{\psframe(4.4,0)(5.2,0.8)}
+\only<1>{\psframe(5.2,0)(6,0.8)}\only<2|handout:0>{\psframe[linecolor=red](5.2,0)(6,0.8)}
+\psframe(6,0)(6.8,0.8)
+\psframe(6.8,0)(7.6,0.8)
+\psframe(7.6,0)(8.4,0.8)
+\psframe(8.4,0)(9.2,0.8)
+\psframe(9.2,0)(10,0.8)
+
+
+
+\psframe(0.4,1.6)(1.2,2.4)
+\psframe(1.2,1.6)(2,2.4)
+\only<1>{{\psframe(2,1.6)(2.8,2.4)}}\only<2|handout:0>{{\psframe[linecolor=red](2,1.6)(2.8,2.4)}}   %
+\only<1>{\psframe[linecolor=red](2.8,1.6)(3.6,2.4)}\only<2|handout:0>{\psframe(2.8,1.6)(3.6,2.4)}
+\psframe(3.6,1.6)(4.4,2.4)
+\psframe(4.4,1.6)(5.2,2.4)
+\psframe(5.2,1.6)(6,2.4)
+\psframe(6,1.6)(6.8,2.4)
+\psframe(6.8,1.6)(7.6,2.4)
+\psframe(7.6,1.6)(8.4,2.4)
+\psframe(8.4,1.6)(9.2,2.4)
+\psframe(9.2,1.6)(10,2.4)
+
+\only<1>{
+\rput(4.8,0.4){X}
+\rput(3.2,2.0){Z}
+}
+
+
+\only<2|handout:0>{
+\rput(4.8,0.4){Y}
+\rput(3.2,2.0){R}
+\rput(5.6,0.4){T}
+\rput(2.4,2.0){Y}
+
+}
+
+\rput(0,0.5){
+\psframe[framearc=0.2](4.4,2.5)(8.6,3.5)%
+{\only<1>{\rput(5.3,3){$\red p$}} \only<2>{\rput(5.3,3){$p$}} \only<1>{\rput(6.3,3){$q$}} \only<2|handout:0>{\rput(6.3,3){${\red p}$}}
+ }}
+
+\only<1>{
+\psline[linewidth=1pt,linecolor=red]{->}(6.5,3)(3.2,2.4)
+\psline[linewidth=1pt,linecolor=red]{->}(6.5,3)(4.8,0.8)
+}
+
+\only<2|handout:0>{
+\psline[linewidth=1pt,linecolor=red]{->}(6.5,3)(2.4,2.4)
+\psline[linewidth=1pt,linecolor=red]{->}(6.5,3)(5.6,0.8)
+}
+
+
+
+
+\endpspicture
+
+ \end{frame}
+\begin{frame}{Lenguaje Aceptado y Función Calculada}
+
+\begin{block}{Lenguaje Aceptado}
+El aceptado por una MT con múltiples cintas es el conjunto de palabras $u$ tales que empezando en una configuración
+en la que en la primera cinta está la palabra $u$ y el resto de las cintas son vacías y el cabezal de lectura de la
+primera cinta está en el primer símbolo de $u$ y en cualquier casilla de las otras cintas termina en un estado de aceptación.
+\end{block}
+
+
+\begin{block}{Función Calculada}
+La función parcial $f$  es calculada por una MT si para cada palabra $u$ para la que está definida $f(u)$, si la MT comienza con  $u$ en la primera cinta y el resto de las cintas vacías y el cabezal de lectura de la
+primera cinta está en el primer símbolo de $u$  (configuración inicial) se llega a una configuración
+en la que estamos en un estado final y el contenido de la última cinta es $f(u)$. Si $u\not\in D$ entonces la máquina no para.
+
+\end{block}
+
+
+\end{frame}
+
+
+
+\begin{frame}{Equivalencia}
+
+\scriptsize
+
+ Está claro que si un lenguaje es aceptado por una MT con una cinta puede hacerlo por una MT con varias cintas. El recíproco también es cierto.
+ \begin{block}{Teorema}
+  Todo lenguaje aceptado por una MT con varias cintas es recursivamente enumerable.
+ \end{block}
+
+Supongamos que $M$ es la MT con $k$ cintas, vamos a simular su funcionamiento con una MT $N$ con una sola cinta.
+\vspace{2mm}
+\pause
+
+La MT $N$ tendrá una cinta con $2k$ pistas. En cada par de pistas se simula una cinta de $M$. En una de las pistas
+se coloca un símbolo especial $*$ en el lugar en el que se encuentre el cabezal de la MT de $k$ pistas, en la otra pista
+se coloca el contenido de la cinta de $M$.
+
+\pause
+
+La MT $N$ almacena en la unidad de control los $k$ símbolos que contiene $M$. Para ello comienza a revisar la cinta
+de izquierda a derecha y cada vez que encuentra un símbolo lo almacena en su correspondiente lugar de la unidad de control.
+Lleva un contador donde empieza en $0$ y se aumenta en 1 cada vez que encuentra un símbolo hasta llegar a $k$ (el valor de $k$
+es fijo y se puede almacenar).
+
+\pause
+Una vez hecho esto, tiene todos los elementos para realizar la transición de la MT de $k$ cintas, para ello se va colocando en cada una de las posiciones señaladas de cada una de las cintas y realiza la transición correspondiente, escribiendo el símbolo que
+corresponda y moviendo la señal de posición del cabezal de lectura.
+
+\pause
+Los estados de aceptación de $N$ son aquellos estados que corresponden a los estados de aceptación de $M$.
+
+
+\end{frame}
+
+\begin{frame}{Simulación: complejidad en tiempo}
+\small
+\begin{block}{Teorema}
+El tiempo empleado por la MT $N$ del teorema anterior en simular $n$ pasos de la MT de $k$ cintas $M$ es $O(n^2)$.
+\end{block}
+\scriptsize
+Para la demostración, basta tener en cuenta:
+\begin{itemize}
+\item Después de $n$ movimientos de la MT $M$ la diferencia entre las posiciones de los distintos cabezales de
+lectura es, a lo más, $2n$. Al principio podemos suponer que todos están en la misma posición y, en cada paso, se
+alejan a lo más en dos posiciones (si dos cabezales se mueven en distintas direcciones).
+\item Para ver los contenidos de las distintas casillas en las cintas en la máquina $N$ nos hacen falta $2n$ pasos
+como máximo.
+\item Ahora nos movemos de derecha a izquierda y cada vez que encontramos un marcador de posicionamiento, realizamos
+la transición correspondiente. Esta transición, a lo más, necesita 2 movimientos (para llevarlo a cabo y volver a la
+posición en la que estábamos).
+Esto implica $2n + 2k$ movimientos.
+
+\item Si le sumamos a lso $2n$ iniciales, hacen $4n+2k$ por cada movimiento, así que los $n$ movimientos
+implicarán como máximo $n(4n+2k)$ que es
+de orden $O(n^2)$, teniendo en cuenta que $k$ es constante.
+
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Máquinas de Turing No Deterministas}
+\small
+\begin{block}{Definición}
+Una \alert{Máquinas de Turing No Determinista (MTND)} tiene la misma definición que una MT con la única
+diferencia que ahora $\delta(q,a)$ puede ser un conjunto finito de tripletas
+
+\centerline{$  \{ (q_1,b_1,M_1),\ldots,(q_k,b_k,M_k)  \}           $}
+\end{block}
+
+\begin{block}{Cálculo}
+El cálculo asociado a una MTND se define de forma similar a una MT. Ahora en una configuración en la que está en el
+estado $q$ y ve $a$ en la cinta puede evolucionar con cualquiera de las tripletas $(q_i,b_i,M_i)$: puede ir a $q_i$ escribir
+$b_i$ y hacer el movimiento $M_i$ para $i=1,\ldots,k$.
+\end{block}
+
+\begin{block}{Lenguaje Aceptado}
+Es el conjunto de todas las palabras aceptadas.
+
+Acepta una palabra cuando para la configuración inicial asociada a la palabra, existe una sucesión de movimientos posibles que
+permiten llegar a un estado de aceptación y parar. No importa que haya otras computaciones posibles que no lleguen a un estado de aceptación.
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Equivalencia MTND y MT}
+Toda MT es una MTND por lo que todo lenguaje recursivamente enumerable es también aceptado por una MTND. También se da el inverso.
+
+\begin{block}{Teorema}
+Si un lenguaje $L$ es aceptado por una MTND, entonces es recursivamente enumerable.
+\end{block}
+
+\scriptsize
+Suponemos $m$ el número máximo de opciones en la MTND.
+\begin{itemize}
+\item Utilizamos una MT con dos cintas.
+\item En la primera tenemos una suceción de configuraciones $(q,u,v)$ separadas por un símbolo $\Box$, también existe una marca $*$ en la {\em configuración activa}.
+    \item Inicialmente hay sólo una configuración: la configuración inicial.
+    \item En cada momento se coge la configuración activa, se copia en la cinta auxiliar, nos vamos al final de la primera cinta y se realizan todas las transiciones posibles sobre la configuración de la cinta auxiliar colocándolas al final de la primera cinta.
+        \item Se busca la configuración marcada y se pasa a procesar la siguiente.
+        \item Si en algún momento sale una configuración con un estado de aceptación terminamos.
+        \item El procedimiento hace una búsqueda en anchura exhaustiva de todos los posibles cálculos de la MTND. Si en uno se acepta, lo encontrará.
+
+
+\end{itemize}
+
+
+\end{frame}
+\begin{frame}{Equivalencia MTND y MT. Relación entre el tiempo de las dos máquinas}
+\begin{itemize}
+    \item Si para una entrada la MTND  tarda un tiempo $n$ en la determinista tardará un tiempo $d^n$.
+
+\end{itemize}
+\end{frame}
+
+
+
+
+\begin{frame}{Cintas semiilimitadas}
+\small
+Podemos suponer que las cintas son ilimitadas sólo por la derecha y que la palabra de entrada se escribe a partir de
+la primera casilla. Para ello, vamos a demostrar que todo lenguaje se puede aceptar sin escribir a la izquierda de la
+primera casilla que ocupa la palabra de entrada, lo que equivale a suponer que no existe cinta a la izquierda de la palabra de entrada.
+
+\begin{block}{Teorema}
+Todo lenguaje aceptado por una MT $M_2$ es también aceptado por una MT $M_1$ con las siguientes restricciones:
+\begin{enumerate}
+\item $M_1$ nunca escribe el espacio en blanco $\#$
+\item La cabeza de $M_1$ nunca se mueve hacia la izquierda de su posición actual.
+
+
+\end{enumerate}
+
+\end{block}
+
+La primera condición es muy fácil de conseguir añadiendo un nuevo símbolo a $M_1$   que es otro espacio en blanco $\#'$.
+
+Si $M_2$ escribe un espacio en blanco $\delta_2(q,a) = (p,\#,M)$, entonces $M_1$ escribe el nuevo blanco:  $\delta_1(q,a) = (p,\#',M)$. Después, cada transición $\delta_1(q,\#')$ se hace idéntica a  $\delta_2(q,\#)$.
+
+
+
+
+\end{frame}
+
+\begin{frame}{Cintas semiilimitadas}
+Para la segunda condición, una cinta ilimitada por ambos extremos se simula con una cinta ilimitada sólo por la derecha
+con dos pistas y la siguiente estructura:
+
+\pspicture(0.8,0)(15,2)
+
+
+\psset{linewidth=1pt}
+
+\psframe(1.2,0)(2,0.8)
+{\psframe(2,0)(2.8,0.8)}%
+\psframe(2.8,0)(3.6,0.8)
+\psframe(3.6,0)(4.4,0.8)
+\psframe(4.4,0)(5.2,0.8)
+\psframe(5.2,0)(6,0.8)
+\psframe(6,0)(6.8,0.8)
+\psframe(6.8,0)(7.6,0.8)
+\psframe(7.6,0)(8.4,0.8)
+\psframe(8.4,0)(9.2,0.8)
+\psframe(9.2,0)(10,0.8)
+
+
+\psframe(1.2,0.8)(2,1.6)
+{\psframe(2,0.8)(2.8,1.6)}%
+\psframe(2.8,0.8)(3.6,1.6)
+\psframe(3.6,0.8)(4.4,1.6)
+\psframe(4.4,0.8)(5.2,1.6)
+\psframe(5.2,0.8)(6,1.6)
+\psframe(6,0.8)(6.8,1.6)
+\psframe(6.8,0.8)(7.6,1.6)
+\psframe(7.6,0.8)(8.4,1.6)
+\psframe(8.4,0.8)(9.2,1.6)
+\psframe(9.2,0.8)(10,1.6)
+\rput(1.6,1.2){$X_0$}\rput(2.4,1.2){$X_1$}\rput(3.2,1.2){$X_2$}
+\rput(1.6,0.4){$\rhd$}\rput(2.4,0.4){$X_{-1}$}\rput(3.2,0.4){$X_{-2}$}
+\endpspicture
+\scriptsize
+
+Si $M_2 = (Q_2,A,B_2,\delta_2,q_2,\#,F_2)$ entonces $M_1 = (Q_1,A\times \{\#\},B_1,\delta_1,q_0,[\#,\#],F_1)$
+donde
+
+\begin{itemize}
+\item Los estados de $M_1$ son $\{q_0,q_1\}\cup (Q_2\times \{S,I\})$. Los estados $q_0$ y $q_1$ sirven para preparan
+la cinta de entrada (por ejemplo, poner el tope $\rhd$ en la pista inferior). En los otros estados tenemos que especificar
+el valor $S$ (pista superior) o $I$ (pista inferior) además del estado.
+
+\item Los símbolos de trabajo de $M_1$ son $B_2\times B_2$, es decir todas las parejas  de símbolos de trabajo de $M_2$.
+Cada símbolo $a\in A_2$ de $M_2$ se identifica con el símbolo $[a,\#]$ de $M_1$.
+Además en $B_1$ están todas las parejas $[b,\rhd]$ donde $b\in B_2$. Este símbolo $\rhd$ se usa como tope para saber que estamos en el extremo izquierdo de la cinta.
+
+
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Cintas semiilimitadas}
+\small
+\begin{itemize}
+\item $\delta_1(q_0,[a,\#] ) = (q_1,[a,\rhd],D)$ para cualquier $a\in B_2$
+\item $\delta_1(q_1,[a,\#]) = ([q_2,S],[a,\#],I)$ (nos movemos a la izquierda y decimos que estamos arriba)
+\item Si $\delta_2(q,a) = (p,b,M)$, entonces para todo $c\in B_2$
+\begin{enumerate}\small
+\item $\delta_1([q,S],[a,c]) = ([p,S],[b,c],M)$
+\item $\delta_1([q,I],[c,a]) = ([p,I],[c,b],\overline{M})$, donde $\overline{M}$ es el movimiento de sentido opuesto a $M$.
+\end{enumerate}
+\item Si $\delta_2(q,a) = (p,b,D)$ entonces $\delta_1([q,I],[a,\rhd]) =\delta_1([q,S],[a,\rhd]) =  ([p,S],[b,\rhd],D)$
+
+\small Si estamos al principio de la cinta, siempre se supone que el símbolo activo es el superior. Allí se escribe y si nos movemos a la derecha
+el superior es el activo.
+\item Si $\delta_2(q,a) = (p,b,I)$ entonces $\delta_1([q,I],[a,\rhd]) = \delta_1([q,S],[a,\rhd]) = ([p,I],[b,\rhd],D)$
+
+\small Si estamos al principio de la cinta, siempre se supone que el símbolo activo es el superior. Allí se escribe y si nos movemos a la izquierda
+el infererior es el activo.
+
+\end{itemize}
+
+Los estados de aceptación $F_1$ de $M_1$ es el conjunto de estados $F_2\times \{S,I\}$.
+\end{frame}
+
+
+
+\begin{frame}{Cintas Semiilimitadas}
+
+ \begin{itemize}
+  \item Cuando usamos cintas semiilimitadas, supondremos desde el principio que tenemos el símbolo
+  $\rhd$ a la izquierda de cada una de las cintas que se usen y que si se llega a ese símbolo inmediatamente nos vamos hacia la derecha en el próximo movimiento.
+  \item Esto no supone ninguna limitación, ya que toda MT se puede simular con una con estas restricciones: siempre podemos incluir ese símbolo al principio de la palabra de entrada, desplazando todos los símbolos una casilla a la derecha y después como hemos visto siempre se puede simular la MT
+  con una de cintas semiilimitadas en las que nunca se pasa a la izquierda de la palabra de entrada.
+ \end{itemize}
+
+
+
+\end{frame}
+
+
+
+\begin{frame}{Palabras y Números}
+ \scriptsize
+ Supongamos un alfabeto $A=\{a_1,\ldots,a_n\}$. Podemos establecer una correspondencia biyectiva entre las  palabras
+ sobre este alfabeto y los números naturales. Supongamos $w=a_{i_k}\ldots,a_{i_1}$, entonces el número de $w$ que denotaremos como $N(w)$ es $\sum_{j=1}^k i_j.n^{j-1}$,
+ siendo $N(\epsilon) = 0$.
+
+
+ \begin{block}{Ejemplo}
+  Si $A= \{0,1,2\}$, $N(\epsilon) = 0, N(0) = 1, <1> = 2, N(2) = 3, N(202) = 3 + 1 \times 3 + 3\times 3^2$
+
+ \end{block}
+
+Dado un alfabeto $A=\{a_1,\ldots,a_n\}$, Si $m$ es un número natural, siempre se puede encontrar una cadena, que denotaremos como $C(m)$ o como $w_m$ cuya codificación sea $m$. Esto se puede conseguir de la siguiente forma,
+
+\begin{itemize}
+ \item Si $m=0$, $C(m) = \epsilon$
+
+\item Si $m>0$, sea
+    \[ i = \left\{ \begin{array}{ll}
+               R(m,n) & \mbox{ si } n \mbox{ no divide a } m\\
+	       n & \mbox{ si } n \mbox{ divide a } m\\
+                   \end{array}\right.
+		   \]
+       \[ p = \left\{ \begin{array}{ll}
+         [m/n]      & \mbox{ si } n \mbox{ no divide a } m \\
+	 {[m/n]}-1 & \mbox{ si } n \mbox{ divide a } m \\
+                   \end{array} \right.
+		   \]
+		   donde $R(m,n)$ es el resto de la división entera de $m$ entre $n$ y $[m/n]$ es la división entera de $m$ entre $n$.
+		
+		   Entonces $C(m) = C(p)a_i$.
+		
+		
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Distintos alfabetos}
+ Si tenemos dos alfabetos $A$ y $B$ podemos establecer una aplicación biyectiva entre las palabras de ambos alfabetos $f:A^* \rightarrow B^*$:
+
+
+ \begin{itemize}
+  \item Sea $w\in A^*$. entonces la codificamos como número $N_A(w)$ y la decodificamos como palabra de $B^*$:
+  $f(w) = C_B(N_A(w))$
+ \end{itemize}
+
+\pause
+ Es suficiente trabajar sobre un sólo alfabeto. Usualmente, lo haremos sobre el alfabeto $\{0,1\}$ (para desarrollar la teoría) aunque lo haremos sobre alfabetos más amplios (ASCII) para un caso práctico.
+
+\end{frame}
+
+
+\begin{frame}{Orden Total en las Palabras de un Alfabeto}
+\begin{itemize}
+\item Si $A= \{a_1,\ldots,a_n\}$ nosotros siempre vamos a considerar el siguiente orden total en sus palabras:
+\begin{itemize}
+\item $u_1 \leq  u_2$ si y solo si se da una de las siguientes condiciones:
+\begin{enumerate}
+\item $u_1 = u_2$
+\item $|u_1|<|u_2|$
+\item  $|u_1|=|u_2|$ y $u_1$ precede a $u_2$ en orden alfabético, teniendo en cuenta que $a_1 < a_2 < \cdots < a_n$. Es decir si 
+$u_1 = a_{r_1} \ldots a_{r_{i}}a_{s_1} \ldots a_{s_m}$ y $u_2 = a_{r_1} \ldots a_{r_{i}}a_{l_1} \ldots a_{l_m}$ y $s_1<l_1$ (el primer símbolo en el que son distintas las palabras es menor en $u_1$ que en $u_2$.
+\end{enumerate}
+\end{itemize}
+\item El orden alfabético como tal no es operativo ya que no podemos establecer un ciclo infinito que recorra todas las palabras: hay infinitas palabras que empiezan por $a_1$ antes de las palabras que empiezan por $a_2$ y nunca se llegaría a ellas.
+\end{itemize}
+\end{frame}
+
+
+
+
+\begin{frame}{Codificando Máquinas de Turing}
+ \scriptsize
+ Se le puede asignar a cada MT sobre un alfabeto $\{0,1\}$ una cadena y un número natural. Para ello, suponemos
+
+\begin{itemize}
+ \item Los estados son $\{q_1,\ldots,q_k\}$. El estado inicial es $q_1$ y hay un único estado final $q_2$ (esto siempre se puede conseguir).
+ \item  Los símbolos de $B$ son $\{a_1,a_2,\ldots,a_m\}$ donde $a_{1}$ es $0$, $a_2$ es $1$ y $a_3$ es el símbolo blanco.
+ \item Al movimiento izquierda le asignamos un $1$ y al de la derecha un $2$. Este número será $u(M)$.
+\end{itemize}
+
+La codificación de la MT se realiza de la siguiente forma:
+
+\begin{itemize}
+ \item Cada transición $\delta(q_i,a_j) = (q_k,a_l,M)$ se codifica como $0^i10^j10^k10^l10^{u(M)}$.
+ \item Todas las transiciones se van añadiendo a la codificación separadas por $11$.
+\end{itemize}
+
+Una vez calculada la cadena $w=<M>$, podemos calcular su número $N(<M>)$ con el alfabeto $\{0,1\}$, según el procedimiento que hemos visto para asignar números a palabras. Este número también se denotará como $N(M)$.
+
+Cada número natural corresponderá a una MT, o corresponderá a una cadena sin sentido alguno. Sea $MT(n)$ la MT correspondiente al número $n$ o
+{\em 'Nula'} si no hay MT asociada al número $n$. También denotaremos como $M_n$. a la MT con número $n$.
+
+
+
+
+\end{frame}
+
+\begin{frame}{Codificando Máquinas de Turing y Entradas}
+
+\begin{itemize}
+ \item Para codificar una MT $M$ y una palabra $w$ sobre el alfabeto $\{0,1\}$, podemos codificar $M$ como hemos visto y después añadir $111$ seguido de $w$, dando lugar a la cadena $<M,w>$
+\end{itemize}
+
+
+\end{frame}
+
+
+\begin{frame}{El lenguaje de diagonalización}
+ \scriptsize
+ Vamos a definir un lenguaje $L_d$ sobre $\{0,1\}$ que no es r.e.
+ Este lenguaje se conoce como \alert{lenguaje de diagonalización}.
+
+ \begin{block}{Lenguaje de Diagonalización}
+ 
+Sea $w\in \{0,1\}^*$, $w\in L_d$ si y solo si la MT $M$ cuya codificación es $w = <M>$ no acepta $w$.
+
+Se interpreta que si $w$ no es un MT correcta, entonces representa una MT con un sólo estado y ninguna transición (siempre rechaza).
+
+
+ \end{block}
+
+ Si $w_0, w_1, w_2,\ldots $ son todas las palabras de $\{0,1\}^*$ ordenadas, entonces 
+ 
+ 
+\scriptsize
+\pspicture(0,0)(15,3.8)
+
+
+
+\rput(5,1.5){
+$\begin{array}{c|ccccc}
+   & w_0 & w_1 & w_2 & w_3 & \ldots \\\hline
+w_0  & 0 & 0 & 0 & 0 &  \ldots \\
+w_1  & 1 & 0 & 1 & 0 &  \ldots \\
+w_2  & 1 & 1 & 0 & 0 &  \ldots \\
+w_3  & 0 & 1 & 0 & 1 &  \ldots \\
+.  & . & . & . & . &  \ldots \\
+.  & . & . & . & . &  \ldots \\\hline
+\only<2>{\red L_d & \red {1}  & \red {1} & \red {1} & \red {0}  &  \ldots\\}
+\end{array}$
+
+
+\psline(-3.5,1.02)(-0.9,-0.35)
+\psline(-3,1.04)(-0.6,-0.1)
+
+\rput(-1.4,1.6){Palabras}
+\rput{R}(-4.3,0.25){Máquinas}
+
+
+}
+
+
+
+\endpspicture
+
+
+
+
+
+\end{frame}
+
+
+\begin{frame}{$\White{L_d}$ no es r.e.}
+
+ \begin{block}{Teorema}
+$L_d$ no es r.e.
+\end{block}
+
+Supongamos una MT $M$ que acepta $L_d$. Dicha MT estará definida sobre el alfabeto $\{0,1\}$.
+Dicha máquina acepta palabras $w$ tales que la MT cuya codificación es $w$ no acepta la palabra $w$.
+
+Sea $w_M$ la codificación de la MT $M$: $w_M = R(M)$.
+
+
+\begin{itemize}
+ \item Si $w_M\in L_d$ entonces $M$ acepta $w_M$ y la MT cuya codificación es $w_M$ acepta la palabra $w_M$ y, por la definición de $L_d$, $w_M\not\in L_d$.
+  \item Si $w_M\not\in L_d$ entonces $M$ no acepta $w_M$ y la MT cuya codificación es $w_M$ no acepta la palabra $w_M$ y, por la definición de $L_d$, $w_M\in L_d$.
+\end{itemize}
+Con lo que la existencia de una MT $M$ que acepte $L_d$ nos lleva a una contradicción.
+
+
+
+\end{frame}
+
+
+\begin{frame}{Problema de Diagonalización}
+A la versión problema de decisión del lenguaje de diagonalización le llamaremos \alert{Problema de Diagonalización} y lo notaremos como ${\rm DIAGONAL(M)}$.
+
+Consiste en determinar si dada una máquina de Turing $M$, entonces $M$ no acepta cuando se lee a ella misma.
+
+\end{frame}
+
+
+\begin{frame}{Recordatorio: Problemas y Lenguajes}
+
+
+\pspicture(10,6)
+\psset{fillstyle=solid,fillcolor = lyellow,arrows = ->}
+
+\rput(1,5){\ovalnode{A}{Lenguaje $L$}}
+
+
+\rput(9,5){\ovalnode{B}{Problema Decisión ${\rm PROBLEMA}$}}
+\psset{fillstyle=none}
+\ncarc{A}{B}\naput{Dada $u$, ¿es $u\in L$?}
+
+\ncarc{B}{A}\naput{Conjunto $x$, es tal que ${\rm PROBLEMA}(x) = SI$}
+
+\psset{fillstyle=solid,fillcolor = lyellow,arrows = -}
+
+\rput(1.5,2){\ovalnode{C}{\small Máquina Turing Acept.}}
+
+
+\rput(9.5,2){\ovalnode{D}{\small Algoritmo SI/NO}}
+
+
+\ncline{C}{D}\naput{\small Aceptar $\equiv$ Responder SI}
+
+\endpspicture
+
+
+\end{frame}
+
+
+\begin{frame}{Recordatorio: Problemas y Lenguajes}
+
+\begin{itemize}
+\item Lenguaje {recursivamente enumerable}  $\equiv$ Problema \alert{semidecidible}
+
+\begin{itemize}
+\item Existe una MT que acepta las palabras del lenguaje. Para las palabras del lenguaje la MT puede rechazar o ciclar.
+\item Existe un algoritmo que responde correctamente las entradas cuya salida es 'SI', para las entradas de 'NO' el algoritmo puede decir 'NO' o ciclar
+
+\end{itemize}
+
+\item Lenguaje {recursivo}  $\equiv$ Problema \alert{decidible}
+
+\begin{itemize}
+\item Existe una MT que acepta las palabras del lenguaje y rechaza las palabras que no son del lenguaje (nunca cicla).
+\item Existe un algoritmo que responde correctamente las entradas cuya salida es 'SI' y aquellas cuya salida es 'NO' (nunca cicla).
+
+\end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+
+\begin{frame}{Complementarios de los lenguajes recursivos y r.e.}
+ Si $L \subseteq A^*$, el complementario de $L$ respecto a $A^*$ se denotará como $\overline{L}$.
+
+ \begin{block}{Teorema}
+  Si $L$ es un lenguaje recursivo, entonces $\overline{L}$ también lo es.
+ \end{block}
+ \scriptsize
+ \begin{demo}
+  Si $L$ es recursivo, entonces es aceptado por una MT que siempre para. Se construye $\overline{M}$ con las siguientes características:
+  \begin{itemize}
+   \item Los estados de aceptación de $M$ se convierten en estados de rechazo de $\overline{M}$ donde no se realizan nuevas transiciones.
+   \item $\overline{M}$ tiene un nuevo estado $r$ que es de aceptación y que no tiene transiciones definidas.
+   \item Para cada estado $p$ de $M$ que no sea de aceptación y para cada símbolo de la cinta $a\in B$ para el que no haya definida una transición, se añade $\delta(p,a) = (r,a,D)$.
+  \end{itemize}
+  Está claro que $\overline{M}$ acepta el lenguaje $\overline{L}$ y siempre termina, ya que $M$ lo hace.
+
+ \end{demo}
+
+
+
+\end{frame}
+
+
+\begin{frame}{Complementarios de los lenguajes recursivos y r.e.}
+
+ \begin{block}{Teorema}
+  Si $L$ y $\overline{L}$ son ambos r.e., entonces $L$ es recursivo.
+ \end{block}
+ \scriptsize
+ \begin{demo}
+ Sea $M_1$ la MT que acepta $L$ y $M_2$ la MT que acepte $\overline{L}$. Vamos a construir una MT $M$ con dos cintas: en una funciona como $M_1$ y en la otra como $M_2$.
+
+$M$ es una máquina que funciona como $M_1$ y $M_2$ a la vez (como en el autómata producto). El conjunto de estados de $M$ es el producto $Q_1 \times Q_2$ donde $Q_1$ es el conjunto de estados de $M_1$ y $Q_2$ el de $M_2$. En cada paso, se pasa al estado que correspone según $M_1$ y al estado que corresponde según $M_2$.
+
+ La MT termina cuando una de las dos máquinas termina.
+
+ Los estados de aceptación de $M$ son las parejas, en las que el primer elemento es un estado de aceptación de $M_1$.
+
+ Está claro que $M$ acepta $L$ y siempre termina, ya que toda palabra $u\in A^*$ está en $L$ o en $\overline{L}$.
+ En el primer caso, $M_1$ termina y en el segundo lo hace $M_2$. Por lo tanto $M$ siempre termina.
+
+
+ \end{demo}
+
+El lenguaje $L_d$ no es r.e. Su complementario podría ser r.e., pero nunca recursivo. De hecho, es r.e.
+
+\end{frame}
+
+
+\begin{frame}{El Lenguaje Universal}
+\scriptsize
+ \begin{block}{Definición}
+  El \alert{lenguaje universal} $L_u$ es el conjunto de todas $<M,w>$ donde $M$ tiene como alfabeto de entrada $\{0,1\}$, $w$ está definida sobre el mismo alfabeto y tales que la MT $M$ acepta la cadena $w$.
+ \end{block}
+ 
+ 
+
+\begin{block}{Problema Universal}
+A la versión problema de decisión del lenguaje universal le llamaremos \alert{Problema Universal} y lo notaremos como ${\rm UNIVERSAL(M.w)}$.
+
+Consiste en determinar si dada una máquina de Turing $M$ y una entrada $w$, entonces $M$ acepta $w$.
+
+\end{block}
+
+
+ \begin{block}{Teorema}
+  El lenguaje $L_u$ es r.e.
+ \end{block}
+\end{frame}
+\begin{frame}{Demostración}
+
+ La idea básica es construir una MT $M_u$ que lea la codificación $R(M,w)$ simule la MT $M$ sobre la entrada $w$ y termine cuando termina $M$, aceptando si lo hace $M$. Esta MT se llama Máquina de Turing Universal.
+ Está claro que si hace la simulación, aceptará cuando $M$ acepta $w$.
+  $M_u$ contiene varias cintas:
+ \begin{itemize}
+  \item En la primera contiene la codificación de $M$ y $w$
+  \item En la segunda contiene lo que sería la cinta de $M$ para la entrada $w$. Un símbolo $a_i\in B$ se representa como $0^i$ y los distintos símbolos se separan por un $1$.
+  \item En la tercera cinta representa el estado de $M$. El estado $q_i$ se representa mediante $0^i$
+  \item La cuarta cinta se utiliza para cálculos auxiliares
+ \end{itemize}
+
+
+
+
+\end{frame}
+
+\begin{frame}{Demostración (cont.)}
+\scriptsize
+\begin{enumerate}
+  \item Primero $M_u$ examina $M$ y $w$ para asegurarse de que la entrada es correcta.
+  \item Inicializa la segunda cinta con $w$. El $0$ se codifica como $01$. El $1$ se codifica como $001$. Cada vez que introduzca un blanco lo tendrá que hacer como $0001$. Todo de acuerdo con los códigos vistos.
+  \item Inicializa la tercera cinta con $0$ que corresponde con el estado inicial (suponemos que es $q_1$).
+  \item Simula los movimientos. Tendrá que localizar en la primera cinta $0^i10^j10^k10^l10^m$ donde $q_i$ es el estado en el que se encuentra, $0^j1$ es lo que se ve en la segunda cinta. Si no lo encuentra para. Entonces debe de ejecutar el movimiento correspondientes:\scriptsize
+  \begin{enumerate}
+
+   \item Cambiar el la cinta 3, el estado a $0^k$
+   \item Sustituir $0^j$ en la cinta 2 por $0^l$
+   \item Hacer el movimiento en la cinta 2, según sea $m$ ($m=1$ a la izquierda, $m=2$ a la derecha).
+
+  \end{enumerate}
+\item Si $M$ pasa a un estado de aceptación (el estado $q_2$), entonces $M_u$ para y acepta.
+ \end{enumerate}
+
+
+\end{frame}
+
+\begin{frame}{Indecibilidad del Lenguaje Universal}
+ \scriptsize
+ \begin{block}{Teorema}
+  El lenguaje universal $L_u$ no es recursivo.
+ \end{block}
+
+ \begin{demo}
+ Por reducción al absurdo.
+ \begin{itemize}
+  \item Si $L_u$ fuese recursivo, entonces $\overline{L_u}$ también sería recursivo.
+  \item Si $M$ es una MT que aceptase $\overline{L_u}$, construiríamos la siguiente MT, $M'$:
+    \begin{itemize}
+    \item Si $M'$ lee $w$ entonces, convierte $w$ en $w111w$ (como la codificación de $(w,w)$).
+    \item Entonces pasa a funcionar como $M$, aceptando si $M$ acepta.
+    \item $M'$ acepta $w$ si y solo sí, $M$ acepta $w111w$. Es decir $w111w\not\in L_u$. Esto es la MT cuya
+    codificación es $w$ no acepta la palabra $w$. Esto es equivalente a que $w\in L_d$.
+    \end{itemize}
+
+    \item Hemos construido una MT que acepta $L_d$, en contra de lo que sabemos: $L_d$ no es r.e.
+ \end{itemize}
+
+
+
+ \end{demo}
+
+
+\end{frame}
+
+
+
+\begin{frame}{Reducción (en términos de lenguajes)}
+\small Si $L_1 \subseteq A^*$ y $L_2\subseteq B^*$ son lenguajes,
+ el lenguaje $L_1$ se \alert{reduce} al lenguaje $L_2$ si existe un algoritmo $M$ (una MT) que siempre para y calcula una función $f: A^* \rightarrow B^*$  tal que para toda entrada 
+ $w\in A^*$, $w\in L_1 \Leftrightarrow f(w)\in L_2$.
+ 
+
+
+
+
+\pspicture(8,5)
+\psset{framearc=0.2}
+\onslide*<2->{\psframe[linecolor=red,fillstyle=solid,fillcolor=lyellow](2,4)(4,2)
+\rput(3,3){\blue $M$}
+\psline{->}(0.5,3)(2,3)
+\rput(1.1,3.3){\verde \small $w$}}
+\psframe[linecolor=red,fillstyle=solid,fillcolor=lyellow](6,4)(8,2)
+\rput(7,3.5){\scriptsize \blue MT}
+\rput(7,3){\blue $L_2$}
+\psline{->}(4,3)(6,3)
+\psline{->}(8,3)(10,3)
+\onslide*<2->{\rput(5,3.3){\verde \small $f(w)$}}
+\rput(9.2,3.3){\verde \scriptsize SI/NO}
+\onslide*<3>{
+\psframe[linecolor=red,fillstyle=solid,fillcolor=lgreen](1.7,4.8)(8.3,1.7)
+\psframe[linecolor=red,fillstyle=solid,fillcolor=lyellow](2,4)(4,2)
+\rput(3,3){\blue $M$}
+\psline{->}(0.5,3)(2,3)
+\rput(1.1,3.3){\verde \small $w$}
+\psframe[linecolor=red,fillstyle=solid,fillcolor=lyellow](6,4)(8,2)
+\rput(7,3.5){\scriptsize \blue MT}
+\rput(7,3){\blue $L_2$}
+\psline{->}(4,3)(6,3)
+\psline{->}(8,3)(10,3)
+\rput(5,3.3){\verde \small $f(w)$}
+\rput(5,4.5){\scriptsize \blue MT}
+\rput(5,4.15){\blue $L_1$}
+}
+\endpspicture
+
+
+ \vspace{-1.2cm}
+ \begin{block}{Teorema}
+  Si $L_1$ se reduce a $L_2$, entonces si $L_1$ no es recursivo, tampoco  lo es $L_2$ y si $L_1$ no es r.e., tampoco lo es $L_2$.
+ \end{block}
+
+
+
+\end{frame}
+
+
+\begin{frame}{Reducción (en términos de problemas)}
+\small Sean ${\rm PROBLEMA}_1$ y ${\rm PROBLEMA}_2$ problemas de decisión,
+ entonces decimos que ${\rm PROBLEMA}_1$ se \alert{reduce} a  ${\rm PROBLEMA}_2$ si existe un algoritmo $ALG(w)$ que siempre para y calcula una función $f(w)$  tal que para toda entrada $w$ a ${\rm PROBLEMA}_1$, tenemos que ${\rm PROBLEMA}_2$ produce la misma respuesta para la entrada $f(w) = ALG(w)$.
+
+
+
+
+\pspicture(8,5)
+\psset{framearc=0.2}
+\onslide*<2->{\psframe[linecolor=red,fillstyle=solid,fillcolor=lyellow](2,4)(4,2)
+\rput(3,3){\blue $ALG$}
+\psline{->}(0.5,3)(2,3)
+\rput(1.1,3.3){\verde \small $w$}}
+\psframe[linecolor=red,fillstyle=solid,fillcolor=lyellow](6,4)(8,2)
+\rput(7,3.5){\scriptsize \blue ALG1}
+\rput(7,3){\blue ${\rm PROBLEMA}_2$}
+\psline{->}(4,3)(6,3)
+\psline{->}(8,3)(10,3)
+\onslide*<2->{\rput(5,3.3){\verde \small $f(w)$}}
+\rput(9.2,3.3){\verde \scriptsize SI/NO}
+\onslide*<3>{
+\psframe[linecolor=red,fillstyle=solid,fillcolor=lgreen](1.7,4.8)(8.3,1.7)
+\psframe[linecolor=red,fillstyle=solid,fillcolor=lyellow](2,4)(4,2)
+\rput(3,3){\blue $ALG$}
+\psline{->}(0.5,3)(2,3)
+\rput(1.1,3.3){\verde \small $w$}
+\psframe[linecolor=red,fillstyle=solid,fillcolor=lyellow](6,4)(8,2)
+\rput(7,3.5){\scriptsize \blue ALG2}
+\rput(7,3){\blue ${\rm PROBLEMA}_2$}
+\psline{->}(4,3)(6,3)
+\psline{->}(8,3)(10,3)
+\rput(5,3.3){\verde \small $f(w)$}
+\rput(5,4.5){\scriptsize \blue ALG1}
+\rput(5,4.15){\blue ${\rm PROBLEMA}_1$}
+}
+\endpspicture
+
+\vspace*{-1.5cm}
+Una \alert{reducción} de ${\rm PROBLEMA}_1$ a ${\rm PROBLEMA}_2$ es una algoritmo $ALG(x)$ de las entrandas de ${\rm PROBLEMA}_1$  a las entrandas de ${\rm PROBLEMA}_2$ de tal forma que
+
+\[ {\rm PROBLEMA}_1(x) = {\rm PROBLEMA}_2(ALG(x)) \]
+
+
+
+
+\end{frame}
+
+\begin{frame}{Reducción (en términos de problemas)}
+\begin{block}{Teorema}
+  Si ${\rm PROBLEMA}_1$ se reduce a ${\rm PROBLEMA}_2$, entonces si ${\rm PROBLEMA}_1$ es indecidible, también lo es ${\rm PROBLEMA}_2$ y si ${\rm PROBLEMA}_1$ no es semidecidible, tampoco lo es ${\rm PROBLEMA}_2$.
+ \end{block}
+ 
+Sea $ALG(w)$ el algoritmo de la reducción de   ${\rm PROBLEMA}_1$ a ${\rm PROBLEMA}_2$. Supongamos que $ALG2(x)$ es un algoritmo que hace a ${\rm PROBLEMA}_2$ semidecidible (decidible), entonces el algoritmo:
+ 
+  \Blue{\texttt{
+\begin{tabbing}
+   ALG1\=(x)\\
+   \> w = ALG(x)\\
+   \> Return (ALG2(w))\\
+   \end{tabbing}
+}}
+
+hará al problema ${\rm PROBLEMA}_1$ semidecidible (decidible).
+
+Por lo tanto si ${\rm PROBLEMA}_1$ no es semidecidible (decidible), tampoco lo puede ser ${\rm PROBLEMA}_2$.
+
+
+\end{frame}
+
+
+\begin{frame}{MTs que aceptan el lenguaje vacío}
+\small
+ Definimos los siguientes lenguajes sobre el alfabeto $\{0,1\}$:
+ \begin{itemize}
+  \item $L_e$ conjunto de palabras $w$ tales que la MT $M$ sobre $\{0,1\}$ cuya coficación es $w$ no acepta ninguna palabra ($L(M) = \emptyset$).
+  \item $L_{ne}$ conjunto de palabras $w$ tales que la MT $M$ sobre $\{0,1\}$ cuya coficación es $w$  acepta alguna palabra ($L(M) \neq \emptyset$).
+ \end{itemize}
+
+
+\begin{block}{Teorema}
+ $L_{ne}$  es r.e.
+\end{block}
+\scriptsize
+\begin{demo}
+ Hay una MT no determinista $M$ que acepta $L_{ne}$:
+ \begin{itemize}
+\item  $M$ lee $w$ que codifica una MT $N$, entonces con el algoritmo no determinista genera una palabra de entrada $u$.
+
+\item   Después pone a simular $N$ sobre $u$ con la MT universal $M_u$.
+
+\item   Si $M_u$ para y acepta, entonces $M$ acepta $w$.
+\end{itemize}
+\end{demo}
+
+
+\end{frame}
+
+
+
+ 
+
+\begin{frame}{Problema {\rm VACIO(M)}}
+
+\begin{itemize}
+\item {\rm VACIO(M)} es la versión de problema de $L_e$: dada una MT $M$, determinar si acepta el lenguaje vacío.
+\item {\rm C-VACIO(M)} es la versión de problema de $L_{ne}$: dada una MT $M$, determinar si acepta un  lenguaje distinto del vacío.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{MTs que aceptan el lenguaje vacío}
+\scriptsize
+\begin{block}{Teorema}
+{$L_{ne}$ no es recursivo}
+ \end{block}
+\scriptsize
+\begin{demo}
+Vamos a demostrarlo usando los problemas asociados. Vamos a reducir {\rm UNIVERSAL(M,w)} and {\rm C-VACIO(M')}. Eso consiste en un algoritmo {\rm ALG(M,w)} que calcula una MT $M'$ de tal manera que 
+{\rm UNIVERSAL(M,w)} tenga la misma solución que {\rm C-VACIO(M')}. Este funciona de la siguiente forma:
+
+ \begin{itemize}
+  \item Supongamos una entrada $(M,w)$ vamos a construir una MT  $M'$ que funciona de la siguiente forma.
+  \item $M'$ ignora su entrada $x$ y coloca en la cinta de entrada $w$. Si la longitud de $w$ es $n$, esto se puede hacer con $n$ estados. Cada estado $q_i$ escribe el símbolo $i$ de $(M,w)$ y se mueve a la derecha.
+  Después pasaría a un nuevo estado en el que borra lo que quede de $x$.
+  \item $M'$ se mueve a la izquierda hasta el primer símbolo de $w$.
+  \item $M'$ pasa al estado inicial de  $M$ con $w$ y funciona como $M$ para $w$.
+  \item  La salida de $M'$ es la misma que la de $M$ para $w$.
+ \end{itemize}
+Está claro que $M$ acepta $w$ si y solo si $M'$ acepta alguna palabra. 
+De hecho $L(M') = A^*$ si $M$ acepta $w$ y $L(M') = \emptyset$ si $M$ no acepta $w$.
+
+
+\end{demo}
+
+
+
+
+\end{frame}
+
+
+\begin{frame}{Demostración Gráfica y Consecuencia}
+ Dada una entrada $(M,w)$ la reducción construye la siguiente MT:
+ 
+ 
+ \pspicture(10,5.5)
+ \psset{framearc=0.2}
+ \psframe[linecolor=red,fillstyle=solid,fillcolor=lyellow](2,5)(6,1) 
+ \psline[arrows=->](0,3)(2,3)
+ \rput(1,3.2){$x$}
+  \psframe[linecolor=red,fillstyle=solid,fillcolor=lgreen](4,3.5)(5,2.5)
+  \rput(4.5,3.7){$M$}
+  \psline[arrows=->](2.5,3)(4,3)
+   \rput(3,3.2){$w$}
+ \psline[arrows=->](5,3)(7,3)
+  \rput(6.5,3.2){SI/NO}
+ 
+ \endpspicture
+ 
+ 
+ 
+\begin{block}{Teorema}
+ $L_e$ no es r.e. \Gray{ (si lo fuese, entonces $L_{ne}$ sería recursivo)}
+\end{block}
+ 
+\end{frame}
+
+
+
+
+\begin{frame}{Propiedades de los r.e.}
+\small
+ Propiedad lenguaje r.e. $\leftrightarrow$ Propiedad de los lenguajes de las MTs
+
+ Una propiedad de los lenguajes r.e. se identifica con el problema de saber si el lenguaje de una MT verifica esa propiedad. 
+ 
+ Es una problema de decisión  del tipo:
+ Dada una MT $M$, ¿verifica el lenguaje $L(M)$ la propiedad $P$?
+
+ \begin{ejemplo}{Propiedades}
+ 
+  Saber si el lenguaje de una MT es finito.
+
+ \end{ejemplo}
+
+ No es una propiedad de los r.e. saber si una MT tiene más de 10 estados.
+
+ \begin{block}{Definición}
+ Una propiedad de los lenguajes r.e. se dice \alert{trivial} si para toda MT su lenguaje aceptado no verifica la propiedad o  para toda MT su lenguaje aceptado siempre verifica la propiedad.
+ \end{block}
+
+ \end{frame}
+
+
+
+
+
+ \begin{frame}{Teorema de Rice}
+
+ \begin{block}{Teorema de Rice}
+  Toda propiedad no trivial sobre los lenguajes r.e. es indecidible
+ \end{block}
+\scriptsize
+\begin{demo}
+
+Llamemos {\rm NOTRIVIAL(M)} a dicha propiedad  no trivial y 
+supongamos una propiedad no trivial y supongamos que el lenguaje vacío aceptado por la MT $M_e$ no verifica la propiedad  que otro lenguaje $L$ aceptado por la MT $M_L$ si verifica la propiedad. 
+
+ Vamos a reducir el problema {\rm UNIVERSAL(M,w)}  a esta propiedad. Supongamos $(M,w)$ una MT y su entrada construimos $M'$ de la siguiente forma (se supone que tiene una entrada $x$ en la primera cinta):
+
+ \begin{itemize}
+  \item $M'$ tiene dos cintas. En la segunda coloca a $w$ y empieza trabajando sobre esta cinta con las mismas transiciones de $M$. Si termina y no acepta, entonces $M'$ no acepta.
+  \item Si $M$ termina y acepta con $w$, entonces empieza a funcionar como $M_L$ sobre la entrada $x$ en la primera cinta y tiene la misma salida que $M_L$.
+ \end{itemize}
+Está claro que si $M$ acepta $w$, entonces el lenguaje de $M'$ es $L$ y verifica la propiedad. Si  $M$ no acepta $w$, entonces el lenguaje de $M'$ es vacío y no verifica la propiedad. Con esto se acaba la reducción y la propiedad no es decidible.
+
+Si el lenguaje vacío acepta la propiedad se haría la misma transformación con la propiedad complementaria, demostrando que no es decidible y, por lo tanto, la propiedad original tampoco lo es.
+\end{demo}
+
+\end{frame}
+
+
+
+ \begin{frame}{Teorema de Rice. Gráfica de la Reducción}
+  
+ Dada una entrada para el problema universal $(M,w)$ se construye la siguiente MT $M'$
+ 
+ 
+ 
+ 
+ \pspicture(10,5.5)
+ \psset{framearc=0.2}
+ \psframe[linecolor=red,fillstyle=solid,fillcolor=lyellow](2,5)(7,1.5) 
+ \rput(4.5,5.2){$M'$}
+ \psline[arrows=->](0,2.7)(5,2.7)
+ \rput(1,2.9){$x$}
+  \psframe[linecolor=red,fillstyle=solid,fillcolor=lgreen](3,4)(4,3)
+  \rput(3.5,4.3){$M$}
+  \psline[arrows=->](2.2,3.5)(3,3.5)
+   \rput(2.6,3.2){$w$}
+ \psline[arrows=->](4,3.7)(8,3.7)
+  \rput(7.5,3.9){\scriptsize NO}
+  
+  \psline[arrows=->](4,3.2)(5,3.2)
+   \rput(4.5,3.4){\scriptsize SI}
+   \psframe[linecolor=red,fillstyle=solid,fillcolor=lgreen](5,3.5)(6,2.5)
+\rput(5.5,2.3){$M_L$}
+
+\psline[arrows=->](6,2.8)(8,2.8)
+ \rput(7.5,3){\scriptsize SI/NO}
+
+
+   
+ 
+ \endpspicture
+ 
+ \vspace*{-1cm}
+ \scriptsize 
+ Está claro {\rm UNIVERSAL(M,w)} tiene respuesta 'SI', entonces $M$ acepta $w$, entonces $M'$ acepta $L$ y la respuesta de {\rm NOTRIVIAL(M')} es también 'SI'.
+ 
+ Si {\rm UNIVERSAL(M,w)} tiene respuesta 'NO',  entonces $M$ no acepta $w$, y esta máquina $M'$ acepta $\emptyset$ y la respuesta de {\rm NOTRIVIAL(M')} es también 'NO'.
+ 
+Como  {\rm UNIVERSAL(M,w)} no es decidible, {\rm UNIVERSAL(M,w)} tampoco lo es.
+ 
+  
+  
+ \end{frame}
+
+
+\begin{frame}{Otros Problemas Indecidibles}
+\scriptsize
+ \begin{block}{El Problema de las Correspondencias de Post ({\rm POST(A1,A2)})}
+  Tenemos un alfabeto de referencia $A$, y dos listas con la misma longitud $B_1 = w_1,\ldots,w_k$, $B_2 = u_1,\ldots,u_k$ de palabras sobre $A$. El problema es determinar si existe una secuencia no vacía de enteros $i_1,\ldots,i_m$ tales que  $w_{i_1}\ldots w_{i_m} = u_{i_1}\ldots u_{i_m}$.
+ \end{block}
+ 
+ Podemos pensar en cada pareja $(w_i,u_i)$ como un bloque de construcción:
+
+ $\ficha{w_i}{u_i}$.
+ 
+ La especificación del problema nos da un conjunto de bloques disponibles. Por ejemplo:
+ 
+ \[ \ficha{abb}{a} \quad   \ficha{b}{abb}\quad  \ficha{a}{bb}  \]
+ 
+ \pause
+ 
+ En este caso, la respuesta es afirmativa. Secuencia: $1,3,1,1,3,2,2$
+ 
+ \[ 
+  \ficha{abb}{a} \ficha{a}{bb} \ficha{abb}{a} \ficha{abb}{a}  \ficha{a}{bb} \ficha{b}{abb} \ficha{b}{abb} \rightarrow
+  \begin{array}{l}
+   abbaabbabbabb\\
+   abbaabbabbabb\\
+  \end{array}
+ \]
+
+ 
+ 
+ 
+ \end{frame}
+
+ 
+ \begin{frame}{El Problema de las Correspondencias de Post Modificado ({\rm POSTM(A1,A2)})}
+  
+  \begin{block}{PCP Modificado}
+    Tenemos un alfabeto de referencia $A$, y dos listas con la misma longitud 
+    $B_1 = w_1,\ldots,w_k$, $B_2 = u_1,\ldots,u_k$ de palabras sobre $A$ tales que $u_i, w_j\neq \epsilon$  y un entero $i$. 
+    El problema es determinar si existe una secuencia no vacía de enteros $i_1,\ldots,i_m$ tales que $i_1=i$ y   $w_{i_1}\ldots w_{i_m} = u_{i_1}\ldots u_{i_m}$.
+  
+  \end{block}
+  
+  La única diferencia es que ahora nos dicen el bloque por el que necesariamente hay que comenzar y que las palabras son no vacías.
+  
+ \end{frame}
+ 
+ 
+ 
+ \begin{frame}{El Problema de las Correspondencias de Post Modificado}
+    \begin{block}{Teorema}
+    El problema de las correspondencias de Post modificado es indecidible si $A$ tiene al menos 2 símbolos.
+    \end{block}
+  
+  Si $A$ tiene dos símbolos, podemos codificar palabras de cualquier alfabeto, de manera que sea un homomorfismo. 
+  
+  Vamos a reducir el lenguaje universal a este problema.
+  
+  Vamos a suponer una MT $M$ y una palabra $w$. La pregunta es si $w\in L(M)$. Vamos a construir un problema de correspondencias
+  de Post modificado con la misma solución.
+  
+  El alfabeto que vamos a considerar para el alfabeto del problema de las correspondencias es
+  el alfabeto de la MT, más el conjunto de estados, más un separador que no esté en los conjuntos anteriores 
+  $*$
+  
+  Si $w=a_1\ldots a_n$
+  
+  Introducimos el bloque  $\ficha{*}{ *q_0a_1\ldots a_n*}$
+  
+  
+ \end{frame}
+
+\begin{frame}{Demostración (Cont.)}
+ 
+  Si $w=a_1\ldots a_n$
+  
+  Introducimos el bloque  $\ficha{*}{ *q_0a_1\ldots a_n*}$, que será el bloque de comienzo.
+  
+  Por cada transición $\delta(q,a)= (q',b,D)$, introducimos el bloque $\ficha{qa}{bq'}$
+  
+   Por cada transición $\delta(q,a)= (q',b,I)$, introducimos el bloque $\ficha{cqa}{q'cb}$ para cada $c$ del alfabeto de la MT
+   
+   Para cada símbolo $a$ de la MT y $*$ introducir  $\ficha{a}{a}$
+   
+   Los bloques $\ficha{*}{\#*}, \quad \ficha{*}{*\#}$
+   
+   
+   
+\end{frame}
+
+\begin{frame}{Demostración (Cont.)}
+Para cada $q\in F$, añade los bloques $\ficha{aq}{q}, \quad \ficha{qa}{q}$,
+
+y el bloque $\ficha{q**}{*}$.
+
+La idea de la reducción es representar en los bloques el cálculo que realiza la MT para la 
+palabra de entrada $w$ escribiendo el historial de sus configuraciones. 
+
+Cada configuración $(q,u,v)$ se representa por la cadena $uqv$ y las distintas configuraciones
+se separan por $*$.
+
+En la parte de abajo se lleva una configuración de ventaja respecto a la parte de arriba.
+
+Cuando llegamos a un estado de aceptación, la parte de abajo empieza a disminuir símbolo a símbolo
+paso a paso y compiándose arriba, hasta que quede abajo $\ldots *q*$ y arriba
+$\ldots *qa*$ ó $\ldots *aq*$ donde $q$ es el estado final. Entonces podemos completar con el último bloque 
+aceptación. 
+\end{frame}
+
+
+\begin{frame}{El PCP es indecidible}
+ \small
+ \begin{block}{Teorema}
+  El problema de las correspondencias de Post es indecidible
+ \end{block}
+
+ Se reduce el problema de las correspondencias de Post modificado al problema de las 
+ correspondencias de Post.
+ 
+ Supongamos que nos dan un conjunto de bloques $\ficha{u_1}{v_1},\ficha{u_2}{v_2}, \cdots,\ficha{u_n}{v_n}$
+ y que el primero necesariamente es el bloque $1$ (no hay ninguna pérdida de generalidad al 
+ suponer que el obligatorio para comenzar va primero).
+ 
+ Construimos el siguiente problema de Post con dos símbolos nuevos: ${\red \blacklozenge}, {\red \blacksquare} $ y con los bloques:
+ 
+  $\ficha{{\red \blacklozenge}u_1}{{\red \blacklozenge}v_1{\red \blacklozenge}}, 
+  \ficha{{\red \blacklozenge}u_1}{v_1{\red \blacklozenge}},  
+  \ficha{{\red \blacklozenge}u_2}{v_2{\red \blacklozenge}}, \cdots,
+  \ficha{{\red \blacklozenge}u_n}{v_n{\red \blacklozenge}}, \ficha{{\red \blacklozenge}{\red \blacksquare}}{{\red \blacksquare}}$
+ 
+ 
+ Donde, si $u= a_1a_2\ldots a_n$, se entiende que 
+ 
+ \hspace*{-5mm} ${\red \blacklozenge}u = {\red \blacklozenge} a_1 {\red  \blacklozenge} a_2  \ldots  {\red \blacklozenge} a_n$, \hspace{0.3cm} 
+ $u{\red \blacklozenge} =a_1 {\red  \blacklozenge} a_2  \ldots  {\red \blacklozenge} a_n  {\red \blacklozenge}$, \hspace{0.3cm}
+  ${\red \blacklozenge}u {\red \blacklozenge}  = {\red \blacklozenge} a_1 {\red  \blacklozenge} a_2  \ldots  {\red \blacklozenge} a_n {\red \blacklozenge} $
+
+ 
+ Es fácil comprobar que los dos problemas son equivalentes.
+\end{frame}
+
+ 
+ \begin{frame}{Problemas sobre Gramáticas}
+ 
+ 
+ \begin{block}{Problemas sobre Gramáticas}
+  Suponemos que $G, G_1$ y $G_2$ son gram\'{a}ticas independientes del contexto
+dadas y $R$ es un lenguaje regular.
+
+
+\begin{itemize}
+\item Saber si $L(G_1) \cap L(G_2) = \emptyset$.
+\item Determinar si $L(G) = T^*$,
+donde $T$ es el conjunto de s\'{\i}mbolos terminales.
+\item Comprobar si $L(G_1) = L(G_2)$.
+\item Determinar si $L(G_1) \subseteq L(G_2)$.
+\item Determinar si $L(G_1) = R$.
+\item Comprobar si $L(G)$ es regular.
+\item Determinar si $G$ es ambigua.
+\item Conocer si $L(G)$ es inherentemente ambiguo.
+\item Comprobar si $L(G)$ es determinista.
+
+\end{itemize}
+
+ \end{block}
+
+
+
+\end{frame}
+
+\begin{frame}{Reducción: ambig\"uedad}
+ \begin{block}{Teorema}
+  Saber si una gramática independiente del contexto es ambigua ({\rm AMBIGUA(G)}) es indecidible.
+ \end{block}
+ 
+ \small
+ Se reduce el problema de las correspondencias de Post. Supongamos el alfabeto $A$ y los bloques
+ $\ficha{u_1}{v_1},\cdots,\ficha{u_k}{v_k}$.
+ 
+ Sea $B = A\cup \{ b_1,\ldots,b_k\}$ donde $b_i\not\in A$ y construimos la siguiente gramática:
+ 
+ $\begin{array}{l}
+S \rightarrow C |D\\
+C \rightarrow u_i C b_i|u_ib_i,\quad i=1,\ldots,k\\
+D \rightarrow v_i D b_i|v_ib_i,\quad i=1,\ldots,k\\
+  \end{array}
+ $
+ 
+ La solución al problema de las correspondencias de Post es equivalente a que la gramática sea ambigua.
+\end{frame}
+
+\begin{frame}{Demostración}
+\scriptsize 
+ Supongamos el alfabeto $A$ y los bloques
+ $\ficha{u_1}{v_1},\cdots,\ficha{u_k}{v_k}$.
+ 
+ Sea $B = A\cup \{ b_1,\ldots,b_k\}$ donde $b_i\not\in A$ y construimos la siguiente gramática:
+ 
+ $
+S \rightarrow C |D, \quad
+C\rightarrow u_i C b_i|u_ib_i,\quad i=1,\ldots,k, \quad
+D \rightarrow v_i D b_i|v_ib_i,\quad i=1,\ldots,k, \quad
+ $
+ 
+ Se basa en lo siguiente:
+ 
+ \begin{itemize}
+  \item Las palabras generadas por la gramática son las generadas a partir de $C$ más las generadas a partir de $D$
+  \item Las palabras generadas a partir de $C$ son de la forma $u_{i_1}\ldots u_{i_l} b_{i_l}\ldots b_{i_1}$, donde $i_j \in \{1,\ldots,k\}$. Sólo hay una forma de generar
+  una de estas palabras a partir de $C$.
+   \item Las palabras generadas a partir de $D$ son de la forma $v_{i_1}\ldots v_{i_l} b_{i_l}\ldots b_{i_1}$, donde $i_j \in \{1,\ldots,k\}$. Sólo hay una forma de generar
+  una de estas palabras a partir de $D$.
+
+  \item La gramática es ambigua cuando una misma palabra $u$ es generada a partir de $C$ y a partir de $D$, es decir cuando $u =  u_{i_1}\ldots u_{i_l} b_{i_l}\ldots b_{i_1} = 
+  v_{{i'}_1}\ldots v_{i'_{l'}} b_{i'_{l'}}\ldots b_{{i'}_1}$.  Esto solo ocurre si $l' = l$ e $i_{j} = i'_{j}, \forall j$. Es decir cuando existen $(i_1,\ldots,i_l)$ tal que 
+    $u_{i_1}\ldots u_{i_l} = v_{i_1}\ldots v_{i_l}$, es decir cuando el PCP tiene solución.
+ \end{itemize}
+
+ 
+ 
+ 
+\end{frame}
+
+\end{document}
+

@@ -1,0 +1,124 @@
+\documentclass[a4paper,12pt]{report}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{anysize}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{color}
+\setlength{\parindent}{0pt}
+\marginsize{3cm}{3cm}{1cm}{3cm}
+\pagestyle{empty}
+
+\begin{document}
+\begin{minipage}{.25\textwidth}
+$$\includegraphics[width=2\textwidth]{ugr}$$
+\end{minipage}%
+\begin{minipage}{.75\textwidth}
+\flushright
+\vspace{0.4cm}
+{\Large \textbf{Modelos de Computación}}
+
+{\large \textbf{DGIIM (Curso 26/27)}}
+\end{minipage}
+\vspace{1cm}
+
+\centerline{{\Large \textbf{Examencillo de Flex}}}
+\vspace{1cm}
+
+\begin{enumerate}
+\item (\textbf{10 puntos}) Eres ayudante de la asignatura y el profesor te pasa el fichero \texttt{notas.txt} con el acta provisional. Lo ha ido rellenando a trozos durante todo el cuatrimestre y es un desastre: notas que no existen (un 11,5 no es una nota), notas con tres decimales, comentarios entre llaves que no deben llegar a los alumnos, correos de la UGR que no deberían publicarse y alumnos con el temido suspenso escrito de mil maneras. Decides adecentarlo con un programa en \texttt{flex}.
+
+Escribe (en papel) un fichero \texttt{flex}, \texttt{notas.l}, que:
+
+\begin{enumerate}
+\item (\textbf{3 puntos}) Defina un alias \texttt{NOTA} que reconozca únicamente notas válidas: un número entre 0 y 10, con coma decimal y uno o dos decimales (por ejemplo \texttt{8,5}, \texttt{4,75} o \texttt{10,00}; el 10 solo puede llevar ceros como decimales). Cuente las notas válidas. Lo que tenga la forma de un número con coma decimal pero no sea una nota válida (por ejemplo, \texttt{11,5} o \texttt{7,255}) se sustituye por \verb|[NOTA INVALIDA]| y también se cuenta, pero usando otro contador.
+
+\item (\textbf{1 punto}) Borre los comentarios entre llaves, con las llaves incluidas, y cuente cuántos hay. Un comentario nunca ocupa más de una línea.
+
+\item (\textbf{1 punto}) Sustituya la palabra \texttt{suspenso} por \verb|NO APTO| y la cuente, esté escrita con las mayúsculas y minúsculas que esté (\texttt{suspenso}, \texttt{Suspenso}, \texttt{SUSPENSO}, \dots).
+
+\item (\textbf{1 punto}) Sustituya por \verb|[CORREO]| cada correo de la UGR y los cuente. Un correo de la UGR está formado por una o más letras, dígitos, puntos o guiones bajos, seguidos de una \texttt{@}, de cero o más letras o puntos y de \texttt{ugr.es} (por ejemplo \texttt{luis@ugr.es} o \texttt{ana.gil@correo.ugr.es}).
+
+\item (\textbf{1 punto}) Cuente cuántas líneas tiene el fichero.
+
+\item (\textbf{2 puntos}) Incluya un \texttt{main()} que lea el fichero que se pasa como argumento y que, al terminar, escriba los seis contadores.
+
+\item (\textbf{1 punto}) Escribe las órdenes necesarias para generar el analizador a partir de \texttt{notas.l}, compilarlo y ejecutarlo sobre \texttt{notas.txt}.
+\end{enumerate}
+
+El resto del texto debe salir igual.
+
+\medskip
+\textbf{Entrada} (\texttt{notas.txt}):
+\begin{verbatim}
+ACTA PROVISIONAL DE MC {borrador, no difundir}
+Lucia 8,5 sobresaliente
+Pablo 10,00 matricula {lo pidio por correo}
+Marta 7,255 {error al teclear} revisar
+Juan 11,5 Suspenso en el parcial
+Ana 4,75 contacto: ana.gil@correo.ugr.es
+Luis 10,5 SUSPENSO {2a convocatoria} avisar a luis@ugr.es
+Eva 9,99 suspenso en practicas
+\end{verbatim}
+
+\textbf{Salida} (los espacios que queden al final de una línea o repetidos por borrar un comentario no se tienen en cuenta):
+\begin{verbatim}
+ACTA PROVISIONAL DE MC
+Lucia 8,5 sobresaliente
+Pablo 10,00 matricula
+Marta [NOTA INVALIDA] revisar
+Juan [NOTA INVALIDA] NO APTO en el parcial
+Ana 4,75 contacto: [CORREO]
+Luis [NOTA INVALIDA] NO APTO avisar a [CORREO]
+Eva 9,99 NO APTO en practicas
+Notas validas: 4
+Notas invalidas: 3
+Comentarios borrados: 4
+Suspensos: 3
+Correos: 2
+Lineas: 8
+\end{verbatim}
+
+\ifdefined\SOL
+\newpage
+{\color{blue}\textbf{Solución.}}
+\begin{verbatim}
+%{
+#include <stdio.h>
+int validas = 0, invalidas = 0, comentarios = 0;
+int suspensos = 0, correos = 0, lineas = 0;
+%}
+%option noyywrap
+NOTA (10,00?|[0-9],[0-9][0-9]?)
+%%
+{NOTA}                            { validas++; ECHO; }
+[0-9]+,[0-9]+                     { invalidas++; printf("[NOTA INVALIDA]"); }
+\{[^}\n]*\}                       { comentarios++; }
+(?i:suspenso)                     { suspensos++; printf("NO APTO"); }
+[A-Za-z0-9._]+@[A-Za-z.]*ugr\.es  { correos++; printf("[CORREO]"); }
+\n                                { lineas++; ECHO; }
+%%
+int main(int argc, char *argv[]) {
+    if (argc > 1) {
+        yyin = fopen(argv[1], "r");
+        if (!yyin) { perror(argv[1]); return 1; }
+    }
+    yylex();
+    printf("Notas validas: %d\n", validas);
+    printf("Notas invalidas: %d\n", invalidas);
+    printf("Comentarios borrados: %d\n", comentarios);
+    printf("Suspensos: %d\n", suspensos);
+    printf("Correos: %d\n", correos);
+    printf("Lineas: %d\n", lineas);
+    return 0;
+}
+\end{verbatim}
+{\color{blue}Órdenes:} \texttt{flex notas.l \&\& gcc lex.yy.c -o notas \&\& ./notas notas.txt}
+
+\smallskip
+{\color{blue}Notas: la regla \texttt{NOTA} y la de notas inválidas empatan en longitud para \texttt{7,25} (gana la primera por estar antes), pero para \texttt{7,255}, \texttt{11,5} o \texttt{10,5} la segunda reconoce más caracteres y por eso gana. Con \texttt{\%option noyywrap} no hace falta \texttt{-lfl}.}
+\fi
+
+\end{enumerate}
+\end{document}

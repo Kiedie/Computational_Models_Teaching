@@ -1,0 +1,146 @@
+\documentclass[a4paper,12pts]{report}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{anysize}
+\usepackage{graphicx}
+\usepackage{latexsym}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{color}
+\usepackage{tikz}
+
+
+
+
+\setlength{\parindent}{0pt}
+\marginsize{3cm}{3cm}{1cm}{3cm}
+
+\newcommand {\Real}{I\hspace{-1mm}R}
+\pagestyle{empty}
+
+
+
+\begin{document}
+\begin{minipage}{.25\textwidth}
+$$\includegraphics[width=2\textwidth]{ugr}$$
+\end{minipage}%
+\begin{minipage}{.75\textwidth}
+
+\flushright
+
+\vspace{0.4cm}
+
+{\Large \textbf{Modelos de Computación}}
+
+{\large \textbf{DGIIM (Curso 26/27)}}
+
+
+
+
+\end{minipage}
+\vspace{1cm}
+
+\centerline{{\Large \textbf{Primer Examencillo}}}
+
+\vspace{2cm}
+
+
+\begin{enumerate}
+
+    \item 
+    (\textbf{4 puntos}) Justifique si los siguientes asertos son verdaderos o falsos, razonando debidamente la respuesta. En caso de ser falso, de un contraejemplo.
+    
+    \begin{enumerate}
+        \item
+        (\textbf{1 punto}) Todo lenguage con un número finito de palabras es independiente del contexto, y por tanto, regular.
+
+        \item
+        (\textbf{1 punto}) Si $A$ es un alfabeto, la aplicación que transforma cada palabra $u \in A^*$ en su inversa es un homomorfismo de $A^*$ en $A^*$.
+
+        \item
+        (\textbf{1 punto}) Para pasar de un autómata que acepta el lenguaje $L$ en uno que acepta $L^*$, basta unir los estados finales con el inicial mediante transiciones nulas.
+
+
+        \item
+        (\textbf{1 punto}) Si $r_1, r_2$ y $r_3$ son expresiones regulares, entonces $ (r_1 + r_2)^*r_3 = r_1^*r_3 + r_2^*r_3$
+    
+    \end{enumerate}
+
+    \vspace{0.2cm}
+
+    \item 
+    (\textbf{3 puntos})  Elija \textbf{una y solo una} de las siguientes opciones y calcule, de forma razonada, una gramática. No olvide explicar el razonamiento seguido (brevemente).
+    \begin{itemize}
+
+        \item $\{ ww: w \in \{0,1\}^* \}$
+        \item $\{a^{n^2}: n \in \mathbb{N} \}$
+        \item $\{a^n b^m \in \{a,b\}^*: n \leq m^2\}$
+    \end{itemize}
+    
+    
+
+    \item 
+    (\textbf{3 puntos}) Construir un AFD que acepte el lenguaje de todas las palabras sobre el alfabeto $\{0,1\}$ que no contengan la subcadena $010$, y aque además, el número de $1$'s sea par. A patir de dicho autómata, construir una gramática regular por la derecha, y otra por la izquierda.
+
+    
+\end{enumerate}
+
+\newpage
+
+\centerline{{\Large \textbf{Flex}}}
+\begin{enumerate}
+
+    \item
+    (\textbf{10 puntos})
+    Estás en el grupo de WhatsApp de la clase la noche antes del examen final de
+    Ecuaciones Diferenciales: 50 personas escribiendo a la vez, exclamaciones
+    infinitas y cadenas apocalípticas. Antes de leerlo, decides limpiar el chat
+    con un programa en \texttt{flex}. Cada mensaje empieza por su hora en
+    formato \texttt{hh:mm}.
+
+    Escribe un fichero \texttt{flex} que:
+
+    \begin{enumerate}
+      \item Cambie cada grupo de \verb|!| por uno solo.
+      \item Escriba las horas \texttt{hh:mm} entre corchetes. Para ello,
+            \textbf{define un alias} \texttt{HORA}.
+      \item Borre entera cada línea que empiece por \verb|>>>|
+            (cadenas) y cuente cuántas hay.
+      \item Cambie los \verb|...| que aparezcan al final de una línea
+            (mensaje dramático) por \verb| (drama)| y cuente cuántos hay.
+      \item Cuente el número de preguntas (cada \verb|?|).
+      \item Cuente el total de \texttt{ja} de las risas (Una risa tiene como mínimo dos \texttt{ja} seguidos).
+    \end{enumerate}
+
+    El resto del texto debe salir igual. Al terminar, el programa escribe los
+    cuatro contadores.
+
+    \medskip
+    \textbf{Entrada:}
+\begin{verbatim}
+12:30 alguien ha entendido el ejercicio 9?
+>>> REENVIAD ESTO O SUSPENDEREIS!!!
+12:31 jajaja ni idea!!!!
+12:32 que? manana a las 9? como? cuando? donde? quien?
+12:33 Me voy a llorar un rato, xao...
+12:35 jaja suerte!!
+\end{verbatim}
+
+    \textbf{Salida:}
+\begin{verbatim}
+[12:30] alguien ha entendido el ejercicio 9?
+[12:31] jajaja ni idea!
+[12:32] que? manana a las 9? como? cuando? donde? quien?
+[12:33] Me voy a llorar un rato, xao (drama)
+[12:35] jaja suerte!
+Cadenas borradas: 1
+Dramas: 1
+Preguntas: 7
+Total de ja: 5
+\end{verbatim}
+
+\end{enumerate}
+
+\end{document}

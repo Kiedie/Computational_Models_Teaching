@@ -1,0 +1,34 @@
+\input{hdr_incid}
+\begin{document}
+\cabecera{Modelo A}
+\begin{enumerate}
+\item (\textbf{5 puntos}) Utilizando el lema de bombeo, estudie si los siguientes lenguajes son regulares; en los que \textbf{no lo sean}, demuéstrelo:
+\begin{enumerate}
+\item (\textbf{1,25 puntos}) $L_1=\{a^p : p \text{ es primo}\}$
+\sol{Sea $n$ la constante del lema y $q\ge n$ primo; $z=a^q$, $z=xyw$ con $|xy|\le n$, $y=a^m$, $m\ge1$. Con $i=q+1$: $|xy^iw|=q+mq=q(m+1)$, compuesto, luego $xy^iw\notin L_1$.}
+\item (\textbf{1,25 puntos}) $L_2=\{w\in\{a,b\}^* : |w|_a = 2\,|w|_b\}$
+\sol{$z=a^{2n}b^n\in L_2$. Como $|xy|\le n$, $y=a^m$, $m\ge1$. Con $i=0$: $a^{2n-m}b^n$ no tiene el doble de $a$ que de $b$, luego no está en $L_2$.}
+\item (\textbf{1,25 puntos}) $L_3=\{a^ib^jc^k : i=0 \text{ ó } j=k\}$
+\sol{$z=ab^nc^n\in L_3$. Como $|xy|\le n$, $xy$ está dentro de $ab^{n-1}$. Si $y$ contiene la $a$, $y=ab^t$ y con $i=2$ aparece una $b$ antes de una $a$, fuera de $a^*b^*c^*$. Si $y=b^m$, $i=0$ da $ab^{n-m}c^n$, con $i=1$ y $j\ne k$, que no está en $L_3$. (En el primer caso $i=0$ no sirve, porque $b^{n-t}c^n\in L_3$.)}
+\item (\textbf{1,25 puntos}) $L_4=\{uu^{-1} : u\in\{0,1\}^*,\ |u|\le 1000\}$
+\sol{$L_4$ es \textbf{finito}: sus palabras tienen longitud par $\le 2000$ y sobre $\{0,1\}$ hay un número finito de ellas. Todo lenguaje finito es regular (unión finita de palabras), luego $L_4$ \textbf{es regular} y el lema de bombeo no puede usarse para refutarlo: basta tomar como constante $n=2001$, pues ninguna palabra de $L_4$ tiene longitud $\ge n$ y la condición del lema se cumple vacuamente.}
+\end{enumerate}
+\vspace{0.2cm}
+\item (\textbf{5 puntos}) Determine si los siguientes autómatas finitos aceptan el mismo lenguaje justificando la respuesta ($\to$ y $*$ indican estado inicial y final respectivamente).
+\begin{center}
+\begin{tabular}[t]{c|cc}
+ & 0 & 1\\\hline
+$\to$A & B & F\\ B & G & C\\ *C & A & C\\ D & C & G\\ E & H & F\\ F & C & G\\ G & G & E\\ H & G & C
+\end{tabular}
+\qquad\qquad
+\begin{tabular}[t]{c|cc}
+ & 0 & 1\\\hline
+$\to$A & G & C\\ B & B & A\\ C & D & B\\ *D & A & D\\ G & B & D
+\end{tabular}
+\end{center}
+\sol{Sí. En el primero $D$ es inaccesible; los indistinguibles son $A\equiv E$ y $B\equiv H$, quedando 5 estados $\{A,E\},\{B,H\},F,G,C$. El segundo ya es minimal (5 estados distinguibles). Biyección entre ambos mínimos: $\{A,E\}\mapsto A$, $\{B,H\}\mapsto G$, $F\mapsto C$, $G\mapsto B$, $C\mapsto D$, que respeta inicial, final y transiciones.}
+
+
+\item \input{flex_agenda}
+\end{enumerate}
+\end{document}

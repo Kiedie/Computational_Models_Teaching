@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper,aguaugr]{examen}
+
+%%\graphicspath{{./}}
+%%\graphicspath{{../../../../ModeloExamen/img/}}
+\graphicspath{{img/}}
+
+\usepackage{hyperref}
+\usepackage{shortvrb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+% Datos de la asignatura
+\setasignatura{Modelos de Computación}
+\settitulacion{ Doble Grado de Ingeniería Informática y ADE}
+\setcurso{4º}
+\setanno{2023/24}
+\setfecha{8 de Julio de 2024}
+
+% Si se desea modificar la separación entre párrafos
+\parskip=4pt
+
+\setnormaspersonalizadas{
+\item Es conveniente seguir los procedimientos algorítmicos vistos en clase.
+\item Se deben de explicar las ideas básicas en las que se basa la construcción de un autómata o gramática.
+
+
+  	
+}
+
+\begin{document}
+
+%% ------------ Instrucciones del examen
+%\Instrucciones{p}{1.5}
+\Instrucciones{p}{2}
+%\Instrucciones{}{2.5}
+%\Instrucciones{p}{2:30}
+%\Instrucciones{p}{0}
+
+%\Instrucciones{p}{1}
+
+\begin{Pregunta}{Problema}{2.5}
+Construir autómatas finitos deterministas minimales para los siguientes lenguajes sobre el alfabeto $\{0,1\}$:
+\begin{ListaItemsNum}
+\item $L_1$: asociado a la expresión regular $\mathbf{(01+001+0001)^*}$
+\item $L_2$: asociado a la expresion regular $((0+1)(0+1)1)^*$
+\item $L_1\cap L_2$.
+\end{ListaItemsNum}
+
+
+
+  
+    
+    
+    \end{Pregunta}
+
+\begin{Pregunta}{Problema}{2.5}
+Encuentra autómatas con pila para los siguientes lenguajes sobre el alfabeto \{0,1\}, tratando de hacerlos deterministas cuando sea posible:
+
+\begin{ListaItemsNum}
+    \item Palabras $u$ en las que todo prefijo $v$ de $u$ tiene un número de 0's que es inferior o igual al triple del número de 1's.
+    \item $\{ 0^i1^j0^{i*j}  \, : \, i, j\geq 1\}$
+\end{ListaItemsNum}
+
+    
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.25}
+Da un ejemplo de lenguaje que no sea regular y que satisfaga la condición necesaria que aparece en el lema de bombeo para conjuntos regulares. ¿Puedes demostrar que no es regular por algún procedimiento alternativo?
+\end{Pregunta}
+
+
+\begin{Pregunta}{Ejercicio}{1.25}
+Pon ejemplos de lenguajes que cumplan la siguientes condiciones:
+\begin{itemize}
+\item Un lenguaje independiente del contexto inherentemente ambiguo
+
+\item Un lenguaje independiente del contexto no determinista
+
+\item Un lenguaje independiente del contexto y no regular tal que el conjunto de todos los prefijos de palabras de dicho lenguaje sea regular.
+\end{itemize}
+
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.25}
+En el algoritmo de Coke-Younger-Kasami, determina qué variables se introducen en los conjuntos $V_{ij}$.
+\end{Pregunta}
+\begin{Pregunta}{Cuestión}{1.25}
+Razona si son verdaderas o falsas las siguientes afirmaciones:
+
+\begin{ListaItemsNum}
+\item Si un autómata con pila determinista acepta un lenguaje por el criterio de pila vacía, entonces el lenguaje tiene que satisfacer la propiedad prefijo.
+\item Si en un autómata finito determinista $\delta^* (q_0,u) = \delta^*(q_0,v)$ para dos palabras $u,v$, entonces esta misma condición (se llega al mismo estado cuando son leídas desde el estado inicial) se cumple en todo otro autómata finito determinista minimal que acepte el mismo lenguaje.
+\end{ListaItemsNum}
+
+\end{Pregunta}
+
+
+
+
+
+\end{document}

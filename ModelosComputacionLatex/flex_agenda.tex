@@ -1,0 +1,80 @@
+(\textbf{5 puntos -- subir nota}) En un arrebato de responsabilidad, como delegado/a de clase creaste un fichero compartido para que todo el grupo apuntara entregas y exámenes. Lo llamaste \texttt{fichero.txt} (poner nombres a los archivos nunca ha sido lo tuyo). Tres semanas después aquello es un caos: fechas que no aparecen en ningún calendario, aclaraciones entre paréntesis que nadie ha pedido y menciones a gente que ni siquiera ha abierto el fichero. Visto el panorama, decides adecentarlo con un programa en \texttt{flex}.
+
+Escribe (en papel) un fichero \texttt{flex}, \texttt{agenda.l}, que:
+
+\begin{enumerate}
+\item (\textbf{1 punto}) Defina un alias \texttt{FECHA} que reconozca únicamente fechas válidas con el formato \texttt{dd/mm/aaaa}: el día entre 01 y 31, el mes entre 01 y 12 y el año con cuatro cifras y no posterior a 2027. No hace falta comprobar si el mes tiene 30 o 31 días ni los años bisiestos. Cuente las fechas válidas. Lo que tenga la forma \texttt{dd/mm/aaaa} pero no sea una fecha válida (por ejemplo, \texttt{32/12/2026}) se sustituye por \verb|[FECHA IMPOSIBLE]|.
+
+\item (\textbf{1 punto}) Borre los comentarios entre paréntesis, con los paréntesis incluidos. Un comentario nunca ocupa más de una línea.
+
+\item (\textbf{1 punto}) Cambie cada línea separadora por una línea de diez \texttt{=}. Una línea separadora está formada por tres o más guiones y aparece de manera aislada en una línea. En caso de que apareciera acompañada de algo más, ya no es separadora.
+
+\item (\textbf{1 punto}) Escriba en mayúsculas las menciones y cuéntelas. Una mención es una \texttt{@} seguida de una palabra, entendida como una secuencia de caracteres sin blancos (ni espacios, ni tabuladores, ni saltos de línea).
+
+\item (\textbf{1 punto}) Escribe las órdenes necesarias para generar el analizador a partir de \texttt{agenda.l}, compilarlo y ejecutarlo sobre \texttt{fichero.txt}.
+\end{enumerate}
+
+El resto del texto debe salir igual.
+
+\medskip
+{\footnotesize\textbf{Entrada} (\texttt{fichero.txt}):
+\begin{verbatim}
+AGENDA DEL GRUPO 2 (no tocar, gracias)
+----------
+15/12/2026 Entrega de la practica 3 de MC @pablo
+32/12/2026 Examen de flex (lo dijo alguien en la cafeteria)
+@lucia sube las entregas atrasadas antes del 20/12/2026
+------ y lo de MC???
+07/01/2027 Entrega del proyecto de BD, avisad a @marta
+02/02/2028 Revision del examen de flex
+14/13/2027 Cena de fin de cuatrimestre (por confirmar)
+---
+\end{verbatim}
+
+\textbf{Salida}:
+\begin{verbatim}
+AGENDA DEL GRUPO 2
+==========
+15/12/2026 Entrega de la practica 3 de MC @PABLO
+[FECHA IMPOSIBLE] Examen de flex
+@LUCIA sube las entregas atrasadas antes del 20/12/2026
+------ y lo de MC???
+07/01/2027 Entrega del proyecto de BD, avisad a @MARTA
+[FECHA IMPOSIBLE] Revision del examen de flex
+[FECHA IMPOSIBLE] Cena de fin de cuatrimestre
+==========
+Fechas validas: 3
+Menciones: 3
+\end{verbatim}}
+\ifdefined\SOL
+\par\smallskip\noindent{\color{blue}\textbf{Solución.}}
+{\color{blue}
+\begin{verbatim}
+%option noyywrap
+%{
+#include <ctype.h>
+int fechas = 0, menciones = 0;
+%}
+DIA   (0[1-9]|[12][0-9]|3[01])
+MES   (0[1-9]|1[0-2])
+ANIO  ([01][0-9]{3}|20[01][0-9]|202[0-7])
+FECHA {DIA}"/"{MES}"/"{ANIO}
+%%
+{FECHA}                       { fechas++; ECHO; }
+[0-9]{2}"/"[0-9]{2}"/"[0-9]{4} { printf("[FECHA IMPOSIBLE]"); }
+"("[^)\n]*")"                 { }
+^-{3,}/\n                     { printf("=========="); }
+@[^ \t\n]+                    { int i; menciones++;
+                                for (i = 0; yytext[i]; i++)
+                                  putchar(toupper(yytext[i])); }
+%%
+int main(int argc, char *argv[]) {
+  if (argc > 1) yyin = fopen(argv[1], "r");
+  yylex();
+  printf("Fechas validas: %d\nMenciones: %d\n", fechas, menciones);
+  return 0;
+}
+\end{verbatim}
+Órdenes: \texttt{flex agenda.l \&\& gcc lex.yy.c -o agenda \&\& ./agenda fichero.txt}
+}
+\fi

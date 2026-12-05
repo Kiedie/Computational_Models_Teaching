@@ -1,0 +1,5116 @@
+% !LW recipe = pstricks
+
+% \documentclass[dvips,handout]{beamer}
+ \documentclass[dvips]{beamer}
+
+% \usepackage{ucs}
+% \usepackage[utf8x]{inputenc}
+
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+
+\mode<presentation> {
+  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Warsaw}
+
+% \usecolortheme{seahorse}
+
+  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+
+
+\setbeamercolor{math text}{fg=green!50!black}
+\setbeamercolor{normal text in math text}{parent=math text}
+\usepackage{colordvi}
+
+% \documentclass[ps,ic-bn,accumulate]{prosper}
+
+\usepackage{pstricks,pst-node,pst-text,pst-3d,pst-tree}
+%\usepackage{amsmath}
+\usepackage{mathptm}
+
+\usepackage{pifont}
+
+\usepackage{epsfig}
+\usepackage{fancybox}
+\usepackage{epic,eepic}
+
+\usepackage{pifont}
+% \usepackage[usenames]{color}
+\usepackage{multicol}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{colordvi}
+
+ \usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+% comandos
+
+\newcommand{\p}{^\prime}
+\newcommand{\tp}{\textbf{T}$^\prime$}
+
+
+\newcommand{\loopaut}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[bl]([angle=60,nodesep=10pt]#1){#2}}
+
+
+
+\newcommand{\loopautb}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[br]([angle=120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\lowloop}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tl]([angle=-60,nodesep=10pt]#1){#2}}
+
+\newcommand{\lowloopb}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tr]([angle=-120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\rigloop}[2]{
+\pscurve{->}([angle=30]#1)([angle=15,nodesep=15pt]#1)([angle=0,nodesep=18pt]#1)([angle=-15,nodesep=15pt]#1)([angle=-30]#1)
+\rput[tl]([angle=0,nodesep=20pt]#1){#2}}
+
+\newcommand{\pasabatras}[4]{
+\pscurve{->}([angle=225]#1)([angle=270,nodesep=15pt]#2)([angle=-45]#3)
+\rput[bl]([angle=270,nodesep=13pt]#2){#4}}
+
+\newcommand{\inicial}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=180,nodesep=5pt]#1)([angle=180]#1)}
+
+
+\newcommand{\iniciald}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=0,nodesep=5pt]#1)([angle=0]#1)}
+
+\newrgbcolor{lyellow}{1 1 0.7}\newrgbcolor{lgreen}{0.75 1 0.75}
+\newrgbcolor{verde}{0.1 0.5 0.0}
+\newrgbcolor{rojos}{0.7 0.2 0.2}
+\newrgbcolor{gris}{0.6 0.6 0.6}
+\newrgbcolor{naranja}{1.0 0.6 0.6}
+
+\newcommand{\pasaaltras}[4]{
+\pscurve{->}([angle=135]#1)([angle=90,nodesep=20pt]#2)([angle=45]#3)
+\rput[bl]([angle=90,nodesep=22pt]#2){#4}}
+
+
+\newcommand{\BF}[1]{{\bf  #1:}\hspace{1em}\ignorespaces}
+\newcommand{\SP}{\par\bigskip\noindent}
+\newcommand{\LINE}{\noindent\rule[0.0in]{3.7in}{0.5pt}\vspace{0.1cm}}
+
+
+\newrgbcolor{lred}{1 0.7 0.7}
+\newcommand{\heading}[1]{
+  \begin{center}
+    \large
+    \shadowbox{{\RoyalBlue{#1}}}
+  \end{center}
+  \vspace{1ex minus 1ex} }
+
+
+        % actually see the overlays.
+
+
+
+\input{macros.sty}
+
+
+\newenvironment{slide}[1]{\begin{frame}{#1}}{\end{frame}}
+
+\title{Tema 2: Autómatas Finitos y Expresiones Regulares}
+\author{Seraf\'{\i}n Moral}
+
+
+\institute{Universidad de Granada}
+
+\date{Octubre, 2026}
+
+
+\usepackage{macrostalf}
+
+
+\begin{document}
+\frame{\titlepage}
+
+
+
+
+
+\begin{slide}{Contenido}
+
+\begin{itemize}
+
+\item Autómata Finito Determinista
+
+\item Autómata Finito No-Determinista
+
+\item Autómata Finito con Transiciones Nulas
+
+\item Expresiones Regulares
+
+\item Gramáticas Regulares
+
+
+
+
+\end{itemize}
+
+
+
+\end{slide}
+
+
+\begin{slide}{Importancia de los autómatas finitos}
+
+Son importantes en las siguientes tareas:
+
+\begin{itemize}
+
+\item Software para el diseño y verificación de circuitos digitales.
+
+\item Construcción de analizadores léxicos de compiladores.
+
+\item Software para analizar grandes conjuntos de textos para buscar
+palabras, estructuras u otros patrones (p.e. páginas web).
+
+\item Software para comprobar la corrección de cualquier tipo de sistemas
+que tengan un número finito de estados diferenes (p.e. protocolos de comunicación).
+
+\end{itemize}
+
+
+\end{slide}
+
+
+
+\begin{frame}{Ejemplo Introductorio}
+ 
+ \small Supongamos que queramos reconocer palabras que son direcciones de correo electrónico del tipo \alert{nombre@dominio.exten}, donde \alert{nombre} es una palabra formada
+ por dígitos y caracteres alfabéticos, y \alert{dominio} y \alert{extensión} son palabras formadas por símbolos alfabéticos (la realidad es más compleja).
+ 
+ ¿Cómo podemos especificar un algoritmo que identifique las palabras que corresponden a este patrón?
+ 
+ \pause 
+ 
+ Una idea es usar el siguiente diagrama en el que $d$ es un dígito y $a$ un carácter alfabético. 
+
+
+\pspicture(0.3,0)(12,6)
+ \psset{arrows=->,labelsep=1.7pt,fillstyle=solid,fillcolor=lyellow}
+
+
+ \rput(1,5){\ovalnode{I}{\small Inicio}}
+ 
+ \rput(3,5){\ovalnode{N}{\small Nombre}}
+ 
+ 
+  \rput(5,4){\ovalnode{ID}{\small IDominio}}
+  
+    \rput(7,5){\ovalnode{D}{\small Dominio}}
+
+    
+      \rput(8.5,4){\ovalnode{IE}{\small IExt}}
+      
+      
+  \rput(10,5){\ovalnode[doubleline=true]{E}{\small Ext}}
+  
+  
+  \rput(6.5,2){\ovalnode{Er}{\small Er}}
+
+ 
+ \psset{fillstyle=none}
+ 
+ 
+ \ncline{I}{N}\Aput{$a,d$}
+ \ncline{N}{ID}\Bput{$@$}
+ \ncline{ID}{D}\Aput{$a$}
+ \ncline{D}{IE}\Bput{$.$}
+ \ncline{IE}{E}\Aput{$a$}
+ 
+ \only<3>{\ncarc[arcangle=-45]{I}{Er}\Aput{$@,.$}
+ \ncarc[arcangle=-20]{N}{Er}\Aput{$.$}
+ \ncline{ID}{Er}\Aput{$.,@,d$}
+ \ncline{D}{Er}\Aput{$@,d$}
+
+  \ncline{IE}{Er}\Aput{$.,@,d$}
+    \ncarc[arcangle=45]{E}{Er}\Aput{$.,@,d$}
+
+ }
+ 
+\SpecialCoor
+\inicial{I}\loopaut{N}{$a,d$}
+\loopaut{D}{$a$}
+\loopaut{E}{$a$}
+\NormalCoor
+
+ 
+ 
+ \endpspicture
+ 
+ 
+ 
+ 
+ 
+\end{frame}
+
+
+\begin{slide}{AUTOMATA FINITO DETERMINISTA}
+
+
+
+
+
+
+ Un {\blue aut\'{o}mata finito} es una quintupla { $M = (Q,A,\delta ,q_{0},F)$} donde
+
+\begin{itemize}
+
+
+\item\mbox{}{ $Q$} \black   es un conjunto finito llamado \RoyalBlue{conjunto de estados}
+
+\item\mbox{}{ $A$} \black  es un alfabeto llamado \RoyalBlue{alfabeto de entrada}
+
+\item\mbox{}{ $\delta $} \black  es una aplicaci\'{o}n llamada \RoyalBlue{funci\'on de transici\'on}
+
+
+\[
+\delta : Q\times A \rightarrow  Q
+\]
+
+
+\item\mbox{}{ $q_{0}$}  \black es un elemento de { $Q$}, llamado \RoyalBlue{estado inicial}
+
+
+\item\mbox{}{ $F$}  \black es un subconjunto de { $Q$}, llamado conjunto de \RoyalBlue{estados finales}.
+\end{itemize}
+
+\end{slide}
+
+\begin{slide}{Ejemplo}
+
+   Sea el aut\'omata { $M=(Q,A,q_0,\delta,F)$}, donde
+   \begin{itemize}
+
+      \item\mbox{}$Q=\set{q_0,q_1,q_2}$
+      \item\mbox{}{ $A=\set{a,b}$}
+\black
+      \item  La funci\'on de transici\'on viene dada por:
+
+     \[ \begin{array}{ll}
+     \delta(q_0,a) = q_1, &  \delta(q_0,b) = q_2, \\
+         \delta(q_1,a) = q_1, &  \delta(q_1,b) = q_2, \\
+         \delta(q_2,a) = q_1, &  \delta(q_2,b) = q_0 \\
+         \end{array}
+         \]
+
+         \item\mbox{}{  $F=\set{q_1}$}
+
+      \end{itemize}
+
+      \end{slide}
+
+      \begin{slide}{Diagrama de Transici\'on}
+
+\vspace*{-3mm}
+      Es un grafo en el que:
+\vspace*{-1mm}
+      \begin{itemize}
+      \item Hay un nodo por cada estado
+      \item Por cada transici\'on { $\delta(q,a) = p$} hay un arco de { $q$} a { $p$}
+       con la etiqueta { $a$}.
+      \item El estado inicial est\'a indicado con un \'angulo entrante. Los estados finales est\'an indicados
+      con una doble circunferencia.
+   \end{itemize}
+
+
+\vspace{8mm}
+
+ \begin{pspicture}(15,4)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(1.8,3){\circlenode{q0}{\blue $q_0$}}
+\rput(4.6,3){\circlenode[doubleline=true]{q1}{\blue $q_1$}}
+\rput(4.6,0.8){\circlenode{q2}{\blue $q_2$}}
+
+
+\psset{fillstyle=none,arcangle=20}
+\ncline{->}{q0}{q1}\Aput{$a$}
+\ncarc{->}{q0}{q2}\Aput{$b$}
+\ncarc{->}{q2}{q0}\Aput{$b$}
+\ncarc{->}{q1}{q2}\Aput{$b$}
+\ncarc{->}{q2}{q1}\Aput{$a$}
+
+\SpecialCoor
+\inicial{q0}\loopaut{q1}{$a$}
+\NormalCoor
+
+\end{pspicture}
+
+
+      \end{slide}
+
+
+{
+\begin{slide}{C\'alculo Asociado. Traza}
+
+
+
+\pspicture(0.4,0)(10,8)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(5,7){\circlenode{q0}{\blue $q_0$}}
+\rput(8,7){\circlenode[doubleline=true]{q1}{\blue $q_1$}}
+
+
+
+\psset{fillstyle=none,arcangle=20}
+
+\ncarc{->}{q0}{q1}\Aput{$0$}
+\ncarc{->}{q1}{q0}\Aput{$1$}
+
+\ncarc{q1}{q0}
+
+\SpecialCoor
+\inicial{q0}\loopaut{q0}{$1$}\loopaut{q1}{$0$}
+\NormalCoor
+
+
+\psset{linewidth=1.0pt}
+
+\only<2->{
+\rput(-2,5.5){
+\psframe[fillstyle=solid](2.8,0)(3.4,0.6)
+\psframe(3.4,0)(4.0,0.6)
+\psframe(4.0,0)(4.6,0.6)
+\psframe(4.6,0)(5.2,0.6)
+\psline(5.2,0.59)(6.5,0.59)
+\psline(5.2,0.01)(6.5,0.01)
+\rput(3.1,0.3){\red $1$}\rput(3.7,0.3){$0$}\rput(4.3,0.3){$0$}
+\psframe[framearc=0.2, fillstyle=solid, fillcolor=lgreen](4.0,-1.6)(6.0,-0.5)
+\rput(4.5,-0.8){\red $q_0$} \rput(5.5,-0.8){$q_1$}
+\psdot[dotsize=0.15,linecolor=red](4.5,-1.2)
+\pscurve{->}(5.0,-0.5)(4.2,-0.4)(3.1,0)
+}
+}
+
+\only<3->{
+\rput(5,5.5){
+\psframe(2.8,0)(3.4,0.6)
+\psframe[fillstyle=solid](3.4,0)(4.0,0.6)
+\psframe(4.0,0)(4.6,0.6)
+\psframe(4.6,0)(5.2,0.6)
+\psline(5.2,0.59)(6.5,0.59)
+\psline(5.2,0.01)(6.5,0.01)
+\rput(3.1,0.3){$1$}\rput(3.7,0.3){\red $0$}\rput(4.3,0.3){$0$}
+\psframe[framearc=0.2, fillstyle=solid, fillcolor=lgreen](4.0,-1.6)(6.0,-0.5)
+\rput(4.5,-0.8){\red $q_0$} \rput(5.5,-0.8){$q_1$}
+\psdot[dotsize=0.15,linecolor=red](4.5,-1.2)
+\pscurve{->}(5.0,-0.5)(4.2,-0.3)(3.7,0)
+}}
+
+\only<4->{
+\rput(-2,2){
+\psframe(2.8,0)(3.4,0.6)
+\psframe(3.4,0)(4.0,0.6)
+\psframe[fillstyle=solid](4.0,0)(4.6,0.6)
+\psframe(4.6,0)(5.2,0.6)
+\psline(5.2,0.59)(6.5,0.59)
+\psline(5.2,0.01)(6.5,0.01)
+\rput(3.1,0.3){$1$}\rput(3.7,0.3){$0$}\rput(4.3,0.3){\red $0$}
+\psframe[framearc=0.2, fillstyle=solid, fillcolor=lgreen](4.0,-1.6)(6.0,-0.5)
+\rput(4.5,-0.8){$q_0$} \rput(5.5,-0.8){\red $q_1$}
+\psdot[dotsize=0.15,linecolor=red](5.5,-1.2)
+\pscurve{->}(5.0,-0.5)(4.7,-0.4)(4.3,0)
+}}
+
+\only<5->{
+\rput(5,2){
+\psframe(2.8,0)(3.4,0.6)
+\psframe(3.4,0)(4.0,0.6)
+\psframe(4.0,0)(4.6,0.6)
+\psframe[fillstyle=solid](4.6,0)(5.2,0.6)
+\psline(5.2,0.59)(6.5,0.59)
+\psline(5.2,0.01)(6.5,0.01)
+\rput(3.1,0.3){$1$}\rput(3.7,0.3){$0$}\rput(4.3,0.3){$0$}
+\psframe[framearc=0.2, fillstyle=solid, fillcolor=lgreen](4.0,-1.6)(6.0,-0.5)
+\rput(4.5,-0.8){$q_0$} \rput(5.5,-0.8){\red $q_1$}
+\psdot[dotsize=0.15,linecolor=red](5.5,-1.2)
+\pscurve{->}(5.0,-0.5)(4.95,-0.3)(4.9,0)
+\rput(2.6,-0.8){\red Estado final}
+\rput(2.5,-1.3){\red SI}
+}}
+
+
+
+\endpspicture
+
+
+\end{slide}
+}
+
+
+\begin{slide}{PROCESO DE CALCULO}
+
+
+
+
+
+\vspace*{-3mm}
+Aut\'omata { $M = (Q,A,\delta,q_0,F)$}
+\begin{itemize}
+\blue
+\item\mbox{}{\bf \blue Descripci\'on Instant\'anea o Configuraci\'on:}
+
+\black
+Un elemento de { $Q \times A^*$: $(q,u)$}.
+
+
+
+\blue
+\item\mbox{}{\bf \blue Configuraci\'on Inicial  \black para { $u \in A^*$}:} { $(q_0,u)$}
+
+
+\item\mbox{}{\bf Relaci\'on \blue  paso de c\'alculo \black entre dos configuraciones:}
+
+\[ ((q,au) \vdash (p,u)) \Leftrightarrow  \delta(q,a) = p) \]
+
+
+\black
+De una configuraci\'on s\'olo se puede pasar a lo m\'aximo a una
+confi\-gu\-ra\-ci\'on en un paso de c\'alculo.
+
+\end{itemize}
+
+\end{slide}
+
+
+\begin{slide}{Proceso de Cálculo}
+
+\begin{itemize}
+\blue
+\item\mbox{}{\bf \blue Relaci\'on  de c\'alculo \black entre dos configuraciones:}
+
+\Maroon{$((q,u) \stackrel{*}{\vdash} (p,v))$} si y solo si existe una sucesi\'on
+de configuraciones { $C_0,\ldots,C_n$} \black tales que { $C_0 = (q,u), C_n= (p,v)$} y
+{ $\forall i \leq n-1, C_i \vdash C_{i+1}$}.
+
+
+\end{itemize}
+
+
+
+
+\heading{Lenguaje Aceptado por un Aut\'omata Finito}
+
+
+\[  L(M) = \set{ u \in A^* \st (q_0,u) \stackrel{*}{\vdash} (q,\epsilon), q \in F} \]
+
+
+\black
+Las palabras de { $L(M)$} se dicen {\blue aceptadas  por el aut\'omata}.
+
+
+
+\end{slide}
+
+
+
+\begin{slide}{Ejemplo. C\'alculo Asociado}
+
+
+
+\pspicture(0.7,0)(10,8)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(1,7.2){\circlenode{q0}{\blue $q_0$}}
+\rput(4,7.2){\circlenode[doubleline=true]{q1}{\blue $q_1$}}
+
+\rput(9,8){ $(q_0,100) \vdash (q_0,00) \vdash  (q_1,0) \vdash (q_1,\epsilon)$}
+\rput(9,7){ $(q_0,100) \stackrel{*}{\vdash}  (q_1,\epsilon)$, \red $100$ aceptada}
+
+\psset{fillstyle=none,arcangle=20}
+
+\ncarc{->}{q0}{q1}\Aput{$0$}
+\ncarc{->}{q1}{q0}\Aput{$1$}
+
+\ncarc{q1}{q0}
+
+\SpecialCoor
+\inicial{q0}\loopaut{q0}{$1$}\loopaut{q1}{$0$}
+\NormalCoor
+
+
+\psset{linewidth=1.0pt}
+
+{
+\rput(-2,5.5){
+\psframe[fillstyle=solid](2.8,0)(3.4,0.6)
+\psframe(3.4,0)(4.0,0.6)
+\psframe(4.0,0)(4.6,0.6)
+\psframe(4.6,0)(5.2,0.6)
+\psline(5.2,0.59)(6.5,0.59)
+\psline(5.2,0.01)(6.5,0.01)
+\rput(3.1,0.3){\red $1$}\rput(3.7,0.3){$0$}\rput(4.3,0.3){$0$}
+\psframe[framearc=0.2, fillstyle=solid, fillcolor=lgreen](4.0,-1.6)(6.0,-0.5)
+\rput(4.5,-0.8){\red $q_0$} \rput(5.5,-0.8){$q_1$}
+\psdot[dotsize=0.15,linecolor=red](4.5,-1.2)
+\pscurve{->}(5.0,-0.5)(4.2,-0.4)(3.1,0)
+}
+}
+
+{
+\rput(5,5.5){
+\psframe(2.8,0)(3.4,0.6)
+\psframe[fillstyle=solid](3.4,0)(4.0,0.6)
+\psframe(4.0,0)(4.6,0.6)
+\psframe(4.6,0)(5.2,0.6)
+\psline(5.2,0.59)(6.5,0.59)
+\psline(5.2,0.01)(6.5,0.01)
+\rput(3.1,0.3){$1$}\rput(3.7,0.3){\red $0$}\rput(4.3,0.3){$0$}
+\psframe[framearc=0.2, fillstyle=solid, fillcolor=lgreen](4.0,-1.6)(6.0,-0.5)
+\rput(4.5,-0.8){\red $q_0$} \rput(5.5,-0.8){$q_1$}
+\psdot[dotsize=0.15,linecolor=red](4.5,-1.2)
+\pscurve{->}(5.0,-0.5)(4.2,-0.3)(3.7,0)
+}}
+
+{
+\rput(-2,2.5){
+\psframe(2.8,0)(3.4,0.6)
+\psframe(3.4,0)(4.0,0.6)
+\psframe[fillstyle=solid](4.0,0)(4.6,0.6)
+\psframe(4.6,0)(5.2,0.6)
+\psline(5.2,0.59)(6.5,0.59)
+\psline(5.2,0.01)(6.5,0.01)
+\rput(3.1,0.3){$1$}\rput(3.7,0.3){$0$}\rput(4.3,0.3){\red $0$}
+\psframe[framearc=0.2, fillstyle=solid, fillcolor=lgreen](4.0,-1.6)(6.0,-0.5)
+\rput(4.5,-0.8){$q_0$} \rput(5.5,-0.8){\red $q_1$}
+\psdot[dotsize=0.15,linecolor=red](5.5,-1.2)
+\pscurve{->}(5.0,-0.5)(4.7,-0.4)(4.3,0)
+}}
+
+{
+\rput(5,2.5){
+\psframe(2.8,0)(3.4,0.6)
+\psframe(3.4,0)(4.0,0.6)
+\psframe(4.0,0)(4.6,0.6)
+\psframe[fillstyle=solid](4.6,0)(5.2,0.6)
+\psline(5.2,0.59)(6.5,0.59)
+\psline(5.2,0.01)(6.5,0.01)
+\rput(3.1,0.3){$1$}\rput(3.7,0.3){$0$}\rput(4.3,0.3){$0$}
+\psframe[framearc=0.2, fillstyle=solid, fillcolor=lgreen](4.0,-1.6)(6.0,-0.5)
+\rput(4.5,-0.8){$q_0$} \rput(5.5,-0.8){\red $q_1$}
+\psdot[dotsize=0.15,linecolor=red](5.5,-1.2)
+\pscurve{->}(5.0,-0.5)(4.95,-0.3)(4.9,0)
+\rput(2.6,-0.8){\red Estado final}
+\rput(2.5,-1.3){\red SI}
+}}
+
+
+
+\endpspicture
+
+
+\end{slide}
+
+
+
+\begin{slide}{Definición Alternativa del Lenguaje Aceptado por un Autómata Finito: \Peach{Función de estado}}
+
+
+   Dado  { $M=(Q,A,\delta,q_0,F)$}, definimos  $\delta^*: Q \times A^* \rightarrow Q$, como: 
+
+
+   \begin{itemize}
+
+    \item Si { $q \in  Q$},
+
+   \begin{itemize}
+       \item\mbox{}{ $\delta^*(q,\epsilon) = q$}
+       \item\mbox{}{ $\delta^*(q,au) = \delta^*(\delta(q,a),u)$}
+       \end{itemize}
+
+     
+
+       \end{itemize}
+
+
+{ $\delta^*(q,u)$}  es el estado al que llegaría el autómata si parte del estado $q$ y  lee la palabra { $u$}.
+
+\pause
+\small
+\begin{block}{Propiedad}
+Es inmediato probar que el lenguaje aceptado por un autómata finito se puede expresar como:
+\[ L(M) = \set{u\in A^* \st \delta^*(q_0,u) \in F } \]
+\vspace{-3mm}
+\end{block}
+
+También podremos aplicar $\delta^*$ a conjuntos de estados, $\delta^*: \wp(Q) \times A^* \rightarrow \wp(Q)$:
+$\delta^*(P,u) = \{ \delta^*(q,u) \,:\, q\in P\}$ ($\wp(Q)$ es el conjunto de los subconjuntos de $Q$).
+
+   \end{slide}
+
+{
+\begin{slide}{Ejemplo}
+
+
+
+\pspicture(10,8)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(5,7){\circlenode{q0}{\blue $q_0$}}
+\rput(8,7){\circlenode[doubleline=true]{q1}{\blue $q_1$}}
+
+
+
+\psset{fillstyle=none,arcangle=20}
+
+\ncarc{->}{q0}{q1}\Aput{$1$}
+\ncarc{->}{q1}{q0}\Aput{$1$}
+
+\ncarc{q1}{q0}
+
+\SpecialCoor
+\inicial{q0}\loopaut{q0}{$0$}\loopaut{q1}{$0$}
+\NormalCoor
+
+\endpspicture
+
+\vspace{-6cm}
+
+\only<2->{Acepta el conjunto de palabras con un número impar de 1.}
+\end{slide}
+}
+
+\begin{slide}{Comunicaciones Correctas}
+
+
+\pspicture(10,4)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(4,3){\circlenode[doubleline=true]{R}{\blue $R$}}
+\rput(7,3){\circlenode{RF}{\blue $RF$}}
+\rput(4,0.5){\circlenode{E}{\blue $E$}}
+\rput(7,0.5){\circlenode{RD}{\blue $RD$}}
+
+
+
+\psset{fillstyle=none,arcangle=20}
+
+
+
+\ncarc{->}{R}{RF}\Aput{\scriptsize $S$}
+\ncarc{->}{RF}{R}\Aput{\scriptsize $B$}
+
+\ncarc{->}{RF}{RD}\Aput{\scriptsize $H$}
+\ncarc{->}{RD}{RF}\Aput{\scriptsize $Z$}
+
+\ncline{->}{R}{E}\Bput{\scriptsize $B,D,Z,H$}
+
+\ncline{->}{RD}{E}\Aput{\scriptsize $B,H,S$}
+
+\ncline{->}{RF}{E}\Bput{\scriptsize $S,Z,D$}
+
+\SpecialCoor
+\inicial{R}\lowloopb{E}{\scriptsize $B,D,Z,H,S$}\lowloop{RD}{\scriptsize $D$}
+\NormalCoor
+
+\endpspicture
+
+\vspace{6mm}
+
+\begin{tabular}{llll}
+\vm{R}: & \Peach{\small Estado de espera} \hspace{0.6cm} &  \vm{RF}: &  \Peach{\small Estado de recepción de ficheros}\\
+\vm{RD}: & \Peach{\small Recepción de datos} &  \vm{E}: &  \Peach{\small Error}\\
+\end{tabular}
+
+
+\begin{tabular}{llll}
+\vm{S}: & \Gray{Comienza recepción} \hspace{0.6cm} &  \vm{B}: &  \Gray{Fin de recepción}\\
+\vm{H}: & \Gray{Cabecera de fichero}  &  \vm{Z}: &  \Gray{Fin de fichero}\\
+\vm{D}: & \Gray{Datos}  &  &  \\
+\end{tabular}
+
+
+
+
+   \end{slide}
+
+
+\begin{slide}{Constantes Reales}
+
+   Gram\'atica { $G=(V,T,P,S)$}, donde
+
+\begin{itemize}
+\item\mbox{}{ $T = \{+,-,E,0,1,\ldots
+.,9,.\}$}
+
+
+\item\mbox{}{ $V = \{<\hbox{Signo}>,<\hbox{Digito}>,<\hbox{Natural}>,<\hbox{Entero}>,<\hbox{Real}>\}$}
+\item\mbox{}{ $S = <\hbox{Real}>$}
+
+\item\mbox{}{ $P$} contiene las siguientes producciones
+\begin{itemize}
+\item\mbox{}{ $<\hbox{Signo}> \rightarrow  +| -$}
+\item\mbox{}{ $<\hbox{Digito}> \rightarrow  0| 1| 2| 3| 4| 5| 6| 7| 8| 9$}
+
+\item\mbox{}{ $<$Natural$> \rightarrow  <$Digito$>| <$Digito$><$Natural$>$}
+
+
+
+\item\mbox{}{ $<$Entero$> \rightarrow  <$Natural$> | <$Signo$><$Natural$>  $}
+
+
+\item\mbox{}{ $<$Real$> \rightarrow  <$Entero$>| <$Entero$>$.}
+
+\item\mbox{}{ $<$Real$> \rightarrow  <$Entero$>.<$Natural$> $}
+\item\mbox{}{ $<$Real$> \rightarrow  <$Entero$>.<$Natural$>E<$Entero$>$}
+\end{itemize}
+\end{itemize}
+
+\end{slide}
+
+
+\begin{slide}{Aut\'omata Finito}
+\vspace*{-3mm}
+\vm{T} es el conjunto de los símbolos terminales.
+
+\vspace*{-4mm}
+\psset{unit=9.5mm}
+\pspicture(1.4,0)(12,8)
+
+
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(1,4){\circlenode{q0}{\blue $q_0$}}
+\rput(3,6){\circlenode[doubleline=true]{q2}{\blue $q_2$}}
+\rput(3,2){\circlenode{q1}{\blue $q_1$}}
+\rput(5,4){\circlenode[doubleline=true]{q3}{\blue $q_3$}}
+\rput(6.5,6){\circlenode[doubleline=true]{q8}{\blue $q_8$}}
+\rput(8,4){\circlenode{q4}{\blue $q_4$}}
+\rput(10,6){\circlenode[doubleline=true]{q5}{\blue $q_5$}}
+\rput(10,2){\circlenode{q6}{\blue $q_6$}}
+\rput(12,4){\circlenode{q7}{\blue $q_7$}}
+
+\psset{fillstyle=none,arcangle=20}
+
+
+\ncline{->}{q0}{q1}\Aput{\scriptsize $+,-$}
+\ncline{->}{q0}{q2}\Aput{\scriptsize $0,\ldots,9$}
+\ncline{->}{q1}{q2}\Bput{\scriptsize $0,\ldots,9$}
+\ncline{->}{q2}{q3}\Bput{$.$}
+\ncline{->}{q3}{q8}\Aput{\scriptsize $0,\ldots,9$}
+\ncline{->}{q8}{q4}\Bput{\scriptsize $E$}
+\ncline{->}{q4}{q5}\Aput{\scriptsize $0,\ldots,9$}
+\ncline{->}{q4}{q6}\Aput{\scriptsize $+,-$}
+\ncline{->}{q6}{q5}\Aput{\scriptsize $0,\ldots,9$}
+
+
+\ncline{->}{q5}{q7}\Aput{\scriptsize $E,+,-,.$}
+\ncline{->}{q6}{q7}\Bput{\scriptsize $E,+,-,.$}
+
+\SpecialCoor
+\inicial{q0}\rigloop{q2}{\scriptsize $0,\ldots,9$}
+\rigloop{q8}{\scriptsize $0,\ldots,9$}\rigloop{q5}{\scriptsize $0,\ldots,9$}
+\rigloop{q7}{\scriptsize $T$}
+\pscurve{->}([angle=60]q8)([angle=90,nodesep=10pt]q5)([angle=25,nodesep=40pt]q5)([angle=60, nodesep=22pt]q7)([angle=88]q7)
+ \rput[bl]([angle=130,nodesep=19pt]q5){\scriptsize $+,-,.$}
+\pscurve{->}([angle=60]q2)([angle=90, nodesep=16pt]q8)([angle=90,nodesep=28pt]q5)([angle=25,nodesep=53pt]q5)([angle=50, nodesep=35pt]q7)([angle=60]q7)
+ \rput[bl]([angle=130,nodesep=26pt]q8){\scriptsize $E,+,-$}
+\pscurve{->}([angle=-90]q4)([angle=-90,nodesep=20pt]q4)([angle=-90, nodesep=14pt]q6)([angle=15, nodesep=60pt]q6)([angle=-85]q7)
+ \rput[bl]([angle=-45,nodesep=14pt]q6){\scriptsize $E,.$}
+\pscurve{->}([angle=-90]q3)([angle=-90,nodesep=56pt]q4)([angle=-90, nodesep=21pt]q6)([angle=13, nodesep=66pt]q6)([angle=-75]q7)
+ \rput[bl]([angle=-49,nodesep=19pt]q3){\scriptsize $E,+,-,.$}
+\pscurve{->}([angle=-45]q1)([angle=-90,nodesep=60pt]q3)([angle=-90, nodesep=28pt]q6)([angle=11, nodesep=72pt]q6)([angle=-65]q7)
+ \rput[bl]([angle=-15,nodesep=40pt]q1){\scriptsize $E,+,-,.$}
+ \pscurve{->}([angle=-90]q0)([angle=-90,nodesep=20pt]q0)([angle=-45,nodesep=47pt]q1)([angle=-90,nodesep=87pt]q3)
+ ([angle=-90, nodesep=38pt]q6)
+ ([angle=9, nodesep=80pt]q6)([angle=-55]q7)
+ \rput[bl]([angle=-45,nodesep=43pt]q1){\scriptsize $E,.$}
+ \NormalCoor
+
+
+\endpspicture
+
+\end{slide}
+
+
+
+
+
+
+\begin{slide}{Aut\'omatas Finitos No Deterministas}
+
+Un aut\'{o}mata finito no determista  es una quintupla { $M = (Q,A,\delta
+,q_{0},F)$} en la que
+
+
+\begin{itemize}
+
+
+\item\mbox{}{ $Q$} \black   es un conjunto finito llamado \RoyalBlue{conjunto de estados}
+
+\item\mbox{}{ $A$} \black  es un alfabeto llamado \RoyalBlue{alfabeto de entrada}
+
+\item\mbox{}{ $\delta $} \black  es una aplicaci\'{o}n llamada \RoyalBlue{funci\'on de transici\'on}
+
+
+\[
+\delta : Q\times A \rightarrow   \wp(Q)
+\]
+
+
+\item\mbox{}{ $q_{0}$}  \black es un elemento de { $Q$}, llamado \RoyalBlue{estado inicial}
+
+
+\item\mbox{}{ $F$}  \black es un subconjunto de { $Q$}, llamado conjunto de \RoyalBlue{estados finales}.
+
+
+
+\end{itemize}
+
+\end{slide}
+
+\begin{slide}{Ejemplo}
+
+\psset{unit=8mm}
+\pspicture(10,3)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(0,2){\circlenode{q0}{\blue $q_0$}}
+\rput(2,2){\circlenode{q1}{\blue $q_1$}}
+\rput(4,2){\circlenode{q2}{\blue $q_2$}}
+\rput(6,2){\circlenode{q3}{\blue $q_3$}}
+\rput(8,2){\circlenode{q4}{\blue $q_4$}}
+\rput(10,2){\circlenode{q5}{\blue $q_5$}}
+\rput(12,2){\circlenode[doubleline=true]{q6}{\blue $q_6$}}
+
+\ncline{->}{q0}{q1}\Aput{\scriptsize $0$}
+\ncline{->}{q1}{q2}\Aput{\scriptsize $1$}
+\ncline{->}{q2}{q3}\Aput{\scriptsize $0$}
+\ncline{->}{q3}{q4}\Aput{\scriptsize $0$}
+\ncline{->}{q4}{q5}\Aput{\scriptsize $1$}
+\ncline{->}{q5}{q6}\Aput{\scriptsize $0$}
+
+\psset{fillstyle=none}
+
+\SpecialCoor
+\inicial{q0}\loopaut{q0}{\scriptsize $0,1$}\loopaut{q6}{\scriptsize $0,1$}
+\NormalCoor
+\endpspicture
+
+\small
+\vspace*{-1.3cm}
+\begin{itemize}
+\item Se pueden usar también diagramas de transición.
+
+\item Puede haber estados que para una entrada tenga dos transiciones. Por ejemplo,
+\vm{q_0} cuando lee \vm{0} puede quedarse en \vm{q_0} o pasar a \vm{q_1}.
+
+\item También puede haber estados que para una entrada no tengan ninguna transición:
+desde \vm{q_1} no se puede leer el \vm{0}.
+
+\item Acepta el conjunto de las palabras que tienen a \vm{010010} como subcadena: palabras
+que se {\bf pueden} leer pasando de \vm{q_0} a un estado final.
+\end{itemize}
+
+
+\end{slide}
+
+
+{
+\begin{slide}{Ejemplos}
+\small
+\vspace*{-4mm}
+
+
+También es no-determinista:
+
+\pspicture(0,0.5)(10,2.5)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(2,1){\circlenode{r0}{\blue $r_0$}}
+\rput(4.5,1){\circlenode{r1}{\blue $r_1$}}
+\rput(7,1){\circlenode[doubleline=true]{r2}{\blue $r_2$}}
+
+\ncline{->}{r0}{r1}\Aput{\small $a$}
+\ncline{->}{r1}{r2}\Aput{\small $c$}
+
+\psset{fillstyle=none}
+
+\SpecialCoor
+\inicial{r0}\loopaut{r1}{\small $b$}
+\NormalCoor
+
+\endpspicture
+
+Acepta cadenas formadas por una \vm{a}, una sucesión de \vm{b} y una \vm{c}.
+
+\only<2->{
+Se puede transformar en uno determinista que acepte el mismo lenguaje añadiéndole un {\blue estado
+de error} donde vayan todas las transiciones no definidas en el autómata anterior:
+}
+
+
+\only<2->{
+\pspicture(10,4.3)
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(2,3){\circlenode{r0}{\blue $r_0$}}
+\rput(4.5,3){\circlenode{r1}{\blue $r_1$}}
+\rput(7,3){\circlenode[doubleline=true]{r2}{\blue $r_2$}}
+\rput(4.5,1){\circlenode[fillcolor=lgreen]{r3}{\blue $r_3$}}
+\ncline{->}{r0}{r1}\Aput{\small $a$}
+\ncline{->}{r1}{r2}\Aput{\small $c$}
+\ncline{->}{r0}{r3}\Aput{\small $b,c$}
+\ncline{->}{r1}{r3}\Aput{\small $a$}
+\ncline{->}{r2}{r3}\Aput{\small $a,b,c$}
+\psset{fillstyle=none}
+\SpecialCoor
+\inicial{r0}\loopaut{r1}{\small $b$}\rigloop{r3}{\small $a,b,c$}
+\NormalCoor
+\endpspicture
+}
+
+\end{slide}
+}
+
+\begin{slide}{Ejemplo: Constantes reales}
+
+
+\vspace*{-5mm}
+Autómata determinista:
+
+\vspace*{-4mm}
+\pspicture(1.3,0)(12,8)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt,unit=0.95cm}
+\rput(1,4){\circlenode{q0}{\blue $q_0$}}
+\rput(3,6){\circlenode[doubleline=true]{q2}{\blue $q_2$}}
+\rput(3,2){\circlenode{q1}{\blue $q_1$}}
+\rput(5,4){\circlenode[doubleline=true]{q3}{\blue $q_3$}}
+\rput(6.5,6){\circlenode[doubleline=true]{q8}{\blue $q_8$}}
+\rput(8,4){\circlenode{q4}{\blue $q_4$}}
+\rput(10,6){\circlenode[doubleline=true]{q5}{\blue $q_5$}}
+\rput(10,2){\circlenode{q6}{\blue $q_6$}}
+\rput(12,4){\circlenode[fillcolor=lred]{q7}{\blue $q_7$}}
+
+\psset{fillstyle=none,arcangle=20}
+
+
+\ncline{->}{q0}{q1}\Aput{\scriptsize $+,-$}
+\ncline{->}{q0}{q2}\Aput{\scriptsize $0,\ldots,9$}
+\ncline{->}{q1}{q2}\Bput{\scriptsize $0,\ldots,9$}
+\ncline{->}{q2}{q3}\Bput{$.$}
+\ncline{->}{q3}{q8}\Aput{\scriptsize $0,\ldots,9$}
+\ncline{->}{q8}{q4}\Bput{\scriptsize $E$}
+\ncline{->}{q4}{q5}\Aput{\scriptsize $0,\ldots,9$}
+\ncline{->}{q4}{q6}\Aput{\scriptsize $+,-$}
+\ncline{->}{q6}{q5}\Aput{\scriptsize $0,\ldots,9$}
+
+
+\ncline[linecolor=red]{->}{q5}{q7}\Aput{\scriptsize $E,+,-,.$}
+\ncline[linecolor=red]{->}{q6}{q7}\Bput{\scriptsize $E,+,-,.$}
+
+\SpecialCoor
+\inicial{q0}\rigloop{q2}{\scriptsize $0,\ldots,9$}
+\rigloop{q8}{\scriptsize $0,\ldots,9$}\rigloop{q5}{\scriptsize $0,\ldots,9$}
+\psset{linecolor=red}
+\rigloop{q7}{\scriptsize $T$}
+\pscurve{->}([angle=60]q8)([angle=90,nodesep=10pt]q5)([angle=25,nodesep=40pt]q5)([angle=60, nodesep=22pt]q7)([angle=88]q7)
+ \rput[bl]([angle=130,nodesep=19pt]q5){\scriptsize $+,-,.$}
+\pscurve{->}([angle=60]q2)([angle=90, nodesep=16pt]q8)([angle=90,nodesep=28pt]q5)([angle=25,nodesep=53pt]q5)([angle=50, nodesep=35pt]q7)([angle=60]q7)
+ \rput[bl]([angle=130,nodesep=26pt]q8){\scriptsize $E,+,-$}
+\pscurve{->}([angle=-90]q4)([angle=-90,nodesep=20pt]q4)([angle=-90, nodesep=14pt]q6)([angle=15, nodesep=60pt]q6)([angle=-85]q7)
+ \rput[bl]([angle=-45,nodesep=14pt]q6){\scriptsize $E,.$}
+\pscurve{->}([angle=-90]q3)([angle=-90,nodesep=56pt]q4)([angle=-90, nodesep=21pt]q6)([angle=13, nodesep=66pt]q6)([angle=-75]q7)
+ \rput[bl]([angle=-49,nodesep=19pt]q3){\scriptsize $E,+,-,.$}
+\pscurve{->}([angle=-45]q1)([angle=-90,nodesep=60pt]q3)([angle=-90, nodesep=28pt]q6)([angle=11, nodesep=72pt]q6)([angle=-65]q7)
+ \rput[bl]([angle=-15,nodesep=40pt]q1){\scriptsize $E,+,-,.$}
+ \pscurve{->}([angle=-90]q0)([angle=-90,nodesep=20pt]q0)([angle=-45,nodesep=47pt]q1)([angle=-90,nodesep=87pt]q3)
+ ([angle=-90, nodesep=38pt]q6)
+ ([angle=9, nodesep=80pt]q6)([angle=-55]q7)
+ \rput[bl]([angle=-45,nodesep=43pt]q1){\scriptsize $E,.$}
+ \NormalCoor
+
+
+\endpspicture
+
+
+     \end{slide}
+
+
+\begin{slide}{Ejemplo: Constantes reales}
+
+
+\vspace*{-5mm}
+Autómata no determinista:
+
+\vspace*{-4mm}
+\pspicture(1,0)(12,8)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(1,4){\circlenode{q0}{\blue $q_0$}}
+\rput(3,6){\circlenode[doubleline=true]{q2}{\blue $q_2$}}
+\rput(3,2){\circlenode{q1}{\blue $q_1$}}
+\rput(5,4){\circlenode[doubleline=true]{q3}{\blue $q_3$}}
+\rput(6.5,6){\circlenode[doubleline=true]{q8}{\blue $q_8$}}
+\rput(8,4){\circlenode{q4}{\blue $q_4$}}
+\rput(10,6){\circlenode[doubleline=true]{q5}{\blue $q_5$}}
+\rput(10,2){\circlenode{q6}{\blue $q_6$}}
+
+\psset{fillstyle=none,arcangle=20}
+
+
+\ncline{->}{q0}{q1}\Aput{\scriptsize $+,-$}
+\ncline{->}{q0}{q2}\Aput{\scriptsize $0,\ldots,9$}
+\ncline{->}{q1}{q2}\Bput{\scriptsize $0,\ldots,9$}
+\ncline{->}{q2}{q3}\Bput{$.$}
+\ncline{->}{q3}{q8}\Aput{\scriptsize $0,\ldots,9$}
+\ncline{->}{q8}{q4}\Bput{\scriptsize $E$}
+\ncline{->}{q4}{q5}\Aput{\scriptsize $0,\ldots,9$}
+\ncline{->}{q4}{q6}\Aput{\scriptsize $+,-$}
+\ncline{->}{q6}{q5}\Aput{\scriptsize $0,\ldots,9$}
+
+
+\SpecialCoor
+\inicial{q0}\rigloop{q2}{\scriptsize $0,\ldots,9$}
+\rigloop{q8}{\scriptsize $0,\ldots,9$}\rigloop{q5}{\scriptsize $0,\ldots,9$}
+ \NormalCoor
+
+
+\endpspicture
+
+
+     \end{slide}
+
+
+
+\begin{slide}{PROCESO DE CALCULO}
+
+
+
+
+
+\vspace*{-3mm}
+Aut\'omata no determinista { $M = (Q,A,\delta,q_0,F)$}
+\begin{itemize}
+\blue
+\item
+{\bf \blue Descripci\'on Instant\'anea o Configuraci\'on:}
+
+\black
+Un elemento de { $Q \times A^*$: $(q,u)$}.
+
+
+
+\blue
+\item {\bf Configuraci\'on Inicial  \black para { $u \in A^*$}:} { $(q_0,u)$}
+
+
+\item {\bf Relaci\'on \blue  paso de c\'alculo \black entre dos configuraciones:}
+
+\[ ((q,au) \vdash (p,u)) \Leftrightarrow  p \in \delta(q,a)) \]
+
+
+\black
+\alert{De una configuraci\'on se puede pasar a varias configuraciones
+distintas en un paso de cálculo, e incluso a ninguna.}
+
+\end{itemize}
+
+\end{slide}
+
+
+\begin{slide}{Proceso de Cálculo}
+
+\begin{itemize}
+\blue
+\item {\bf Relaci\'on  de c\'alculo \black entre dos configuraciones:}
+
+\Maroon{$((q,u) \stackrel{*}{\vdash} (p,v))$} si y solo si existe una sucesi\'on
+de configuraciones { $C_0,\ldots,C_n$} \black tales que { $C_0 = (q,u), C_n= (p,v)$} y
+{ $\forall i \leq n-1, C_i \vdash C_{i+1}$}.
+
+
+\end{itemize}
+
+
+
+
+\heading{\normalsize Lenguaje Aceptado por un AF no-determinista}
+
+
+\[  L(M) = \set{ u \in A^* \st \exists q \in F, (q_0,u) \stackrel{*}{\vdash} (q,\epsilon)} \]
+
+
+\black
+Las palabras de { $L(M)$} se dicen {\blue aceptadas  por el aut\'omata}.
+
+
+
+\end{slide}
+
+
+
+
+\begin{slide}{Función de Estado: lenguaje aceptado}
+
+
+   Dado un aut\'omata { $M=(Q,A,\delta,q_0,F)$}, definimos la función $\delta^*$ de la siguiente forma:
+
+
+   \begin{itemize}
+ \item Si { $B\subseteq Q$},
+{ \[\delta^{*}(B,a) = \bigcup_{q\in B}\delta(q,a)\]
+}
+    \item Si { $B\subseteq  Q$},
+
+   \begin{itemize}
+       \item\mbox{}{ $\delta^*(B,\epsilon) = B$}
+       \item\mbox{}{ $\delta^*(B,au) = \delta^*(\delta^*(B,a),u)$}
+       \end{itemize}
+
+       \item \mbox{}{ $\delta^*(q,u) = \delta^*(\set{q},u)$}
+
+       \end{itemize}
+
+
+{ $\delta^*(B,u)$} \blue es igual a todos los estados a los que se
+puede llegar desde cualquiera de los estados de { $B$} después
+de leer la palabra { $u$}.
+
+\pause
+\small
+\begin{block}{Propiedad}
+Es inmediato probar que el lenguaje aceptado por un autómata finito no-determinista se puede expresar como:
+\[ L(M) = \set{u\in A^* \st \delta^*(q_0,u) \cap F \neq \emptyset} \]
+\end{block}
+
+   \end{slide}
+
+\begin{slide}{Equivalencia Aut. Deterministas $\White{\leftrightarrow}$ No-Determistas}
+\small
+\vspace*{-4mm}
+\begin{block}{Equivalencia}
+Un lenguaje $L$ puede ser aceptado por un autómata finito determinista si y solo si
+$L$ puede ser aceptado por un autómata finito no determinista.
+
+\end{block}
+
+\begin{block}{Propiedad 1: Aut. Deterministas $\White{\rightarrow}$ No-Determistas}
+Todo lenguaje { $L$} aceptado por un autómata determinista es aceptado
+también por un autómata no-determinista
+\end{block}
+
+Esto se comprueba considerando que todos \alert{los autómatas deterministas son también autómatas
+no-deterministas}, en los que { $\delta(q,a)$} tiene siempre un y sólo un estado.
+Ambos autómatas tienen el mismo cálculo asociado y aceptan el mismo lenguaje.
+El diagrama de transición es el mismo:
+
+
+\pspicture(10,8)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(5,7){\circlenode{q0}{\blue $q_0$}}
+\rput(8,7){\circlenode[doubleline=true]{q1}{\blue $q_1$}}
+
+
+
+\psset{fillstyle=none,arcangle=20}
+
+\ncarc{->}{q0}{q1}\Aput{$1$}
+\ncarc{->}{q1}{q0}\Aput{$1$}
+
+\ncarc{q1}{q0}
+
+\SpecialCoor
+\inicial{q0}\loopaut{q0}{$0$}\loopaut{q1}{$0$}
+\NormalCoor
+
+\endpspicture
+
+\vspace*{-6.5cm}
+Así, si $L$ es  aceptado por un autómata determinista es aceptado
+también por un autómata no-determinista: aquel que tiene el mismo diagrama.
+
+
+
+
+
+
+
+\end{slide}
+
+
+\begin{slide}{Aut. No Determinista $\White{\rightarrow}$ Aut.
+   Determinista}
+
+
+
+\begin{block}{Propiedad 2: Aut. No-Deterministas $\White{\rightarrow}$ Determistas}
+Todo lenguaje { $L$} aceptado por un autómata no determinista es aceptado
+también por un autómata determinista
+\end{block}
+
+ Dado un AFND { $M = (Q,A,\delta ,q_{0},F)$} se llama \alert{aut\'{o}mata
+ determinista  asociado} a $M$,
+al aut\'{o}mata { $\bar{M} = (\bar{Q},A,\bar{\delta },\bar{q}_{0},\bar{F})$} dado por
+
+
+\begin{itemize}
+
+\item\mbox{}{ $\bar{Q} = \wp(Q)$}
+
+\item\mbox{}{ $\bar{q}_{0}= \{q_{0}\}$}
+
+\item\mbox{}{  $\bar{\delta }(B,a) = \delta ^{*}(B,a) = \bigcup_{q\in B}\delta(q,a)$}
+
+\item\mbox{}{  $\bar{F} = \{B \in \wp(Q)~|~ B\cap F\neq \emptyset \}$}
+\end{itemize}
+
+
+\black
+\alert{Idea básica}: Dado un aut\'{o}mata no determinista se le hace corresponder uno
+determinista que recorre todos los caminos al mismo tiempo.
+
+
+\Maroon{\bf Un aut\'omata no-determinista y su determinista asociado aceptan el
+mismo lenguaje}
+
+
+
+
+   \end{slide}
+
+
+
+
+{
+\begin{slide}{Ejemplo}
+
+\psset{unit=9.5mm}
+\pspicture(-2,0)(12,2.6)
+\psset{fillstyle=solid,fillcolor=lgreen,labelsep=1.5pt}
+
+\rput(-1,0.2){\rput(0,2){\circlenode{q0}{\blue $q_0$}}
+\rput(1.5,2){\circlenode{q1}{\blue $q_1$}}
+\rput(3,2){\circlenode{q2}{\blue $q_2$}}
+\rput(4.5,2){\circlenode{q3}{\blue $q_3$}}
+\rput(6,2){\circlenode{q4}{\blue $q_4$}}
+\rput(7.5,2){\circlenode{q5}{\blue $q_5$}}
+\rput(9,2){\circlenode[doubleline=true]{q6}{\blue $q_6$}}
+}
+
+
+\ncline{->}{q0}{q1}\Aput{\small $0$}
+\ncline{->}{q1}{q2}\Aput{\small $1$}
+\ncline{->}{q2}{q3}\Aput{\small $0$}
+\ncline{->}{q3}{q4}\Aput{\small $0$}
+\ncline{->}{q4}{q5}\Aput{\small $1$}
+\ncline{->}{q5}{q6}\Aput{\small $0$}
+
+\psset{fillstyle=none}
+
+\SpecialCoor
+\inicial{q0}\loopaut{q0}{\small $0,1$}\loopaut{q6}{\small $0,1$}
+\NormalCoor
+\endpspicture
+
+
+
+
+
+ \psset{arrows=->,labelsep=2pt,shortput=nab,fillstyle=solid,fillcolor=lyellow}
+\vspace*{-18mm}
+
+
+\[\hspace*{-0.8cm}
+\begin{array}{cccc}
+ \ovalnode{1,1}{\set{q_0}} &
+\only<2->{\ovalnode{1,2}{\set{q_0,q_1}}} &
+\only<4->{\ovalnode{1,3}{\set{q_0,q_2}}} &
+\only<5->{\ovalnode{1,4}{\set{q_0,q_1,q_3}}}\\[0.7cm]
+  & & \only<10->{\ovalnode{2,3}{\set{q_0,q_2,q_5}}} &
+\only<7->{\ovalnode{2,4}{\set{q_0,q_1,q_4}}}\\[0.7cm]
+&   \only<15->{\ovalnode[doubleline=true]{3,2}{\set{q_0,q_1,q_6}}} &
+\only<13->{\ovalnode[doubleline=true]{3,3}{\set{q_0,q_1,q_4,q_6}}}&
+\only<11->{\ovalnode[doubleline=true]{3,4}{\set{q_0,q_1,q_3,q_6}}}\\[0.6cm]
+ &\only<18->{\ovalnode[doubleline=true]{4,2}{\set{q_0,q_6}}} &
+ \only<16->{\ovalnode[doubleline=true]{4,3}{\set{q_0,q_2,q_5,q_6}}}
+&  \only<14->{\ovalnode[doubleline=true]{4,4}{\set{q_0,q_2,q_6}}}
+\end{array}
+ \]
+\psset{fillstyle=none}
+ $\only<2->{\ncline{->}{1,1}{1,2}\Aput{0}}
+\psset{arrows=->,labelsep=2pt,shortput=nab} \only<4->{\ncline{->}{1,2}{1,3}\Aput{1}}
+ \psset{arrows=->,labelsep=2pt,shortput=nab} \only<5->{\ncarc{1,3}{1,4}\Aput{0}}
+ \psset{arrows=->,labelsep=2pt,shortput=nab}\only<7->{\ncline{1,4}{2,4}\trput{0}}
+ \psset{arrows=->,labelsep=2pt,shortput=nab}\only<10->{\ncline{2,4}{2,3}\Aput{1}}
+ \only<9->{\ncline{->}{2,4}{1,2}_[npos=0.25]{0}}
+ \only<8->{{\ncarc{->}{1,4}{1,3}\Aput{1}}}
+ \only<12->{\ncarc{->}{2,3}{1,1}_{1}}
+\only<11->{\ncline{->}{2,3}{3,4}\Bput{0}}
+\only<14->{\ncarc{->}{3,4}{4,4}^{1}}
+ \only<17->{\ncarc{->}{4,4}{3,4}^{0}}
+ \only<13->{\ncline{->}{3,4}{3,3}^{0}}
+\only<16->{\ncline{->}{3,3}{4,3}^{1}}
+ \only<21->{\ncline{->}{4,3}{3,4}^[npos=0.25]{0}}
+ \only<22->{\ncline{->}{4,3}{4,2}^{1}}
+\only<15->{\ncline{->}{3,3}{3,2}^{0}}
+ \only<23->{\ncline{->}{4,2}{3,2}^{0}}
+\SpecialCoor
+  \psline[arrowsize=3pt,arrowinset=0.6]{->}([angle=180,nodesep=5pt]1,1)([angle=180]1,1)
+  \only<2->{\loopaut{1,1}{1}}
+ \only<3->{\loopaut{1,2}{0}}
+\only<19->{\loopaut{3,2}{0}}
+\only<24->{{\lowloop{4,2}{1}}}
+  \only<6->{\pasaaltras{1,3}{1,2}{1,1}{1}}
+\only<18->{\pasabatras{4,4}{4,3}{4,2}{1}}
+ \only<20->{\pscurve{->}([angle=-135]3,2)([angle=-180,nodesep=15pt]4,2)([angle=-90,nodesep=25pt]4,2)([angle=-90,nodesep=24pt]4,3)([angle=-100]4,4)
+ \rput[bl]([angle=180,nodesep=22pt]4,2){1}}
+\NormalCoor
+$
+
+
+
+   \end{slide}
+}
+
+
+
+
+
+
+
+
+
+
+
+\begin{slide}{AF No Deterministas con Transiciones Nulas}
+
+
+
+Un {\blue aut\'{o}mata finito no determinista con transiciones nulas}  es una
+quintupla { $M = (Q,A,\delta ,q_{0},F)$} en la que
+
+\begin{itemize}
+
+
+\item\mbox{}{ $Q$} \black   es un conjunto finito llamado \RoyalBlue{conjunto de estados}
+
+\item\mbox{}{ $A$} \black  es un alfabeto llamado \RoyalBlue{alfabeto de entrada}
+
+\item\mbox{}{ $\delta $} \black  es una aplicaci\'{o}n llamada \RoyalBlue{funci\'on de transici\'on}
+
+
+\[
+\delta: Q\times (A \cup \set{\epsilon})  \rightarrow  \wp(Q)
+\]
+
+
+\item\mbox{}{ $q_{0}$}  \black es un elemento de { $Q$}, llamado \RoyalBlue{estado inicial}
+
+
+\item\mbox{}{ $F$}  \black es un subconjunto de { $Q$}, llamado conjunto de \RoyalBlue{estados finales}.
+
+
+
+\end{itemize}
+
+
+
+
+\end{slide}
+
+
+
+\begin{slide}{Opciones}
+
+
+
+\psset{linecolor=blue,arrows=->,labelsep=2pt}
+
+\[
+\setlength{\arraycolsep}{0.5cm}
+\begin{array}{cccc}
+ & \psset{linecolor=red} \circlenode[fillcolor=lyellow,fillstyle=solid]{1,2}{\red q_j} &
+  \psset{linecolor=red} \circlenode[fillcolor=lyellow,fillstyle=solid]{1,3}{\red
+q_k} &\psset{linecolor=red} \circlenode[fillcolor=lyellow,fillstyle=solid]{1,4}{\red q_s} \\[1cm]
+\circlenode[fillcolor=lgreen,fillstyle=solid]{2,1}{\blue q_i} &
+\circlenode{2,2}{\blue q_l}& \psset{linecolor=red}\circlenode[fillcolor=lyellow,fillstyle=solid]{2,3}{\red q_m} &
+\psset{fillcolor=lyellow,fillstyle=solid,linecolor=red}\circlenode{2,4}{\red q_n} \\[1cm]
+ &  \circlenode{3,2}{\blue q_r}& \psset{linecolor=red} \circlenode[fillcolor=lyellow,fillstyle=solid]{3,3}{\red q_t}  &
+\psset{linecolor=red} \circlenode[fillcolor=lyellow,fillstyle=solid]{3,4}{\red q_w} \end{array}
+\psset{linecolor=blue}\ncline{2,1}{1,2}\Aput{a}
+\ncline{2,2}{2,3}\Aput{a}\ncline[linecolor=black]{2,2}{3,2}\Aput{\epsilon} \psset{linecolor=blue}
+\ncline[linecolor=black]{2,1}{2,2}\Aput{\epsilon}\ncline{3,2}{3,3}\Aput{a}
+\psset{linecolor=red}\ncline{1,2}{1,3}\Aput{\epsilon}\ncline{1,3}{1,4}\Aput{\epsilon}\ncline{3,3}{3,4}\Aput{\epsilon}\ncline{2,3}{2,4}\Aput{\epsilon}
+\]
+
+
+\psset{linecolor=black}
+
+\vspace{3mm}
+
+Desde el estado \vm{q_i} se puede llegar a los estados: \vm{q_j,q_k,q_s,q_m,q_n,q_t,q_w} después de
+leer una \vm{a}.
+
+
+\end{slide}
+
+
+{
+\begin{slide}{Ejemplo}
+
+\pspicture(-3,0)(12,2)
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(0,1){\circlenode{q0}{\blue $q_0$}}
+\rput(2,1){\circlenode{q1}{\blue $q_1$}}
+\rput(4,1){\circlenode[doubleline=true]{q2}{\blue $q_2$}}
+
+
+\ncline{->}{q0}{q1}\Aput{\scriptsize $\epsilon$}
+\ncline{->}{q1}{q2}\Aput{\scriptsize $\epsilon$}
+
+
+\psset{fillstyle=none}
+
+\SpecialCoor
+\inicial{q0}\loopaut{q0}{\scriptsize $0$}\loopaut{q1}{\scriptsize $1$}\loopaut{q2}{\scriptsize $2$}
+\NormalCoor
+\endpspicture
+
+\only<2->{
+El lenguaje aceptado es \vm{L = \set{0^i1^j2^k \st i,j,k \geq 0}}.
+}
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{Ejemplo}
+
+
+\pspicture(12,4)
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(3,3){\circlenode{q0}{\blue $q_0$}}
+\rput(5,3){\circlenode{q1}{\blue $q_1$}}
+\rput(7,3){\circlenode[doubleline=true]{q2}{\blue $q_2$}}
+\rput(5,1){\circlenode{q3}{\blue $q_3$}}
+
+\psset{arcangle=25,fillstyle=none}
+
+\ncarc{->}{q3}{q1}\Aput{\small $b$}
+\ncarc{->}{q1}{q3}\Aput{\small $b$}
+\ncline{->}{q0}{q1}\Aput{\small $a,\epsilon$}
+\ncline{->}{q1}{q2}\Aput{\small $c,\epsilon$}
+
+\SpecialCoor
+\inicial{q0}
+\NormalCoor
+\endpspicture
+
+\only<2->{
+El lenguaje generado es \vm{L = \set{a^ib^{2j}c^k \st i,k = 0,1 \mbox{ y }  j\geq 0}}.
+}
+
+
+
+   \end{slide}
+}
+
+{
+\begin{slide}{Utilidad}
+
+{\bf Conjunto de palabras que tienen a { $0110$} o a { $1000$} como subcadena.}
+\vspace{1cm}
+
+
+
+\psset{linecolor=blue,arrows=->,labelsep=2pt, fillcolor=lyellow, fillstyle=solid}
+
+\[
+\setlength{\arraycolsep}{0.5cm}
+\begin{array}{ccccccc}
+ & & \circlenode{1,0}{\blue q_0} & \circlenode{1,1}{\blue q_1} &\circlenode{1,2}{\blue q_2}
+    &\circlenode{1,3}{\blue q_3}  &\circlenode[doubleline=true]{1,4}{\blue q_4}\\[0.5cm]
+\only<2->{\psset{linecolor=red}\circlenode[fillcolor=lgreen]{0,0}{\red r_0}}& & & & & & \\[0.5cm]
+\psset{linecolor=blue}
+ & & \circlenode{2,0}{\blue p_0} & \circlenode{2,1}{\blue p_1} &\circlenode{2,2}{\blue p_2}
+    &\circlenode{2,3}{\blue p_3}  &\circlenode[doubleline=true]{2,4}{\blue p_4}
+\end{array}
+\SpecialCoor
+\only<-2>{\pcline[arrowsize=3pt 4,arrowinset=0.6]{->}([angle=180,nodesep=5pt]1,0)([angle=180]1,0)
+\pcline[arrowsize=3pt 4,arrowinset=0.6]{->}([angle=180,nodesep=5pt]2,0)([angle=180]2,0)}
+\psset{fillstyle=none}
+\loopaut{1,0}{\blue 0,1}
+\loopaut{1,4}{\blue 0,1}
+\loopaut{2,0}{\blue 0,1}
+\loopaut{2,4}{\blue 0,1}
+\NormalCoor
+\ncline{1,0}{1,1}\Aput{\blue 0}
+\ncline{1,1}{1,2}\Aput{\blue 1}
+\ncline{1,2}{1,3}\Aput{\blue 1}
+\ncline{1,3}{1,4}\Aput{\blue 0}
+\ncline{2,0}{2,1}\Aput{\blue 1}
+\ncline{2,1}{2,2}\Aput{\blue 0}
+\ncline{2,2}{2,3}\Aput{\blue 0}
+\ncline{2,3}{2,4}\Aput{\blue 0}
+\psset{linecolor=red}
+\only<3->{\ncline{0,0}{1,0}\Aput{\red \epsilon}
+\ncline{0,0}{2,0}\Aput{\red \epsilon}}
+\psset{fillstyle=none}
+\SpecialCoor
+\only<2->{\pcline[arrowsize=3pt 4,arrowinset=0.6]{->}([angle=180,nodesep=5pt]0,0)([angle=180]0,0)}
+\NormalCoor
+\psset{linecolor=black}
+\]
+
+\end{slide}
+}
+
+\begin{slide}{PROCESO DE CALCULO}
+
+\vspace*{-3mm}
+
+Para un {\blue Autómata Finito con Transiciones Nulas}
+ { $M = (Q,A,\delta,q_0,F)$}
+\begin{itemize}
+\blue
+\item\mbox{}
+{\bf \blue Descripci\'on Instant\'anea o Configuraci\'on:}
+
+\black
+Un elemento de { $Q \times A^*$: $(q,u)$}.
+
+
+
+\blue
+\item\mbox{} {\bf  {\blue Configuraci\'on Inicial}  \black para { $u \in A^*$}:} { $(q_0,u)$}
+
+
+\item {\bf Relaci\'on \blue  paso de c\'alculo \black entre dos configuraciones:}
+
+$((q,u) \vdash (p,v))$ {\black si y solo si se da una de las condiciones}
+
+\begin{itemize}
+\item\mbox{} $(( u = av)  \wedge  p\in  \delta(q,a) )$ \hspace{5mm} \black {\em (caso: {$ ((q,av) \vdash (p,v))$})}
+\item\mbox{}  $((u=v) \wedge p \in \delta(q,\epsilon))$ \hspace{5mm} \black {\em (caso: {$ ((q,v) \vdash (p,v))$})}
+\end{itemize}
+
+
+
+\Peach{
+De una configuraci\'on se puede pasar a varias configuraciones
+distintas en un paso de cálculo, e incluso a ninguna.
+}
+
+\end{itemize}
+
+\end{slide}
+
+
+\begin{slide}{Proceso de Cálculo}
+
+\begin{itemize}
+\blue
+\item\mbox{}{\bf {\blue Relaci\'on  de c\'alculo} \black entre dos configuraciones:}
+
+\Maroon{$((q,u) \stackrel{*}{\vdash} (p,v))$} si y solo si existe una sucesi\'on
+de configuraciones { $C_0,\ldots,C_n$} \black tales que { $C_0 = (q,u), C_n= (p,v)$} y
+{ $\forall i \leq n-1, C_i \vdash C_{i+1}$}.
+
+
+\end{itemize}
+
+
+
+
+ \heading{\normalsize Lenguaje Aceptado por un $\epsilon$-AF no-determinista}
+
+
+\[  L(M) = \set{ u \in A^* \st \exists q \in F, (q_0,u) \stackrel{*}{\vdash} (q,\epsilon)} \]
+
+
+
+\black
+Las palabras de { $L(M)$} se dicen {\blue aceptadas  por el aut\'omata}.
+
+
+
+\end{slide}
+
+
+
+
+
+\begin{slide}{Clausura}
+\vspace*{-2mm}
+\small
+\begin{block}{Definición: Clausura}
+
+Dado un autómata no determinista con transiciones nulas { $M=(Q,A,\delta,q_0,F)$}, definimos:
+
+
+
+\alert{Clasura de un estado} $q$:\vspace{-4mm}
+\[ Cl(q) =  \set{p ~:~ \exists p_1,\ldots,p_n, p_1 = q, p_n = p,\quad\quad p_i \in
+\delta(p_{i-1},\epsilon) ~~(i=2,\ldots,n)} \]
+\alert {Clasura de un conjunto de estados} $P$:    $ Cl(P) = \bigcup_{q \in P} Cl(q)$
+\end{block}
+
+Es inmediato comprobar que $Cl(Cl(P)) = Cl(P)$.
+\end{slide}
+\begin{slide}{Función de estados}
+
+
+ \vspace{-1mm}
+\begin{block}{Función de estados: $\White{\delta^*}$}
+Si { $B\subseteq Q$}, se define la función $\delta^*$:
+ \[\delta^{*}(B,a) = Cl(\bigcup_{q\in B}\delta(q,a)) \]
+
+{\gray Sólo se aplica la clausura al final, para evitar calcularla dos veces seguidas  de forma innecesaria}
+ 
+Si  { $B\subseteq Q$} y $u\in A^*$, $\delta^*(B,u)$ se define de forma recursiva:
+\[
+ \begin{array}{ll}
+   \delta^*(B,\epsilon) = Cl(B)\\
+   \delta^*(B,au) =    \delta^*(\delta^*(B,a),u))
+ \end{array}
+\]
+
+
+
+Finalmente, $\delta^*(p,u) = \delta^*(Cl(\{p\}),u)$.
+\end{block}
+\end{slide}
+
+\begin{frame}{Ilustración}
+
+\begin{pspicture}(-1,-1)(13,7)
+  % Configuración global de nodos y flechas
+  \psset{arrows=->,arrowscale=1.5,linewidth=1pt}
+
+  % -------------------------------------------------------------
+  % 1. CONJUNTO B (Ya cerrado por epsilon previamente)
+  % -------------------------------------------------------------
+  \rput(-1,0){\psellipse[fillstyle=solid,fillcolor=blue!10,linecolor=blue!60,linewidth=1.2pt](1.5,3)(1.4,2.4)
+  \rput(1.5,5.8){\textbf{\textcolor{blue}{$B \subseteq Q$}}}
+  \rput(1.5,5.3){\scriptsize (Ya cerrado por $\epsilon$)}
+
+  % Estados dentro de B
+  \cnode*(1.5,4){2.5pt}{q1} \uput[180](q1){$q_1$}
+  \cnode*(1.2,2.8){2.5pt}{q2} \uput[180](q2){$q_2$}
+  \cnode*(1.6,1.6){2.5pt}{q3} \uput[180](q3){$q_3$}
+}
+  % -------------------------------------------------------------
+  % 2. CONJUNTO INTERMEDIO: Unión tras leer 'a' (sin clausura)
+  % -------------------------------------------------------------
+  
+  \rput(-1.5,0){\psellipse[fillstyle=solid,fillcolor=orange!10,linecolor=orange!80,linewidth=1.2pt,linestyle=dashed](6.2,3)(1.4,2.2)
+  \rput(6.2,5.6){\textbf{\textcolor{orange}{$\bigcup_{q \in B} \delta(q, a)$}}}
+  \rput(6.2,5.1){\scriptsize (Destinos directos con $a$)}
+
+  % Estados alcanzados con 'a'
+  \cnode*(6.0,3.8){2.5pt}{p1} \uput[90](p1){$p_1$}
+  \cnode*(6.4,2.2){2.5pt}{p2} \uput[-90](p2){$p_2$}
+
+  % Transiciones con el símbolo 'a'
+  \ncline[linecolor=red!80!black]{q1}{p1}\ncput*{$a$}
+  \ncline[linecolor=red!80!black]{q2}{p1}\ncput*{$a$}
+  \ncline[linecolor=red!80!black]{q3}{p2}\ncput*{$a$}
+}
+  % -------------------------------------------------------------
+  % 3. CONJUNTO FINAL: Clausura epsilon aplicada al final
+  % -------------------------------------------------------------
+  % Área exterior que engloba la clausura
+  \rput(-1.1,0){\psellipse[fillstyle=none,linecolor=green!60!black,linewidth=1.5pt](9.6,3)(2.2,2.7)
+  \rput(9.6,6.1){\textbf{\textcolor{green!50!black}{$\delta^*(B, a) = Cl\left(\bigcup_{q \in B} \delta(q, a)\right)$}}}
+
+  % Estados alcanzables sólo por epsilon
+  \cnode*(9.2,4.4){2.5pt}{r1} \uput[45](r1){$r_1$}
+  \cnode*(10.2,3.1){2.5pt}{r2} \uput[0](r2){$r_2$}
+  \cnode*(9.5,1.5){2.5pt}{r3} \uput[-45](r3){$r_3$}
+
+  % Copia de los estados base dentro del conjunto clausura
+  \cnode*(8.4,3.7){2.5pt}{p1_copy} \uput[90](p1_copy){$p_1$}
+  \cnode*(8.5,2.3){2.5pt}{p2_copy} \uput[90](p2_copy){$p_2$}
+
+  % Separación conceptual entre conjunto intermedio y clausura
+  \pcline[linecolor=gray,linewidth=2pt,linestyle=dotted](7.6,3)(8.0,3)
+
+  % Transiciones epsilon
+  \ncarc[arcangle=15,linecolor=blue!80,linestyle=dashed]{p1_copy}{r1}\ncput*{$\epsilon$}
+  \ncarc[arcangle=-10,linecolor=blue!80,linestyle=dashed]{r1}{r2}\ncput*{$\epsilon$}
+  \ncarc[arcangle=15,linecolor=blue!80,linestyle=dashed]{p2_copy}{r3}\ncput*{$\epsilon$}
+  \ncline[linecolor=gray,arrows=-,linestyle=dashed]{p1}{p1_copy}
+  \ncline[linecolor=gray,arrows=-,linestyle=dashed]{p2}{p2_copy}
+  
+}
+
+  % -------------------------------------------------------------
+  % LEYENDA INFERIOR EXPLICATIVA
+  % -------------------------------------------------------------
+  \rput(4.5,-0.4){\psframebox[boxsep=true,framesep=6pt,linecolor=gray!40,fillstyle=solid,fillcolor=gray!5]{%
+    \begin{tabular}{c}
+      \small  No aplicamos $Cl(B)$ antes de leer $a$ porque $B$ ya viene cerrado.\\
+      \small Sólo aplicamos $Cl(\cdot)$ \textbf{al final} para alcanzar $\{r_1, r_2, r_3\}$ mediante saltos vacíos ($\epsilon$).
+    \end{tabular}%
+  }}
+\end{pspicture}
+
+\end{frame}
+
+\begin{frame}{Explicación}
+
+
+\begin{center}
+\begin{pspicture}(-1,-1)(13,1)
+    % Nodo invisible para la flecha de inicio
+    \pnode(-1,0){start}
+
+    % Definición de los estados en línea
+    \cnodeput(-0.5,0){q0}{$q_0$}
+    \cnodeput(1,0){q1}{$q_1$}
+    \cnodeput(2.5,0){q2}{$q_2$}
+    \cnodeput(4,0){q3}{$q_3$}
+    \cnodeput(5.5,0){q4}{$q_4$}
+    \cnodeput(7,0){q5}{$q_5$}
+    \cnodeput(8.5,0){q6}{$q_6$} % Estado de aceptación con línea doble
+\cnodeput(10,0){q7}{$q_7$}
+    % Transiciones (alternando nulas y símbolos de la palabra 011)
+    \ncline{->}{start}{q0}
+    \ncline{->}{q0}{q1} \naput{$\alert{\epsilon}$} % Transición nula
+    \ncline{->}{q1}{q2} \naput{0}          % Lee 0
+    \ncline{->}{q2}{q3} \naput{$\epsilon$} % Transición nula
+    \ncline{->}{q3}{q4} \naput{1}          % Lee 1
+    \ncline{->}{q4}{q5} \naput{$\epsilon$} % Transición nula
+    \ncline{->}{q5}{q6} \naput{1}          % Lee 1
+     \ncline{->}{q6}{q7} \naput{$\epsilon$}
+\end{pspicture}
+\end{center}
+
+
+En nuestra definición de $\delta^*$ la clausura se aplica siempre después de leer un símbolo, para evitar aplicarlo dos veces entre símbolos consecutivos, pero siempre hay que tener cuidado de aplicarlo a conjuntos de estados donde se haya aplicado la clausura previamente.
+\end{frame}
+
+\begin{frame}{Lenguaje Aceptado: Función de estados}
+\begin{block}{Propiedad}
+Es inmediato probar que el lenguaje aceptado por un autómata finito no-determinista con transiciones nulas se puede expresar como:
+\[ L(M) = \set{u\in A^* \st \delta^*(q_0,u) \cap F \neq \emptyset} \]
+\end{block}
+
+\end{frame}
+
+{
+\begin{slide}{ AFD $\White{\leftrightarrow}$ $\White{\epsilon}$-AFND }
+
+\begin{block}{Propiedad}
+$L$ es aceptado por un autómata finito determinista si y solo si es aceptado por un autómata no-determinista con transiciones nulas.
+\end{block}
+
+
+\begin{block}{Propiedad 1: Autómata determinista $\White{\rightarrow}$ Autómata No-Determinista con transiciones nulas}
+{{Dado un aut\'omata finito determinista {{ $M$}} {existe un aut\'omata no determinista con transiciones
+nulas} {{ $\overline{M}$}} {que acepta el mismo lenguaje:} { $L(M) = L(\overline{M})$}}}
+\end{block}
+
+{\gray
+Es inmediato: ser\'{\i}a un aut\'omata en el que para cada s\'{\i}mbolo del alfabeto de entrada hay siempre una opci\'on
+y para cada estado { $\delta(q,\epsilon) = \emptyset$}.
+}
+
+\end{slide}
+}
+
+
+\begin{slide}{$\White{\epsilon}$-AFND $\White{\leftrightarrow}$  FD }
+\begin{block}{Propiedad 2: Autómata no determinista con transiciones nulas $\White{\rightarrow}$ Autómata Determinista}
+    {Dado un aut\'omata finito no determinista con transiciones nulas { $M$} {existe un aut\'omata
+finito determinista} { $\overline{M}$} \Orange{que acepta el mismo lenguaje:} { $L(M) = L(\overline{M})$}}
+\end{block}
+
+La idea intuitiva de la demostración es construir  $\overline{M}$ como en el caso de la construcción de una autómata determinista a partir de uno no-determinista: los estados de $\overline{M}$ son subconjuntos del conjunto $Q$ de estados de $M$ y un estado $P\subset Q$ de $\overline{M}$  representa todos los estados en los que puede estar el autómata no determinista con transiciones nulas $M$.
+
+
+Primero, veremos un ejemplo.
+
+
+\end{slide}
+
+
+
+{
+\begin{slide}{Ejemplo}
+
+\pspicture(-3,0)(12,2)
+\psset{fillstyle=solid,fillcolor=lgreen,labelsep=1.5pt}
+\rput(0,1){\circlenode{q0}{\blue $q_0$}}
+\rput(2,1){\circlenode{q1}{\blue $q_1$}}
+\rput(4,1){\circlenode[doubleline=true]{q2}{\blue $q_2$}}
+
+
+\ncline{->}{q0}{q1}\Aput{ $\epsilon$}
+\ncline{->}{q1}{q2}\Aput{ $\epsilon$}
+
+
+\psset{fillstyle=none}
+
+\SpecialCoor
+\inicial{q0}\loopaut{q0}{$0$}\loopaut{q1}{$1$}\loopaut{q2}{$2$}
+\NormalCoor
+\endpspicture
+
+
+
+
+
+\vspace{2mm}
+\psset{arrows=->,labelsep=2pt,fillstyle=solid,fillcolor=lyellow}
+\[
+\setlength{\arraycolsep}{0.6cm}
+\begin{array}{cc}
+ \ovalnode[doubleline=true]{1,1}{\set{q_0,q_1,q_2}} &
+ \only<3->{\ovalnode[doubleline=true]{1,2}{\set{q_1,q_2}}}        \\[1.5cm]
+\only<4->{\ovalnode[doubleline=true]{2,1}{\set{q_2}}} & \only<5->{\ovalnode{2,2}{\emptyset}}
+\end{array}
+\psset{fillstyle=none}
+\only<3->{\ncline{1,1}{1,2}\Aput{1}}
+\only<4->{\ncline{1,1}{2,1}\Aput{2}}
+\only<5->{\ncline{1,2}{2,2}\Aput{0}}
+\only<7->{\ncline{1,2}{2,1}\Aput{2}}
+\only<8->{\ncline{2,1}{2,2}\Aput{0,1}}
+ \SpecialCoor
+\only<2->{\loopaut{1,1}{0}}
+\only<6->{\loopaut{1,2}{1}}
+\only<9->{\lowloop{2,1}{2}}
+\only<10->{\lowloop{2,2}{0,1,2}}
+\only<1->{\psline[arrowsize=3pt 4,arrowinset=0.6]{->}([angle=180,nodesep=5pt]1,1)([angle=180]1,1)}
+\NormalCoor
+\]
+\end{slide}
+}
+
+
+
+
+\begin{frame}{$\White{\epsilon}$-AFND  $\White{\rightarrow}$ aut\'omata determinista}
+\begin{block}{Construcción formal de un autómata determinista}
+
+Dado un autómata no determinista con transiciones nulas { $M=(Q,A,\delta,q_0,F)$},
+el \alert{{\bf Aut\'omata Finito Determinista}}  $ \overline{M} =
+(\overline{Q},A,\overline{\delta}, \overline{q_0},\overline{F} ) $ dado por
+
+
+
+\begin{itemize}
+{
+
+\item\mbox{} $\overline{Q} = \wp (Q)$
+\item\mbox{}   $\overline{\delta}(P,a) = \delta^*(P,a) = Cl( \bigcup_{q\in P}{\delta(q,a)})$
+\item\mbox{}  $\overline{q_0} = Cl(q_0)$
+\item\mbox{}  $\overline{F} = \{ P ~:~ P\cap F \neq \emptyset \}$
+}
+
+\end{itemize}
+
+acepta el mismo lenguaje que $M$.
+\end{block}
+\end{frame}
+
+
+
+{
+\begin{slide}{Ejemplo}
+
+
+\pspicture(12,3.2)
+\psset{fillstyle=solid,fillcolor=lgreen,labelsep=1.5pt}
+\rput(3,3){\circlenode{q0}{\blue $q_0$}}
+\rput(5,3){\circlenode{q1}{\blue $q_1$}}
+\rput(7,3){\circlenode[doubleline=true]{q2}{\blue $q_2$}}
+\rput(5,1){\circlenode{q3}{\blue $q_3$}}
+
+\psset{arcangle=25,fillstyle=none}
+
+\ncarc{->}{q3}{q1}\Aput{ $b$}
+\ncarc{->}{q1}{q3}\Aput{ $b$}
+\ncline{->}{q0}{q1}\Aput{ $a,\epsilon$}
+\ncline{->}{q1}{q2}\Aput{ $c,\epsilon$}
+
+\SpecialCoor
+\inicial{q0}
+\NormalCoor
+\endpspicture
+
+
+
+\vspace{0.2cm}
+\psset{fillstyle=solid, fillcolor=lyellow,arrows=->,labelsep=2pt}
+\[
+\setlength{\arraycolsep}{0.9cm}
+\begin{array}{ccc}
+ \ovalnode[doubleline=true]{1,1}{\set{q_0,q_1,q_2}} &
+\only<3->{\ovalnode{1,2}{\set{q_3}}} & \\[0.8cm]
+\only<2->{\ovalnode[doubleline=true]{2,1}{\set{q_1,q_2}}} &
+\only<4->{\ovalnode[doubleline=true]{2,2}{\set{q_2}}}  &
+\only<5->{\ovalnode{2,3}{\emptyset}}
+\end{array}
+\psset{fillstyle=none}
+\only<2->{\ncline{1,1}{2,1}\Aput{a}}\only<3->{\ncline{1,1}{1,2}\Aput{b}}
+\only<4->{\ncline{1,1}{2,2}\Aput{c}}
+\only<7->{\ncline{2,1}{2,2}\Aput{c}}
+\only<8->{\ncline{1,2}{2,3}\Aput{a,c}}
+\only<10->{\ncline{2,2}{2,3}\Aput{a,b,c}}
+\SpecialCoor
+\only<1->{\psline[arrowsize=3pt 4,arrowinset=0.6]{->}([angle=180,nodesep=5pt]1,1)([angle=180]1,1)}
+\only<5->{\pscurve{->}([angle=-45]2,1)([angle=-90,nodesep=10pt]2,2)([angle=-135]2,3)
+\rput([angle=-90,nodesep=6pt]2,2){a}}
+\only<6->{\pscurve{->}([angle=105]2,1)([angle=180,nodesep=14pt]1,1)([angle=90,nodesep=14pt]1,1)([angle=155]1,2)
+\rput([angle=90,nodesep=20pt]1,1){b}}
+\only<9->{\pscurve{->}([angle=105]1,2)([angle=90,nodesep=26pt]1,1)([angle=180,nodesep=26pt]1,1)([angle=155]2,1)
+\rput([angle=90,nodesep=32pt]1,1){b}}
+\only<11->{\loopaut{2,3}{a,b,c}}
+\NormalCoor
+\]
+
+\end{slide}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{slide}{EXPRESIONES REGULARES}
+
+
+
+
+
+\vspace{-3mm}
+  Si { $A$} es un alfabeto, una \alert{\bf expresi\'on regular} sobre este alfabeto se define
+de la siguiente forma:
+
+\begin{itemize}
+  \item \mbox{}\hspace{-1mm} { {\bf  $ \emptyset$}}  es una expresi\'on regular que denota el
+  lenguaje vac\'{\i}o.
+  \item  \mbox{}\hspace{-1mm}{ {  $\bf \epsilon$}} es una expresi\'on regular que denota el lenguaje
+  { $\set{\epsilon}$}.
+
+ \item Si { $a\in A$}, { ${\bf a}$} es una expresi\'on regular que denota el lenguaje { $\set{a}$}
+  \item Si { ${\bf r}$} y { ${\bf s}$} son expresiones regulares denotando los lenguajes
+  { $R$} y { $S$} entonces definimos las siguientes operaciones:
+    \begin{itemize}
+      \item  \mbox{}\hspace{-1mm}{\it  \RoyalBlue{Uni\'on}:}  { ${\bf (r+s)}$} es una expresi\'on regular que
+      denota el lenguaje { $R\cup S$}.
+      \item  \mbox{}\hspace{-1mm}{\it \RoyalBlue{Concatenaci\'on}:}  { ${\bf (rs)}$} es una
+      expresi\'on regular que denota el lenguaje { $RS$}.
+       \item  \mbox{}\hspace{-1mm}{\it \RoyalBlue{Clausura}:}   { ${\bf r^*}$} es
+       una expresi\'on regular que
+       denota el lenguaje { $R^*$}.
+\end{itemize}
+\end{itemize}
+
+
+\end{slide}
+
+
+{
+\begin{slide}{Ejemplos}
+
+\vspace{-3mm}
+ $A = \set{0,1}$
+
+\vspace{-2mm}
+\begin{itemize}
+    \item\mbox{}{ ${\bf 00}$}  \only<2->{\em \gray \hspace{0.5cm} \small  El conjunto {  $\set{00}$}}
+ \only<3->{\black \item\mbox{}{   ${\bf 01^* +0}$}}
+\only<4->{\em \gray \hspace{1cm} \small \em  Conjunto de palabras que empiezan por { 0} y despu\'es
+tienen una sucesi\'on de unos.}
+\only<5->{\black \item\mbox{}{ ${\bf (1+10)^*}$}}\only<6->{\em \gray \hspace{0.5cm} \small   Conjunto
+de palabras en las que los ceros est\'an precedidos siempre por unos}
+
+
+\only<7->{\black \item\mbox{}{ ${\bf (0+1)^*011}$}}\only<8->{\em \gray \hspace{0.5cm} \small   Conjunto
+de palabras que terminan en { $011$}}
+
+\only<9->{\black \item\mbox{} { ${\bf     0^*1^*}$}}\only<10->{\em \gray \hspace{0.5cm}
+\small  Conjunto de palabras formadas por una sucesi\'on de ceros seguida de una suceci\'on de unos. Ambas
+sucesiones pueden ser vac\'{\i}as}
+\only<11->{\black \item\mbox{}  { ${\bf 00^*11^*}$}} \only<12->{\em \gray \hspace{0.5cm}
+\small   Conjunto de palabras formadas por una sucesi\'on de ceros seguida de una suceci\'on de unos. Niguna
+de las sucesiones puede ser vac\'{\i}a}           \end{itemize}
+
+
+\only<13->{
+\vspace{-3mm}
+\Maroon{A ${\bf r^*r}$ se le denota como { ${\bf r^+}$}}.
+La \'ultima expresi\'on regular quedar\'{\i}a { ${\bf 0^+1^+}$}}
+\end{slide}
+}
+
+
+{
+\begin{slide}{Ejemplos - Alfabeto $\White{\set{0,1}}$}
+
+
+
+{\Maroon{Construir una expresi\'on regular para las palabras en las que el n\'umero de ceros es par.}}
+\only<2->{
+{\vspace{-3mm}  \[ \bf 1^*\left(01^*01^*\right)^*\vspace{-3mm}   \]}
+}
+\vspace{-0.2cm}
+
+\only<3->{\Maroon{Construir una expresi\'on regular para las palabras que contengan a 0110 como
+subcadena.}}
+\only<4->{
+{\vspace{-3mm}  \[ \bf (0+1)^*0110(0+1)^*\vspace{-3mm}  \]}
+}
+\vspace{-0.2cm}
+
+\only<5->{\Maroon{Construir una expresi\'on regular para el conjunto de palabras
+que empiezan por $000$ y tales que esta subcadena sólo se encuentra al principio de la palabra.}}
+\only<6->{
+{\vspace{-3mm}  \[ \bf (000)(1 + 10 + 100)^*\vspace{-3mm} \]}
+}
+\vspace{-0.2cm}
+
+\only<7->{\Maroon{Construir una expresi\'on regular para el conjunto de palabras que
+tienen a 000 o a 101 como subcadena}}
+\only<8->{
+{\vspace{-3mm}  \[ \bf (0+1)^*(000+101)(0+1)^*\]}
+}
+
+
+
+\end{slide}
+}
+
+\begin{slide}{Propiedades de las Expresiones Regulares}
+
+\begin{multicols}{2}
+
+\begin{enumerate}
+\item\mbox{} ${\bf r_1 + r_2 = r_2 + r_1}$
+\item\mbox{}  ${\bf r_1 + (r_2+r_3) = (r_1+r_2)+r_3}$
+\item\mbox{}  ${\bf r_1(r_2r_3) = (r_1r_2)r_3}$
+\item\mbox{}  ${\bf r\epsilon = r}$
+\item\mbox{}  ${\bf r\emptyset = \emptyset}$
+\item\mbox{}  ${\bf r + \emptyset = r}$
+\item\mbox{}  $\epsilon^* = \epsilon$
+\item\mbox{}  ${\bf r_1(r_2 + r_3) = r_1r_2 + r_1r_3}$
+\item\mbox{}   ${\bf (r_1 + r_2)r_3 = r_1r_3 + r_2r_3}$
+\item\mbox{}   ${\bf r^+ + \epsilon = r^*}$
+\item\mbox{}  ${\bf r^* + \epsilon = r^*}$
+\item\mbox{}  ${\bf (r+\epsilon)^* = r^*}$
+\item\mbox{}  ${\bf (r+\epsilon)^+ = r^*}$
+\item\mbox{}  ${\bf \left(r_1^* + r_2^*\right)^* = \left(r_1 + r_2\right)^*}$
+\end{enumerate}
+\end{multicols}
+\end{slide}
+
+
+\begin{slide}{Preguntas sobre Expresiones Regulares}
+\small
+¿Verdadero o falso?
+\begin{enumerate}
+\item Si {\bf $\mathbf{r}$} y  {\bf $\mathbf{s}$} son expresiones regulares, tenemos que siempre
+se verifica que {\bf $\mathbf{(rs)^* = r^*s^*}$}
+\item Si {\bf $\mathbf{r}$} y  {\bf $\mathbf{s}$} son expresiones regulares, tenemos que siempre
+se verifica que {\bf $\mathbf{(r+s)^* = r^*+s^*}$}
+
+\item Si {\bf $\mathbf{r_1}$} y {\bf $\mathbf{r_2}$} son expresiones regulares, tales que su lenguaje
+asociado contiene la palabra vacía, entonces {\bf $\mathbf{(r_1r_2)^* = (r_2r_1)^*}$}.
+\item Si {\bf $\mathbf{r}$} y  {\bf $\mathbf{s}$} son expresiones regulares, tenemos que siempre
+se verifica que {\bf $\mathbf{(r+\epsilon)^+ = r^*}$}
+\item Si {\bf $\mathbf{r}$} y  {\bf $\mathbf{s}$} son expresiones regulares, tenemos que siempre
+se verifica que {\bf $\mathbf{r(r+s)^* = (r+s)^*r }$}
+
+\item Si $\mathbf{r_1}$ y $\mathbf{r_2}$ son expresiones regulares, entonces $\mathbf{r_1^* r_2^* \subseteq (r_1 r_2)^*}$, en el
+sentido de que los lenguajes asociados están incluidos.
+
+\item Si $\mathbf{r_1}$, $\mathbf{r_2}$ y $\mathbf{r_3}$ son expresiones regulares, entonces $\mathbf{(r_1+r_2)^*r_3 = r_1^*r_3 + r_2^*r_3}$.
+
+\item Si $\mathbf{r_1}$ y  $\mathbf{r_2}$ son expresiones
+regulares entonces: $ (\mathbf{r_1}^*\mathbf{r_2}^*)^* = (\mathbf{r_1} + \mathbf{r_2})^* $
+
+\end{enumerate}
+\end{slide}
+
+\begin{slide}{Preguntas sobre Expresiones Regulares}
+\small
+¿Verdadero o falso?
+\begin{enumerate}
+
+\item Si $\mathbf{r_1}$ y $\mathbf{r_2}$ son expresiones regulares, entonces $\mathbf{(r_1.r_2)^*} = \mathbf{(r_1 + r_2)^*}$.
+\item Si $\mathbf{r}$ es una expresión regular, entonces $\mathbf{r^* r^* = r^*}$.
+\item Si $\mathbf{r}$ es una expresión regular, entonces $\mathbf{r\emptyset} =
+\mathbf{r + \emptyset}$.
+
+\item Si $\mathbf{r}$ es una expresión regular, entonces se verifica que $\mathbf{r^*\epsilon} = \mathbf{r^+\epsilon}$
+
+\item Si $\mathbf{r_1}$ y  $\mathbf{r_2}$ son expresiones regulares, entonce siempre  $\mathbf{r_1}(\mathbf{r_2}\mathbf{r_1})^* =(\mathbf{r_1}\mathbf{r_2})^*\mathbf{r_1}$
+
+
+
+
+\item  Si $\mathbf{r}$  es una expresión regular, entonces  $\mathbf{(rr)^* \subseteq r^*}$.
+\item Si {\bf $r_1$} y {\bf $r_2$} son expresiones regulares, tales que su lenguaje
+asociado contiene la palabra vacía, entonces {\bf $\mathbf{(r_1r_2)^* = (r_1 + r_2)^*}$}.
+
+\item Si $\mathbf{r_1,r_2,r_3}$ son expresiones regulares, entonces $\mathbf{r_1(r_2^* + r_3^*)} = \mathbf{r_1r_2^* + r_1r_3^*}$.
+
+
+\end{enumerate}
+
+
+
+\end{slide}
+
+
+\begin{slide}{Equivalencia Autómatas - Expresiones Regulares}
+
+\small
+\begin{itemize}
+\item La familia de los lenguajes aceptados por los autómatas finitos coincide con la familia
+de lenguajes que pueden representarse mediante expresiones regulares. Es decir se verifica la siguiente propiedad
+
+\begin{block}{Propiedad}
+Un lenguaje es aceptado por un autómata finito determinista si y solo si puede representarse mediante una expresión regular.
+\end{block}
+
+\item Esto se demostrará comprobando:
+
+\begin{itemize}
+\item Dada una expresión regular, existe un autómata que acepta el mismo lenguaje
+que el representado por la expresión regular.
+
+\item Dado un autómata finito existe siempre una expresión regular que
+representa el lenguaje aceptado por el autómata.
+
+
+\end{itemize}
+
+\item La primera transformación es más útil, ya que inicialmente los lenguajes
+se representan mediante expresiones regulares y después necesitamos algoritmos
+(autómatas) que reconozcan estos lenguajes.
+
+
+\end{itemize}
+
+
+\end{slide}
+
+
+
+{
+\begin{slide}{Expresión Regular $\White{\rightarrow}$ Autómata}
+\vspace{-2mm}
+
+\Maroon{{\bf Dada una expresi\'on regular existe un aud\'omata finito que
+acepta el lenguaje  asociado a esta expresi\'on regular.
+}}
+
+
+\only<2->{\small Vamos a demostrar que existe un AFND con transiciones nulas. A  partir
+de \'el se podr\'{\i}a construir el aut\'omata determinista asociado.}
+
+\only<2->{   La construcci\'on del aut\'omata va a ser recursiva.}
+
+\only<2->{Para las expresiones regulares iniciales tenemos los siguiente aut\'omatas:
+}
+
+\begin{itemize}
+
+ \item<3->\mbox{} \bf  $\emptyset$
+\only<4->{
+\pspicture(4,0.5)
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(2,0.2){\circlenode{q0}{\blue $q_0$}}
+\SpecialCoor
+\inicial{q0}
+\NormalCoor
+\endpspicture
+}
+\vspace*{3mm}
+
+ \item<5-> {\mbox{} \bf   $\epsilon$}
+\only<6->{
+ \pspicture(4,0.5)
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(2,0.2){\circlenode[doubleline=true]{q0}{\blue $q_0$}}
+\SpecialCoor
+\inicial{q0}
+\NormalCoor
+\endpspicture
+}
+\vspace*{3mm}
+
+ \item<7-> {\mbox{} \bf   a  }
+ \only<8->{
+ \pspicture(4,0.5)
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(2,0.2){\circlenode{q0}{\blue $q_0$}} \rput(4,0.2){\circlenode[doubleline=true]{q1}{\blue $q_1$}}
+\ncline{->}{q0}{q1}\Aput{\black $a$}
+\SpecialCoor
+\inicial{q0}
+\NormalCoor
+\endpspicture
+ }
+
+\end{itemize}
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{Aut\'omatas Compuestos: Unión}
+\small
+\vspace*{-4mm}
+      Si { $M_1$}  es el aut\'omata que acepta el mismo lenguaje que
+      el representado por { ${\bf r_1}$}  y
+{ $M_2$}  el que acepta el mismo lenguaje que el de { ${\bf r_2}$}, entonces
+
+\begin{itemize}
+
+\item \mbox{}\hspace*{-1mm} {\bf \blue Uni\'on}   { ${\bf (r_1 +r_2 )}$}
+
+ \begin{pspicture}(-0.3,0)(15,6)
+
+\psframe[fillstyle=solid,fillcolor=lyellow](4,3.9)(9,6.5)
+
+\psframe[fillstyle=solid,fillcolor=lyellow](4,0.9)(9,3.5)
+
+
+\only<2->{\rput(1.5,3.7){\circlenode[fillstyle=solid,fillcolor=lred]{q0}{\blue $q_0$}}}
+
+
+\rput(10,5.25){\huge $M_1$}
+\rput(10,2.25){\huge $M_2$}
+
+\rput(4,2.7){
+\rput(0.8,2.5){\circlenode[fillstyle=solid,fillcolor=lgreen]{q01}{\blue $q_{0}^1$}}
+
+\rput(4.2,3.2){\circlenode[fillstyle=solid,fillcolor=lgreen,doubleline=true]{q11}{\blue $q_{11}$}}
+
+\rput(4.2,1.8){\circlenode[fillstyle=solid,fillcolor=lgreen,doubleline=true]{qi1}{\blue $q_{i1}$}}
+
+\pnode(2.2,3){ai1}
+\pnode(2.2,1.8){bi1}
+\pnode(3.3,3){ad1}
+\pnode(3.3,1.8){bd1}
+
+\psline[linestyle=dotted](2.7,1.9)(2.7,2.9)
+\psline[linestyle=dotted](3,1.9)(3,2.9)
+}
+
+\rput(-3.0,-0.3){
+\rput(7.8,2.5){\circlenode[fillstyle=solid,fillcolor=lgreen]{q02}{\blue $q_{0}^2$}}
+
+
+\rput(11.2,3.2){\circlenode[fillstyle=solid,fillcolor=lgreen,doubleline=true]{q12}{\blue $q_{12}$}}
+
+\rput(11.2,1.8){\circlenode[fillstyle=solid,fillcolor=lgreen,doubleline=true]{qj2}{\blue $q_{j2}$}}
+
+\pnode(9.2,3){ai2}
+\pnode(9.2,1.8){bi2}
+\pnode(10.3,3){ad2}
+\pnode(10.3,1.8){bd2}
+
+
+
+\psline[linestyle=dotted](9.7,1.9)(9.7,2.9)
+\psline[linestyle=dotted](10,1.9)(10,2.9)
+}
+
+\ncline{->}{q01}{ai1}
+\ncline{->}{q01}{bi1}
+\ncline{->}{ad1}{q11}
+\ncline{->}{bd1}{qi1}
+
+\only<3->{\ncline[linecolor=red]{->}{q0}{q01}\Aput{\small $\epsilon$}
+ \ncline[linecolor=red]{->}{q0}{q02}\Aput{\small $\epsilon$}}
+
+\ncline{->}{q02}{ai2}
+\ncline{->}{q02}{bi2}
+\ncline{->}{ad2}{q12}
+\ncline{->}{bd2}{qj2}
+
+
+
+\SpecialCoor
+\only<1|handout:0>{\inicial{q01}}\only<1>{\inicial{q02}}
+\only<2->{\inicial{q0}}
+\NormalCoor
+
+\end{pspicture}
+
+
+
+\end{itemize}
+
+\end{slide}
+}
+
+{
+\begin{slide}{Unión: Expresión Matemática}
+
+En lenguaje matemático, la unión se puede expresar de la siguiente forma.
+Si { $M_1 = (Q_1,A,\delta_1,q_0^1,F_1)$} y  { $M_2 = (Q_2,A,\delta_2,q_0^2,F_2)$}
+con { $Q_1 \cap Q_2 = \emptyset$}, entonces el autómata que acepta la {\blue unión} es
+{ $M=(Q,A,\delta,q_0,F)$} donde
+
+
+\only<2->{
+ \begin{itemize}
+ {\item\mbox{}{ $Q = Q_1 \cup Q_2 \cup \set{q_0}$} donde  $q_0 \not\in (Q_1 \cup Q_2)$
+  es un nuevo estado.}
+{\item\mbox{} { $\delta$} viene definida por}
+  \begin{itemize}
+{     \item\mbox{} $\delta(q,a) = \delta_1(q,a)$ { si}       $q\in Q_1$, $a\in A$}
+      \item\mbox{} $\delta(q,\epsilon) = \delta_1(q,\epsilon)$ { si}       $q\in Q_1$
+{       \item\mbox{} $\delta(q,a) = \delta_2(q,a)$ { si}    $q\in Q_2$, $a\in A$}
+ \item\mbox{} $\delta(q,\epsilon) = \delta_2(q,\epsilon)$ { si}       $q\in Q_2$
+{      \item\mbox{}  $\delta(q_0,a) = \emptyset$   { si}     $a\in A$}
+{          \item\mbox{}  $\delta(q_0,\epsilon) = \set{q_0^1,q_0^2}$}
+  \end{itemize}
+{    \item\mbox{} $F = F_1\cup F_2$}
+ \end{itemize}
+}
+
+
+\end{slide}
+}
+
+
+\begin{slide}{Aut\'omatas Compuestos: Concatenación}
+
+
+\begin{itemize}
+\item \mbox{} \hspace{-1mm}  {\bf \blue Concatenaci\'on:}El aut\'omata para la expresi\'on { ${\bf (r_1
+r_2)}$} es
+
+ \begin{pspicture}(1.2,0)(15,6)
+
+\psframe[fillstyle=solid,fillcolor=lyellow](0,1)(5,4)
+
+\psframe[fillstyle=solid,fillcolor=lyellow](7,1)(12,4)
+
+\rput(2.5,0.2){\huge $M_1$}
+\rput(9.5,0.2){\huge $M_2$}
+
+\rput(0.8,2.5){\circlenode[fillstyle=solid,fillcolor=lgreen]{q01}{\blue $q_{0}^1$}}
+
+\rput(7.8,2.5){\circlenode[fillstyle=solid,fillcolor=lgreen]{q02}{\blue $q_{0}^2$}}
+
+\rput(4.2,3.2){\circlenode[fillstyle=solid,fillcolor=lgreen,doubleline=true]{q11}{\blue $q_{11}$}}
+
+\rput(4.2,1.8){\circlenode[fillstyle=solid,fillcolor=lgreen,doubleline=true]{qi1}{\blue $q_{i1}$}}
+
+
+\rput(11.2,3.2){\circlenode[fillstyle=solid,fillcolor=lgreen,doubleline=true]{q12}{\blue $q_{12}$}}
+
+\rput(11.2,1.8){\circlenode[fillstyle=solid,fillcolor=lgreen,doubleline=true]{qj2}{\blue $q_{j2}$}}
+
+\pnode(2.2,3){ai1}
+\pnode(2.2,1.8){bi1}
+\pnode(3.3,3){ad1}
+\pnode(3.3,1.8){bd1}
+
+\ncline{->}{q01}{ai1}
+\ncline{->}{q01}{bi1}
+\ncline{->}{ad1}{q11}
+\ncline{->}{bd1}{qi1}
+
+
+\pnode(9.2,3){ai2}
+\pnode(9.2,1.8){bi2}
+\pnode(10.3,3){ad2}
+\pnode(10.3,1.8){bd2}
+
+\ncline{->}{q02}{ai2}
+\ncline{->}{q02}{bi2}
+\ncline{->}{ad2}{q12}
+\ncline{->}{bd2}{qj2}
+
+\psline[linestyle=dotted](2.7,1.9)(2.7,2.9)
+\psline[linestyle=dotted](3,1.9)(3,2.9)
+
+
+\psline[linestyle=dotted](9.7,1.9)(9.7,2.9)
+\psline[linestyle=dotted](10,1.9)(10,2.9)
+
+\SpecialCoor
+\inicial{q01}\inicial{q02}
+\NormalCoor
+
+\end{pspicture}
+
+
+\end{itemize}
+
+\end{slide}
+
+
+
+{
+\begin{slide}{Aut\'omatas Compuestos: Concatenación}
+
+
+\begin{itemize}
+\item \mbox{} \hspace{-1mm} {\bf \blue Concatenaci\'on:}El aut\'omata para la expresi\'on { ${\bf (r_1
+r_2)}$} es
+
+ \begin{pspicture}(1.2,0)(15,6)
+
+\psframe[fillstyle=solid,fillcolor=lyellow](0,1)(5,4)
+
+\psframe[fillstyle=solid,fillcolor=lyellow](7,1)(12,4)
+
+\rput(2.5,0.2){\huge $M_1$}
+\rput(9.5,0.2){\huge $M_2$}
+
+\rput(0.8,2.5){\circlenode[fillstyle=solid,fillcolor=lgreen]{q01}{\blue $q_{0}^1$}}
+
+\rput(7.8,2.5){\circlenode[fillstyle=solid,fillcolor=lgreen]{q02}{\blue $q_{0}^2$}}
+
+\rput(4.2,3.2){\circlenode[fillstyle=solid,fillcolor=lgreen]{q11}{\blue $q_{11}$}}
+
+\rput(4.2,1.8){\circlenode[fillstyle=solid,fillcolor=lgreen]{qi1}{\blue $q_{i1}$}}
+
+
+\rput(11.2,3.2){\circlenode[fillstyle=solid,fillcolor=lgreen,doubleline=true]{q12}{\blue $q_{12}$}}
+
+\rput(11.2,1.8){\circlenode[fillstyle=solid,fillcolor=lgreen,doubleline=true]{qj2}{\blue $q_{j2}$}}
+
+\pnode(2.2,3){ai1}
+\pnode(2.2,1.8){bi1}
+\pnode(3.3,3){ad1}
+\pnode(3.3,1.8){bd1}
+
+\ncline{->}{q01}{ai1}
+\ncline{->}{q01}{bi1}
+\ncline{->}{ad1}{q11}
+\ncline{->}{bd1}{qi1}
+
+
+\pnode(9.2,3){ai2}
+\pnode(9.2,1.8){bi2}
+\pnode(10.3,3){ad2}
+\pnode(10.3,1.8){bd2}
+
+\ncline{->}{q02}{ai2}
+\ncline{->}{q02}{bi2}
+\ncline{->}{ad2}{q12}
+\ncline{->}{bd2}{qj2}
+
+\psline[linestyle=dotted](2.7,1.9)(2.7,2.9)
+\psline[linestyle=dotted](3,1.9)(3,2.9)
+
+
+\psline[linestyle=dotted](9.7,1.9)(9.7,2.9)
+\psline[linestyle=dotted](10,1.9)(10,2.9)
+
+\SpecialCoor
+\inicial{q01}
+\NormalCoor
+
+\only<2->{\ncline[linecolor=red]{->}{q11}{q02}\Aput{$\epsilon$}
+\ncline[linecolor=red]{->}{qi1}{q02}\Aput{$\epsilon$}}
+
+
+\end{pspicture}
+
+
+\end{itemize}
+
+\end{slide}
+
+}
+
+
+{
+\begin{slide}{Concatenación: Expresión Matemática}
+
+En lenguaje matemático, la concatenación se puede expresar de la siguiente forma.
+Si { $M_1 = (Q_1,A,\delta_1,q_0^1,F_1)$} y  { $M_2 = (Q_2,A,\delta_2,q_0^2,F_2)$}
+con { $Q_1 \cap Q_2 = \emptyset$}, entonces el autómata que acepta la {\blue concatenación} es
+{ $M=(Q,A,\delta,q_0,F)$} donde:
+
+
+\only<2->{
+ \begin{itemize}
+{\item\mbox{}{ $Q = Q_1 \cup Q_2$}.}
+ {\item\mbox{} { $\delta$} \black viene definida por}
+  \begin{itemize}
+ {     \item\mbox{} $\delta(q,a) = \delta_1(q,a)$ {\black si}       $q\in Q_1\setminus F_1$, $a\in A$}
+ {     \item\mbox{} $\delta(q,\epsilon) = \delta_1(q,\epsilon)$ {\black si}       $q\in Q_1\setminus F_1$}
+ {     \item\mbox{} $\delta(q,a) = \delta_1(q,a)$ {\black si}       $q\in F_1, a\in A$}
+   {
+        \item\mbox{} $\delta(q,\epsilon) = \delta_1(q,\epsilon) \cup \set{q_{0}^2}$ {\black si}
+               $q\in F_1$}
+        {       \item\mbox{} $\delta(q,a) = \delta_2(q,a)$ {\black si}    $q\in Q_2$}
+         {       \item\mbox{} $\delta(q,\epsilon) = \delta_2(q,\epsilon)$ {\black si}    $q\in Q_2$}
+  \end{itemize}
+   {    \item\mbox{} $q_0 =  q_{0}^1$}
+{    \item\mbox{} $F =  F_2$}
+ \end{itemize}
+}
+\end{slide}
+}
+
+
+{
+\begin{slide}{Aut\'omatas Compuestos: Clausura}
+
+
+
+\begin{itemize}
+ \item \mbox{}\hspace*{-1mm} {\bf \blue Clausura:} El aut\'omata para { ${\bf r_1^*}$}  es
+
+\begin{pspicture}(15,6)
+
+\psframe[fillstyle=solid,fillcolor=lyellow](3,1)(8,4)
+\rput(9,2.5){\huge $M_1$}
+
+\rput(3.8,2.5){\circlenode[fillstyle=solid,fillcolor=lgreen]{q01}{\blue $q_{0}^1$}}
+
+
+
+\rput(7.2,3.2){\circlenode[fillstyle=solid,fillcolor=lgreen,doubleline=true]{q11}{\blue $q_{11}$}}
+
+\rput(7.2,1.8){\circlenode[fillstyle=solid,fillcolor=lgreen,doubleline=true]{qi1}{\blue $q_{i1}$}}
+
+
+\pnode(5.2,3){ai1}
+\pnode(5.2,1.8){bi1}
+\pnode(6.3,3){ad1}
+\pnode(6.3,1.8){bd1}
+
+\ncline{->}{q01}{ai1}
+\ncline{->}{q01}{bi1}
+\ncline{->}{ad1}{q11}
+\ncline{->}{bd1}{qi1}
+
+\psline[linestyle=dotted](5.7,1.9)(5.7,2.9)
+\psline[linestyle=dotted](6,1.9)(6,2.9)
+
+\only<3->{
+\rput(1.2,2.5){\circlenode[fillstyle=solid,fillcolor=lgreen,doubleline=true]{q0}{\blue $q_{0}$}}
+\ncline[linecolor=red]{->}{q0}{q01}\Aput{$\epsilon$}                     }
+
+\SpecialCoor
+\only<1->{\inicial{q01}}
+\only<2->{\pscurve[linecolor=red]{->}([angle=90]q11)(7,4.3)(4,4.3)([angle=90]q01)
+\rput(5,4.4){$\epsilon$}
+     \pscurve[linecolor=red]{->}([angle=-90]qi1)(7,0.7)(4,0.7)([angle=-90]q01)
+  \rput(5,0.4){$\epsilon$}
+ } \only<3->{\inicial{q0}}
+\NormalCoor
+
+\end{pspicture}
+
+\end{itemize}
+
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{Clausura: Expresión Matemática}
+
+En lenguaje matemático: si { $M_1 = (Q_1,A,\delta_1,q_0^1,F_1)$}, entonces el autómata que acepta la {\blue clausura} es
+{ $M=(Q,A,\delta,q_0,F)$} donde:
+
+
+{
+ \begin{itemize}
+{\item\mbox{}{ $Q = Q_1 \cup \set{q_0}$}, donde { $q_0 \not\in Q_1$}.}
+{\item\mbox{} { $\delta$}  viene definida por}
+  \begin{itemize}
+  {     \item\mbox{} $\delta(q,a) = \delta_1(q,a)$ { si}       $q\in Q_1\setminus F_1$, $a\in A$}
+   \item\mbox{} $\delta(q,\epsilon) = \delta_1(q,\epsilon)$ { si}       $q\in Q_1\setminus F_1$
+  {     \item\mbox{} $\delta(q,a) = \delta_1(q,a)$ { si}       $q\in F_1, a\in A$}
+     {     \item\mbox{} $\delta(q,\epsilon) = \delta_1(q,\epsilon) \cup \set{q_{0}^1}$ {\black si}       $q\in F_1$}
+       {       \item\mbox{} $\delta(q_0,a) = \emptyset$ { si}    $a\in A$}
+        {       \item\mbox{} $\delta(q_0,\epsilon) = \set{q_0^1}$}
+  \end{itemize}
+  {    \item\mbox{} $q_0$}
+ {    \item\mbox{} $F =  F_1\cup \set{q_0}$}
+ \end{itemize}
+}
+
+\end{slide}
+}
+
+{
+\begin{slide}{Ejemplo}
+
+\Maroon{Encontrar un aut\'omata que acepte el mismo lenguaje que el asociado a la
+expresi\'on regular ${\bf (0 + 10)^*011}$}
+
+\psset{fillstyle=solid,fillcolor=lyellow,arrows=->}
+\pspicture(-0.2,-2)(10,5.7)
+
+
+\only<2->{\rput(1,1){\circlenode{q1}{$q_1$}}
+ \only<-3|handout:0>{\rput(2.4,1){\circlenode[doubleline=true]{q2}{$q_2$}}}
+}
+
+\only<4->{\rput(2.4,1){\circlenode{q2}{$q_2$}}}
+
+\only<2-|handout:0>{\only<-3>{\rput(3,1.6){\red \bf 1}}
+}
+
+\only<3->{\rput(3.7,1){\circlenode{q3}{$q_3$}}
+ \only<-8|handout:0>{\rput(5.1,1){\circlenode[doubleline=true]{q4}{$q_4$}}}
+}
+\only<9->{\rput(5.1,1){\circlenode{q4}{$q_4$}}}
+
+\only<3|handout:0>{\rput(5.7,1.6){\red \bf 0}}
+\only<4-5|handout:0>{{\rput(5.7,1.6){\red \bf 10}}}
+
+\only<5->{\rput(2,4){\circlenode{q5}{$q_5$}}
+ \only<-8|handout:0>{\rput(4.1,4){\circlenode[doubleline=true]{q6}{$q_6$}}}}
+
+\only<9->{\rput(4.1,4){\circlenode{q6}{$q_6$}}}
+
+
+\only<5|handout:0>{\rput(4.7,4.6){\red\bf 0}}
+ \only<6|handout:0>{\rput(4.7,4.6){\red\bf 0+10}}
+ \only<7-8|handout:0>{{\rput(4.7,4.6){\red\bf $\bf (0+10)^*$}}}
+
+\only<6->{\rput(0.8,2.6){\circlenode{q7}{$q_7$}}}
+
+
+\only<7-8|handout:0>{{\rput(-0.6,2.6){\circlenode[doubleline=true]{q8}{$q_8$}}}}
+\only<9->{\rput(-0.6,2.6){\circlenode{q8}{$q_8$}}}
+
+\only<8->{\rput(5.2,2.6){\circlenode{q9}{$q_9$}}
+\rput(6.4,2.6){\circlenode{q10}{$q_{10}$}}
+\rput(7.6,2.6){\circlenode{q11}{$q_{11}$}}
+\rput(8.8,2.6){\circlenode{q12}{$q_{12}$}}
+\rput(10,2.6){\circlenode{q13}{$q_{13}$}}
+}
+
+\only<8->{\rput(11.2,2.6){\circlenode[doubleline=true]{q14}{$q_{14}$}}}
+
+\only<8|handout:0>{\rput(11,1.8){\red$\bf 011$}}
+\only<9->{\rput(10.5,1.5){\red $\bf (0 + 10)^*011$}
+\rput(9,0.5){\blue Autómata Resultado}
+}
+
+\psset{fillstyle=none}
+
+\small
+\only<2->{\ncline{q1}{q2}\Aput{1}}
+\only<3->{\ncline{q3}{q4}\Aput{0}}
+\only<4->{\ncline{q2}{q3}\Aput{$\epsilon$}}
+\only<5->{\ncline{q5}{q6}\Aput{0}}
+\only<6->{\ncline{q7}{q5}\Aput{$\epsilon$}\ncline{q7}{q1}\Aput{$\epsilon$}    }
+\only<7->{\ncline{q8}{q7}\Aput{$\epsilon$}}
+\only<8->{\ncline{q9}{q10}\Aput{0}
+\ncline{q10}{q11}\Aput{$\epsilon$}
+\ncline{q13}{q14}\Aput{1}
+\ncline{q11}{q12}\Aput{1}
+\ncline{q12}{q13}\Aput{$\epsilon$}}
+\only<9->{\ncline{q6}{q9}\Aput{$\epsilon$}
+\ncline{q4}{q9}\Aput{$\epsilon$}
+}
+
+\SpecialCoor
+\psset{fillstyle=none}
+\only<2-5|handout:0>{{\inicial{q1}}}
+\only<3>{\inicial{q3}}
+\only<5|handout:0>{\inicial{q5}}
+\only<6>{\inicial{q7}}
+\only<7->{\inicial{q8}}
+\only<8|handout:0>{\inicial{q9}}
+\only<7->{\pscurve{->}([angle=130]q6)([angle=145,nodesep=15pt]q6)([angle=125,nodesep=15pt]q5)([angle=75]q7)
+\rput([angle=135,nodesep=21pt]q5){$\epsilon$}
+\pscurve{->}([angle=-130]q4)([angle=-90,nodesep=12pt]q3)([angle=-135,nodesep=15pt]q1)([angle=-135]q7)
+\rput([angle=-90,nodesep=14pt]q2){$\epsilon$}
+}
+\only<9->{\pscurve{->}([angle=-100]q8)([angle=-135,nodesep=25pt]q1)
+([angle=-45,nodesep=20pt]q4)([angle=-75]q9)
+\rput([angle=-90,nodesep=33pt]q3){$\epsilon$}
+}
+\NormalCoor
+\endpspicture
+
+
+\end{slide}
+}
+
+
+
+\begin{slide}{Autómata $\rightarrow$ Expresión Regular}
+
+\vspace*{-3mm}
+ \Maroon{{\bf Si { $L$} \Maroon{es aceptado por un  aut\'omata  finito
+ determinista,  entonces  puede  venir expresado mediante
+ una expresi\'on regular.
+}}}
+
+\LINE
+\gray
+
+Sea el aut\'omata  $M = (Q,A,\delta ,q_1 ,F)$ finito determinista.
+{ $Q =  \set{q_1,\ldots,q_n }$}  y  { $q_1$}   es  el
+    estado inicial.
+
+
+
+Sea { $R_{ij}^k$}   el {conjunto de las palabras} { $u \in A^*$}   tales que $ \delta^*(q_i,u)=q_j$ y para cualquier prefijo propio $u'$ de $u$ se cumple que  si $\delta^*(q_i,u')=q_l$, entonces $l\leq k$.
+
+
+\end{slide}
+
+
+\begin{slide}{Conjuntos $\White{R_{ij}^k}$}
+
+\[{\alert{\mathbf{R_{ij}^k}}}\]
+
+
+
+\psset{labelsep=2pt}
+\psset{fillstyle=solid, fillcolor=lyellow}
+\begin{pspicture}(15,0.2)
+{
+\rput(1,0){\circlenode{A}{$q_i$}}    \rput(4,0){\circlenode{B}{$q_l$}}\rput(4,0.6){ $l\leq k$}
+\ncarc[fillstyle=none]{->}{A}{B}
+ }
+\SpecialCoor
+
+{
+ \rput(7,0){\circlenode{C}{$q_j$}}
+\ncarc[fillstyle=none]{->}{B}{C}
+}
+\end{pspicture}
+\NormalCoor
+
+\vspace{4mm}
+
+Palabras que cumplen:
+
+\begin{itemize}
+
+\item Permiten pasar al autómata de $q_i$ a $q_j$
+
+\item  Todos los estados intermedios por los que pasan tienen una numeración menor o igual a $k$, donde estado intermedio es cualquier estado por el que se pasa al leer un prefijo de $u$ que no sea ni la palabra vacía ni toda la palabra).
+
+\end{itemize}
+
+Por lo tanto la restricción de ser de numeración menor o igual a $k$ no se aplica al estado de salida o al de llegada, a no ser que por ellos también se pase de forma intermedia.
+
+\end{slide}
+
+
+\begin{slide}{Cálculo de $\White{R_{ij}^k}$}
+
+   { $R_{ij}^k$}   se puede calcular de forma recursiva en el superíndice $k$:
+
+\begin{itemize}
+
+\item Para $k=0$
+
+\[ R^0_{ij} = \left\{ \begin{array}{ll}
+                 \set {a\st \delta (q_i ,a)=q_j }  &    \mbox{ si } i\neq j\\
+                    \set {a\st \delta (q_i ,a)=q_i } \cup \set{\epsilon} & \mbox { si } i=j
+\end{array}
+\right.
+\]
+
+\end{itemize}
+
+
+
+\end{slide}
+
+
+
+\begin{slide}{Cálculo de $\White{R_{ij}^k}$}
+
+
+Para { $k \geq 1$},  tenemos que  { $R_{ij}^k$} est\'a compuesto de dos tipos de palabras:
+\begin{itemize}
+{\item\mbox{}\gray Palabras que para ir de { $q_i$} a { $q_j$} no pasan por { $q_k$} como estado intermedio: pertenecen
+a { $R_{ij}^{k-1}$}}
+\item\mbox{}\gray  Palabras que para ir de { $q_i$} a { $q_j$} pasan por { $q_k$}.
+
+Vamos a calcular este conjunto.
+\end{itemize}
+\end{slide}
+
+\begin{slide}{Cálculo de $\White{R_{ij}^k}$}
+
+Palabras de $R_{ij}^k$ que para ir de $q_i$ a $q_j$ pasan por $q_k$ como estado intermedio:
+
+
+Una palabra de este lenguaje est\'a compuesta de tres partes:
+
+\psset{labelsep=2pt}
+
+\begin{pspicture}(15,2)
+\psset{fillstyle=solid, fillcolor=lyellow}
+\only<2->{
+\rput(1,0){\circlenode{A}{$q_i$}}    \rput(4,0){\circlenode{B}{$q_k$}}
+\ncarc[fillstyle=none]{->}{A}{B}\only<6->{\aput(0.35){ $x \in R^{k-1}_{ik}$}}
+ }
+
+\SpecialCoor
+\only<3->{
+\pscurve[fillstyle=none]{->}([angle=175]B)([angle=155,nodesep=0.7]B)([angle=135,nodesep=1]B)([angle=115,nodesep=0.7]B)([angle=95]B)
+\rput([angle=95,nodesep=0.6]B){$\ldots$}
+\pscurve[fillstyle=none]{->}([angle=85]B)([angle=65,nodesep=0.7]B)([angle=45,nodesep=1]B)([angle=25,nodesep=0.7]B)([angle=5]B)
+}
+
+\only<7->{
+\rput([angle=130,nodesep=1.4]B){ $y_1 \in R^{k-1}_{kk}$}
+\rput([angle=50,nodesep=1.4]B){ $y_m \in R^{k-1}_{kk}$}
+}
+
+\only<5->{
+ \rput(7,0){\circlenode{C}{$q_j$}}
+\ncarc[fillstyle=none]{->}{B}{C}\only<8->{\aput(0.75){ $z \in R^{k-1}_{kj}$}}
+}
+\end{pspicture}
+\NormalCoor
+
+\end{slide}
+
+
+
+{
+\begin{slide}{Cálculo de $\White{R_{ij}^k}$}
+
+\gray
+\psset{labelsep=2pt}
+\psset{fillstyle=solid, fillcolor=lyellow}
+\begin{pspicture}(15,2)
+{
+\rput(1,0){\circlenode{A}{$q_i$}}    \rput(4,0){\circlenode{B}{$q_k$}}
+\ncarc[fillstyle=none]{->}{A}{B}\aput(0.35){ $x \in R^{k-1}_{ik}$}
+ }
+\SpecialCoor
+{
+\pscurve[fillstyle=none]{->}([angle=175]B)([angle=155,nodesep=0.7]B)([angle=135,nodesep=1]B)([angle=115,nodesep=0.7]B)([angle=95]B)
+\rput([angle=95,nodesep=0.6]B){$\ldots$}
+\pscurve[fillstyle=none]{->}([angle=85]B)([angle=65,nodesep=0.7]B)([angle=45,nodesep=1]B)([angle=25,nodesep=0.7]B)([angle=5]B)
+
+}
+{
+\rput([angle=130,nodesep=1.4]B){ $y_1 \in R^{k-1}_{kk}$}
+\rput([angle=50,nodesep=1.4]B){ $y_m \in R^{k-1}_{kk}$}
+}
+{
+ \rput(7,0){\circlenode{C}{$q_j$}}
+\ncarc[fillstyle=none]{->}{B}{C}\aput(0.75){ $z \in R^{k-1}_{kj}$}
+}
+\end{pspicture}
+\NormalCoor
+
+\vspace{0.8cm}
+
+\only<2>{
+Como la palabra { $y_1\ldots y_m \in \left(R^{k-1}_{kk}\right)^{*}$},
+entonces la palabra completa est\'a en
+  { \[R_{ik}^{k-1}{\left(R_{kk}^{k-1}\right)}^*R^{k-1}_{kj}\]}}
+\only<3>{
+Uniendo las dos partes, obtenemos:
+ { \[R_{ij}^k =R_{ij}^{k-1} \cup
+ R_{ik}^{k-1}{\left(R_{kk}^{k-1}\right)}^*
+ R^{k-1}_{kj}\]}
+ }
+
+
+ \end{slide}
+  }
+
+
+
+\begin{slide}{Asociando expresión regular $\White{\mathbf{r_{ij}^k}}$ a $\White{R_{ij}^k}$}
+
+\gray
+\vspace*{-4mm}
+\Maroon{Expresi\'on regular asociada a ${ R^k_{ij}} \longrightarrow {\bf
+    { r_{ij}^k}}$ }
+
+
+  \gray
+
+
+
+   Para { $k=0$} es inmediato.
+
+
+  \[ \vspace*{-3mm} {\bf r_{ij}^0} = \left\{  \begin{array}{ll}
+            {\bf   a_1 + \ldots +a_l  } &        \mbox{  si } i\neq j\\
+              {\bf  a_1 + \ldots   +a_l +\epsilon}  &        \mbox{ si }i=j
+\end{array} \right.
+\]
+
+\gray
+\noindent
+donde { $\set{a_1,\ldots,a_l}$} es el  conjunto { $\set{a \st \delta (q_i ,a)=q_j }$}.
+
+\gray
+Si  este  conjunto  es  vac\'{\i}o  la
+expresi\'on regular ser\'{\i}a:
+
+
+\[ \vspace*{-3mm}    {\bf r_{ij}^0} = \left\{     \begin{array}{ll}
+            {\bf  \emptyset }  &        \mbox{  si } i\neq j\\
+             {\bf  \epsilon } &        \mbox{ si }i=j
+\end{array} \right.
+\]
+
+
+\gray
+
+
+  C\'alculo de las expresiones { ${\bf r}_{ij}^k$}, calculadas las
+   { ${\bf r}_{ij}^{k-1}$}
+
+
+
+  \[ \vspace*{-3mm}   R_{ij}^k = R_{ij}^{k-1} \cup   R_{ik}^{k-1}(R_{kk}^{k-1})^* R^{k-1}_{kj}
+  \quad {\black \longrightarrow} \quad {\mathbf{r_{ij}^k} = \mathbf{ r_{ij}^{k-1} +  r_{ik}^{k-1}(r_{kk}^{k-1})^*
+ r^{k-1}_{kj}}  }\]
+
+\end{slide}
+
+\begin{slide}{Propiedad}
+$R_{ij}^n$ donde $n$ es el número de estados es:
+
+El conjunto de palabras que pasan al autómata del estado $q_i$ al estado $q_j$ y tal que todos los estados intermedios por los que se pasa tienen numeración menor o igual a $n$.
+
+\vspace{1cm}
+\pause
+
+Como todos los estados del autómata tienen numeración menor o igual a $n$, entonces la segunda condición siempre se cumple y 
+
+
+\vspace{1cm}
+\pause
+$R_{ij}^n$ es 
+el conjunto de palabras que pasan al autómata del estado $q_i$ al estado $q_j$
+
+
+\end{slide}
+
+\begin{slide}{Expresión regular del lenguaje $\White{L(M)}$}
+                     \begin{center}
+            {\bf \Maroon{Expresi\'on Regular del lenguaje
+            aceptado por el aut\'omata}}
+            \end{center}
+
+            \LINE
+
+
+
+
+   \[    L(M) = \bigcup_{j: q_j \in F} {R^n_{1j}}  \]
+
+
+\gray
+   Por tanto,si $F =
+    \set{q_{j_1}  ,\ldots,q_{j_k}}$ y $q_1$ es el estado inicial. { $L(M)$} viene denotado por la expresi\'on regular
+{     \[{\bf   r^n_{1j_1}   + \ldots +r^n_{1j_k}}\]}
+
+    \noindent
+
+
+\end{slide}
+
+
+
+{
+\begin{slide}{Ejemplo}
+
+
+ \pspicture(15,2)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(2,1){\circlenode{q1}{\blue $q_1$}}
+\rput(4,1){\circlenode[doubleline=true]{q2}{\blue $q_2$}}
+\rput(6,1){\circlenode[doubleline=true]{q3}{\blue $q_3$}}
+
+
+\psset{fillstyle=none,arcangle=35}
+\ncline{->}{q1}{q2}\Aput{$0$}
+\ncline{->}{q2}{q3}\Aput{$1$}
+\ncarc{->}{q2}{q1}\Aput{$0$}
+\ncarc{->}{q3}{q2}\Aput{$0,1$}
+\ncarc{->}{q1}{q3}\Aput{$1$}
+
+
+\SpecialCoor
+\inicial{q1}
+\NormalCoor
+
+\endpspicture
+
+
+
+
+
+
+
+
+
+\only<2>{
+\begin{math}
+\begin{array}{l}
+r_{11}^0 =  \epsilon \\
+r_{12}^0 = 0 \\
+r_{13}^0 = 1 \\
+r_{21}^0 = 0 \\
+r_{22}^0 = \epsilon \\
+r_{23}^0 = 1 \\
+r_{31}^0 = \emptyset \\
+r_{32}^0 = 0+1 \\
+r_{33}^0 = \epsilon
+\end{array}
+\end{math}}
+
+\end{slide}
+}
+
+{
+\begin{slide}{Ejemplo}
+
+
+
+\begin{math}
+\hspace*{-4mm} \left\{ \begin{array}{l}
+ r_{11}^0 =  \epsilon \\
+ r_{12}^0 = 0 \\
+ r_{13}^0 = 1 \\
+ r_{21}^0 = 0 \\
+ r_{22}^0 = \epsilon \\
+ r_{23}^0 = 1 \\
+ r_{31}^0 = \emptyset \\
+ r_{32}^0 = 0+1 \\
+ r_{33}^0 = \epsilon
+\end{array} \right.
+\quad
+\left\{\begin{array}{l}
+
+\only<2->{r_{11}^1 = \blue  r_{11}^0 + r_{11}^0(r_{11}^0)^*r_{11}^0}
+\only<3->{ = \rojos  \epsilon + \epsilon
+(\epsilon)^*\epsilon}
+\only<4->{= \epsilon }\\
+\only<5->{r_{12}^1 = \blue r_{12}^0 +  r_{11}^0(r_{11}^0)^*r_{12}^0}
+\only<6->{ = \rojos  0  +
+\epsilon (\epsilon)^*0 }\only<7->{= 0} \\
+\only<8->{r_{13}^1 =  \blue  r_{13}^0 + r_{11}^0(r_{11}^0)^*r_{13}^0 = \rojos
+1 + \epsilon (\epsilon)^*1} \only<9->{= 1} \\
+\only<10->{r_{21}^1 =  \blue  r_{21}^0 + r_{21}^0(r_{11}^0)^*r_{11}^0 =\rojos
+0 + 0(\epsilon)^*\epsilon}  \only<11->{= 0}\\
+\only<12->{r_{22}^1 = \blue  r_{22}^0 +  r_{21}^0(r_{11}^0)^*r_{12}^0 =\rojos  \epsilon +  0(\epsilon)^*0 }
+\only<13->{= \epsilon + 00} \\
+\only<14->{r_{23}^1 = \blue  r_{23}^0 +  r_{21}^0(r_{11}^0)^*r_{13}^0 = \rojos  1 + 0(\epsilon)^*1 }
+\only<15->{= 1 +01} \\
+\only<16->{r_{31}^1 = \blue   r_{31}^0 + r_{31}^0(r_{11}^0)^*r_{11}^0 =\rojos  \emptyset + \emptyset (\epsilon)^*\epsilon}
+\only<17->{= \emptyset} \\
+\only<18->{r_{32}^1 = \blue   r_{32}^0 +  r_{31}^0(r_{11}^0)^*r_{12}^0 =\rojos   0+1 + \emptyset(\epsilon)^*0 }
+\only<19->{ =0+1} \\
+\only<20->{r_{33}^1 = \blue   r_{33}^0 + r_{31}^0(r_{11}^0)^*r_{13}^0 =\rojos    \epsilon + \emptyset(\epsilon)^*1}
+\only<21->{= \epsilon}
+\end{array} \right.
+\end{math}
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{Ejemplo}
+
+\vspace{-3mm}
+\scriptsize
+
+\begin{math}
+\hspace{-7mm}
+\left\{ \begin{array}{l}
+ r_{11}^1 =   \epsilon \\
+ r_{12}^1  = 0 \\
+ r_{13}^1 = 1 \\
+ r_{21}^1 = 0\\
+ r_{22}^1 = \epsilon + 00 \\
+ r_{23}^1 = 1 +01 \\
+ r_{31}^1 = \emptyset \\
+ r_{32}^1 = 0+1 \\
+ r_{33}^1  = \epsilon \\
+\end{array} \right.
+\end{math}
+\begin{math}
+\left\{
+\begin{array}{ll}
+{r_{11}^2 = \blue   r_{11}^1 + r_{12}^1(r_{22}^1)^*r_{21}^1 =}& \rojos
+{\epsilon
++0(\epsilon+00)^*0 } \only<2->{ = (00)^* }\\
+\only<3->{r_{12}^2 = \blue    r_{12}^1 +  r_{12}^1(r_{22}^1)^*r_{22}^1 =} & \rojos
+\only<3->{ 0 +
+0(\epsilon+00)^*(\epsilon+00) }
+\only<4->{= 0(00)^* }\\
+\only<5->{r_{13}^2 = \blue    r_{13}^1 + r_{12}^1(r_{22}^1)^*r_{23}^1 =} &\rojos
+\only<5->{1 + 0(\epsilon+00)^*(1
++01) }
+\only<6->{= 0^*1  }\\
+\only<7->{r_{21}^2 = \blue   r_{21}^1 + r_{22}^1(r_{22}^1)^*r_{21}^1 =} &\rojos
+\only<7->{0 + (\epsilon+00)(\epsilon+00)^*0}
+\only<8->{ = (00)^*0 } \\
+\only<9->{r_{22}^2 = \blue   r_{22}^1 +  r_{22}^1(r_{22}^1)^*r_{22}^1 =} &\rojos
+\only<9->{\epsilon + 00 + (\epsilon+00)(\epsilon+00)^*(\epsilon+00)}
+ \only<10->{=}\\
+ & \rojos \only<10->{(00)^* } \\
+\only<11->{r_{23}^2 = \blue   r_{23}^1 + r_{22}^1(r_{22}^1)^*r_{23}^1 =}&\rojos
+\only<11->{ 1 + 01 +
+(\epsilon+00)(\epsilon+00)^*(1 +01) }
+ \only<12->{=} \\ &\rojos  \only<12->{0^*1}\\
+\only<13->{r_{31}^2 = \blue   r_{31}^1 + r_{32}^1(r_{22}^1)^*r_{21}^1 =} &\rojos
+\only<13->{\emptyset +(0+1)(\epsilon+00)^*0 }
+ \only<14->{=}\\ & \rojos \only<14->{(0+1)(00)^*0}\\
+\only<15->{r_{32}^2 = \blue   r_{32}^1 +  r_{32}^1(r_{22}^1)^*r_{22}^1 =} &\rojos
+\only<15->{0+1 +
+(0+1)(\epsilon+00)^*(\epsilon+00) }
+\only<16->{=}\\ & \rojos \only<16->{(0+1)(00)^*}\\
+\only<17->{r_{33}^2 = \blue   r_{33}^1 + r_{32}^1(r_{22}^1)^*r_{23}^1 =}&\rojos
+\only<17->{ \epsilon +
+(0+1)(\epsilon+00)^*(1 +01) }
+\only<18->{=}\\
+&\rojos  \only<18->{\epsilon +(0+1)0^*1  }
+\end{array} \right.
+\end{math}
+
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{Ejemplo}
+
+\scriptsize
+\vspace{-4mm}
+
+  \[ \begin{array}{l}
+r_{11}^2 =   (00)^* \\
+r_{12}^2 =  0(00)^* \\
+r_{13}^2 =  0^*1  \\
+r_{21}^2 = (00)^*0  \\
+r_{22}^2 =  (00)^*  \\
+r_{23}^2 =  0^*1\\
+r_{31}^2 =  (0+1)(00)^*0\\
+r_{32}^2 = (0+1)(00)^*\\
+r_{33}^2 =  \epsilon +(0+1)0^*1
+\end{array}
+\]
+
+\black
+
+Finalmente la expresi\'on regular para el lenguaje aceptado es:
+
+
+\[ \hspace*{-7mm}
+\begin{array}{c}
+r_{12}^3 + r_{13}^3 =
+\blue \only<2->{r_{12}^2 +  r_{13}^2(r_{33}^2)^*r_{32}^2  + r_{13}^2 + r_{13}^2(r_{33}^2)^*r_{33}^2 =} \\
+\\
+\rojos \only<3->{0(00)^* +  0^*1(\epsilon +(0+1)0^*1)^* (0+1)(00)^* +
+ 0^*1     + 0^*1(\epsilon +(0+1)0^*1)^* (\epsilon +(0+1)0^*1) =} \\
+\\
+\rojos  \only<4->{0(00)^* +  0^*1((0+1)0^*1)^* (0+1)(00)^* +      0^*1     + 0^*1((0+1)0^*1)^*}\\
+\end{array}
+\]
+
+\end{slide}
+}
+
+\begin{frame}{Método Alternativo: Ecuaciones Expresiones Regulares}
+\begin{block}{Ecuación de Expresiones Regulares}
+Si $\mathbf{r_1}, \ldots, \mathbf{r_n}$ son variables representando expresiones regulares, una ecuación para la expresión regular $\mathbf{r_i}$  es una expresión de la forma:
+
+\[ \mathbf{r_i} = \alpha_i +   \beta_{i1} \mathbf{r_1} + \cdots   \beta_{in} \mathbf{r_n} \]
+
+\noindent donde $\alpha_i, \beta_{i1}, \ldots, \beta_{in}$  son expresiones regulares concretas.
+
+\end{block}
+
+\begin{block}{Solución}
+Si $\mathbf{r_1}, \ldots, \mathbf{r_n}$ son variables representando expresiones regulares y tenemos una ecuación para cada expresión regular, una solución es una asignación de una e.r. concreta a cada variable $\mathbf{r_i}$ que satisfaga todas las ecuaciones.
+\end{block} 
+
+
+
+
+
+
+\end{frame}
+
+
+
+\begin{frame}{Método de resolución}
+
+\begin{itemize}
+
+\item Si tenemos la ecuación  
+
+\[ \mathbf{r_i} = \alpha_i +   \beta_{i1} \mathbf{r_1} + \cdots  +  \beta_{in} \mathbf{r_n} \]
+
+y $\mathbf{r_i}$ no aparece en la parte derecha entonces se sustituye cada aparición de  $\mathbf{r_i}$ en las otras ecuaciones por  $\alpha_i +   \beta_{i1} \mathbf{r_1} + \cdots +  \beta_{in} \mathbf{r_n}$ y se aplican las reglas de cálculo con e.r. para dejarla como una nueva ecuación donde 
+ha desaparecido la variable  $\mathbf{r_i}$.
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Método de resolución}
+
+\begin{itemize}
+
+\item Si en la parte derecha aparece $\mathbf{r_i}$:
+
+\[ \mathbf{r_i} = \alpha +  \beta \mathbf{r_i}\]
+
+\noindent donde en $\alpha$ pueden aparecer otras variables, pero no en $\beta$, se aplica el \alert{lema de Arden} para  despejar $\mathbf{r_i}$.
+
+
+
+Si  $\beta$ no incluye la palabra vacía, entonces la única solución de la anterior e.r. es $\mathbf{r_i} = \alert{\beta^*\alpha}$.
+
+Ahora ya se puede sustituir $\mathbf{r_i}$ en el resto de las ecuaciones.
+
+\item Así se continúa hasta encontrar el valor de una de las variables. Sustituyendo en las ecuaciones usadas, podemos encontrar el valor de las otras variables.
+\end{itemize}
+
+
+\end{frame}
+
+\begin{frame}{De Autómata Finito a Sistema de Ecuaciones}
+\begin{itemize}
+\item Se puede aplicar a autómatas no deterministas, pero no con transiciones nulas (puede dar lugar a ecuaciones en las que no exista una única solución).
+\item Hay una variable e.r.  $\mathbf{q_i}$ por cada estado $q_i$: indica el conjunto de palabras tales que leyéndose desde el estado $q_i$ permiten llegar a un estado final.
+\item Por cada estado $q_i$ se añade una ecuación con $\mathbf{q_i}$ en la parte izquierda y en la que la derecha es una suma 
+que se calcula añadiendo los siguientes términos:
+
+\begin{itemize}
+\item Si $q_i$ es final se suma $\epsilon$
+\item Si $q_j \in \delta(q_i,a)$, entonces se suma $a\mathbf{q_j}$
+\end{itemize}
+
+\item Una vez resuelto el sistema, la expresión regular del lenguaje asociado al autómata es $\mathbf{q_0}$, donde $q_0$ es el estado inicial.
+
+\end{itemize}
+
+
+
+\end{frame}
+
+\begin{frame}{Ejemplo}
+
+
+ \pspicture(15,2)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(2,1){\circlenode{q1}{\blue $q_1$}}
+\rput(4,1){\circlenode[doubleline=true]{q2}{\blue $q_2$}}
+\rput(6,1){\circlenode[doubleline=true]{q3}{\blue $q_3$}}
+
+
+\psset{fillstyle=none,arcangle=35}
+\ncline{->}{q1}{q2}\Aput{$0$}
+\ncline{->}{q2}{q3}\Aput{$1$}
+\ncarc{->}{q2}{q1}\Aput{$0$}
+\ncarc{->}{q3}{q2}\Aput{$0,1$}
+\ncarc{->}{q1}{q3}\Aput{$1$}
+
+
+\SpecialCoor
+\inicial{q1}
+\NormalCoor
+
+\endpspicture
+
+Ecuaciones:
+
+\[
+\begin{array}{l}
+\mathbf{q_1} = 0 \mathbf{q_2} + 1 \mathbf{q_3}\\
+\mathbf{q_2} = \epsilon + 0 \mathbf{q_1} + 1 \mathbf{q_3}\\
+\mathbf{q_3} = \epsilon  +  0 \mathbf{q_2} + 1 \mathbf{q_2} = \epsilon  +  (0 +1) \mathbf{q_2}\\
+\end{array}
+\]
+
+
+
+
+
+
+
+\end{frame}
+
+
+\begin{frame}{Resolución}
+
+
+\[
+\begin{array}{l}
+\mathbf{q_1} = 0 \mathbf{q_2} + 1 \mathbf{q_3}\\
+\mathbf{q_2} = \epsilon + 0 \mathbf{q_1} + 1 \mathbf{q_3}\\
+\alert{\mathbf{q_3}  = \epsilon  +  (0 +1) \mathbf{q_2}}\\
+\end{array}
+\]
+\pause
+Sustituímos $\mathbf{q_3}$ en la primera y segunda ecuaciones y nos queda:
+\[
+\begin{array}{l}
+\mathbf{q_1} = 0 \mathbf{q_2} + 1 ( \alert{ \epsilon + (0 +1) \mathbf{q_2}}) \\ 
+\mathbf{q_2} = \epsilon + 0 \mathbf{q_1} + 1(\alert{\epsilon  +  (0+1) \mathbf{q_2}})\\
+\end{array}
+\]
+Reorganizando (distributiva),
+\pause
+\[
+\begin{array}{l}
+\mathbf{q_1} = 0 \mathbf{q_2} + 1 + 1 (0 +1) \mathbf{q_2} \\ 
+\mathbf{q_2} = \epsilon + 0 \mathbf{q_1} + 1  +  1(0+1) \mathbf{q_2}\\
+\end{array}
+\]
+Reorganizando (conmutativa y factor común),
+\pause
+\[
+\begin{array}{l}
+\mathbf{q_1} = 1+ (0 + 1(0+1))\mathbf{q_2} \\  
+\mathbf{q_2} = \epsilon + 1 +  0 \mathbf{q_1} + 1(0+1) \mathbf{q_2}\\
+\end{array}
+\]
+
+
+\end{frame}
+
+\begin{frame}{Resolución}
+
+
+\[
+\begin{array}{l}
+\mathbf{q_1} = 1+ (0 + 1(0+1))\mathbf{q_2} \\  
+ {\blue \mathbf{q_2}} = \underbrace{\black{ \epsilon + 1 +  0 \mathbf{q_1}}}_{\black \alpha} + \underbrace{\alert{ 1(0+1)}}_{\alert{\beta}} {\blue \mathbf{q_2}} \\
+\end{array}
+\]
+
+\pause
+
+En la ecuación segunda se aplica el lema de Arden:
+
+
+\[
+\begin{array}{l}
+\mathbf{q_1} = 1   +  (0 + 1(0+1))\mathbf{q_2}\\  
+ {\alert{\mathbf{q_2}}} =  ({\alert{ 1(0+1)}})^*(\epsilon + 1 +  0 \mathbf{q_1}) \\
+\end{array}
+\]
+
+
+\end{frame}
+
+
+\begin{frame}{Resolución}
+
+
+\[
+\begin{array}{l}
+\mathbf{q_1} = 1  +  (0 + 1(0+1))\mathbf{q_2}\\  
+ \alert{\mathbf{q_2}} =  {\blue (1(0+1))^*}(\epsilon + 1 {\blue +}  0 \mathbf{q_1})  \\
+\end{array}
+\]
+
+\pause
+Reorganizamos (distributiva:)
+
+
+\[
+\begin{array}{l}
+\mathbf{q_1} = 1  +  (0 + 1(0+1))\mathbf{q_2}\\  
+ \alert{\mathbf{q_2}} =  {\blue (1(0+1))^*}(\epsilon + 1)   {\blue +}  {\blue (1(0+1))^*} 0\mathbf{q_1}  \\
+\end{array}
+\]
+\pause
+Sustituimos $ \alert{\mathbf{q_2}} $ en la primera ecuación y tenemos:
+
+$ \mathbf{q_1} = 1  +  (0 + 1(0+1))\left(  \alert{(1(0+1))^*(\epsilon + 1)   +  (1(0+1))^*0 \mathbf{q_1}   }          \right)  $
+
+\end{frame}
+
+\begin{frame}{Resolución}
+
+Partimos de:
+
+$ \mathbf{q_1} = 1  +  {\blue (0 + 1(0+1))}\left(  (1(0+1))^*(\epsilon + 1)  {\blue +}  (1(0+1))^*0 \mathbf{q_1}               \right)  $
+
+\pause
+Reorganizando (distributiva):
+
+\noindent
+\[ \mathbf{q_1} = 1  + {\blue (0 + 1(0+1))} (1(0+1))^*(\epsilon + 1))        {\blue +}  {\blue (0 + 1(0+1))} (1(0+1))^* 0) \mathbf{q_1} \] 
+\pause
+
+Coloreamos para el lema de Arden:
+\[ \mathbf{q_1} = \underbrace{\alert{1  +  (0 + 1(0+1))(1(0+1))^*(\epsilon + 1))}}_{\alert{\alpha}}        { +}  \underbrace{\blue (0 + 1(0+1)) (1(0+1))^* 0)}_{\blue \beta} \mathbf{q_1} \] 
+\pause 
+
+
+
+Aplicando el lema de Arden:
+
+\noindent
+\[ \small \mathbf{q_1} =  {\blue \left((0 + 1(0+1)) (1(0+1))^* 0)\right)}^*  \alert{\left(1  + (0 + 1(0+1)) (1(0+1))^*(\epsilon + 1)) \right)}\] 
+
+que es una e.r. del lenguaje aceptado por el autómata (ya que $q_1$ es el estado inicial).
+
+\end{frame}
+
+\begin{slide}{Expresiones Regulares en Unix - Estándar IEEE POSIX}
+
+\linespread{0.9}
+\small
+\vspace*{-3mm}
+
+   \begin{tabular}{ll}
+      \Peach{{\bf Expresi\'on Regular}}   &  \Peach{{\bf Significado}} \\
+      {\BlueViolet{Caracteres Normales}} & Ellos mismos\\
+       \BlueViolet{+,*} & Super\'{\i}ndices +,*\\
+        \BlueViolet{\textbar} & La uni\'on de los lenguajes \\
+   $ \BlueViolet{[\ldots]}$ & Cualquier s\'{\i}mbolo entre corchetes\\
+     $\BlueViolet{[a-b]}$ & todos los caracteres entre $a$ y $b$\\
+       \textBlueViolet
+       [\textasciicircum $\BlueViolet{\ldots}$] \textBlack & El
+       complementario de $[\ldots]$\\
+   $    \BlueViolet{?}$  & 0 \'o 1 repetici\'on de lo anterior\\
+       $ \BlueViolet{\{nombre\}}$ & Se substituye la e.r. $nombre$\\
+$ \BlueViolet{\{n\}}$ & $n$ repeticiones de la anterior e.r.\\
+ $\BlueViolet{\{n,m\}}$ & entre $n$ y $m$  repeticiones de la anterior e.r.\\
+ $\BlueViolet{\textbackslash{*}}$ & El car\'acter $*$\\
+ \textBlueViolet
+ "$\BlueViolet{\ldots}$" \textBlack & Los caracteres entre comillas
+ literalmente\\
+ \textBlueViolet
+   \textasciicircum,\$ \textBlack & Principio, fin de l\'{\i}nea \\
+ \textBlueViolet . \textBlack & Cualquier carácter excepto el salto de línea\\
+   \textBlueViolet {\textbackslash}n \textBlack &  salto de línea\\
+
+   \end{tabular}
+
+
+\end{slide}
+
+
+\begin{slide}{Estructura de un fichero lex}
+
+
+   \begin{tabbing}
+      nombre1 \quad\quad \= er1 \\
+      nombre2 \> er2 \\
+        nombrei \> eri \\
+    \> \Peach{declaglobal1}\\
+        \> \Peach{declaglobal2}\\
+    \Blue{\%\%}\\
+        \> \Peach{declalocal1}\\
+        \> \Peach{declalocal2}\\
+    er1 \>  accion1;\\
+        er2 \>  accion2;\\
+        er3 \> accion3;\\
+        \Blue{\%\%}\\
+        \Peach{definiciones de funciones en C}\\
+
+
+
+
+      \end{tabbing}
+
+   \end{slide}
+
+
+
+\begin{slide}{Variables y Procedimientos}
+
+\footnotesize
+\linespread{0.9}
+   \begin{itemize}
+      \item \mbox{}\hspace*{-1mm}   \BlueViolet{yylex()} -- Programa que reconoce las expresiones regulares y ejecuta las acciones.
+
+
+    \item \mbox{}\hspace*{-1mm}  \BlueViolet{main()} --
+    Programa principal. Por defecto s\'olo llama a yylex().
+    Se puede redefinir despu\'es de los \'ultimos \%\%
+
+    \item \mbox{}\hspace*{-1mm}  \BlueViolet{yywrap()} --
+    Funci\'on que se ejecuta cuando yylex() encuentra un fin
+    de fichero. Si devuelve 1 (lo \'unico que hace la versi\'on
+    por defecto) yylex() termina. Si devuelve un 0, yylex() sigue leyendo
+    de la entrada.
+
+    \item \mbox{}\hspace*{-1mm}   \BlueViolet{yyin} -- Fichero de entrada (stdin por defecto)
+        \item \mbox{}\hspace*{-1mm}   \BlueViolet{yyout} -- Fichero de salida  (stdout por defecto)
+
+        \item  \mbox{}\hspace*{-1mm}  \BlueViolet{yytext} -- Variable que contiene la cadena
+        reconocida por yylex()
+
+        \item \mbox{}\hspace*{-1mm}    \BlueViolet{yyleng} -- Longitud de la cadena reconocida
+
+
+
+
+      \end{itemize}
+
+
+
+
+      \end{slide}
+
+
+\begin{slide}{Ejemplo}
+
+
+
+   \scriptsize
+
+\tt
+\vspace*{-5mm}
+\begin{tabbing}
+\hspace{1cm} \= \hspace{1.5cm} \= \hspace{1.5cm} \=\hspace{1.8cm} \=\\
+car  \>\> [a-zA-Z] \\
+digito \>\>   [0-9] \\
+signo       \>\>  (\textbackslash-\textbar\textbackslash+) \\
+suc   \>\>   (\{digito\}+)\\
+enter  \>\>   (\{signo\}?\{suc\})\\
+real1 \>\>   (\{enter\}\textbackslash.\{digito\}*)\\
+real2 \>\>  (\{signo\}?\textbackslash.\{suc\})\\
+\> int \hspace{2mm} ent=0, real=0, ident=0, sumaent=0;\\
+\%\%\\
+\> int \hspace{2mm} i;\\
+ \{enter\} \>\>\> \{ent++; sscanf(yytext,"\%d",\&i); sumaent += i; \\
+                         \>\>\>    printf("Numero entero \%s{\textbackslash}n",yytext);\}\\
+   (\{real1\}\textbar\{real2\})     \>\>\>  \{real++;  printf("Num. real \%s{\textbackslash}n",yytext);\}\\
+\{car\}(\{car\}\textbar\{digito\})* \>\>\> \hspace{0.3cm} \{ident++;
+printf("identificador \%s{\textbackslash}n",yytext);\}\\
+.\textbar{\textbackslash}n  \>\>\>           \{;\}\\
+\%\%\\
+yywrap()\\
+\>  \{printf("Numero de Enteros \%d, reales \%d, ident \%d,\\
+\>\>       Suma de Enteros \%d",ent,real,ident,sumaent);   return 1;\}\\
+\end{tabbing}
+   \end{slide}
+
+
+
+
+
+\begin{slide}{Procedimiento}
+
+   \begin{enumerate}
+
+\item Crear fichero {\tt ejemplo}  con el contenido anterior
+\item Ejecutar {\tt lex} con el fichero creado:
+
+ {\tt lex ejemplo}
+\item Compilar el programa que crea {\tt lex}:
+
+   {\tt gcc lex.yy.c -o prog -ll}
+\item ejecutar el programa {\tt prog}
+\end{enumerate}
+
+\end{slide}
+
+
+   \begin{slide}{Aplicaciones de las Expresiones Regulares}
+
+   \begin{itemize}
+
+  \item Para búsqueda de patrones (buscar direcciones, enlaces o números de teléfono en páginas web).
+
+   \item Fueron centrales en el desarrollo de Unix:
+
+   \Peach{K. Thompson (1968) Regular expressions search algorithms. {\em Comm. ACM.} 11, 419--422.}
+
+   Existen intrucciones como {\bf \blue grep}: {\em 'Global (Searh for) Regular Expressions and Print'}
+
+
+
+
+
+   \end{itemize}
+
+
+
+   \end{slide}
+
+
+\begin{slide}{Aplicaciones de las Expresiones Regulares}
+
+
+\begin{itemize}
+
+\item {\em Common Applications of Regular Expressions}
+By Richard Lowe en
+
+{\gray http://www.4guysfromrolla.com/webtech/120400-1.shtml}
+
+contiene 4 aplicaciones de expresiones regulares, desde verificación de direcciones de correo
+electrónico a dividir un documento en secciones para incorporarlo en una base de datos.
+
+\item En
+{\gray http://www.webreference.com/js/column5/}
+podeis ver el uso de expresiones regulares en navegadores.
+
+
+
+
+\end{itemize}
+   \end{slide}
+
+
+
+{
+\begin{slide}{Gram\'aticas Regulares ó tipo 3}
+
+
+   \begin{itemize}
+\blue
+\item\mbox{}{\em \blue Lineales por la derecha.-} \black Cuando todas las producciones tienen
+la forma
+       \[  A \rightarrow uB \]
+          \[A \rightarrow u \]
+
+\blue
+\only<2->{\item\mbox{} {\em \blue Lineales por la izquierda.-} \black Cuando todas las producciones tienen
+la forma
+
+ \[    A \rightarrow Bu \]
+       \[  A \rightarrow u \]
+       }
+\end{itemize}
+
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{Ejemplo}
+
+
+ \Maroon{Gram\'atica Lineal por la Derecha:}
+
+
+$S \rightarrow 0A,\quad  A \rightarrow 10A, \quad A
+ \rightarrow \epsilon$
+
+ \LINE
+
+ \only<2->{\Maroon{Expresi\'on Regular}
+           { \[  \Large 0(10)^*\] }}
+
+
+
+\only<3->{\Maroon{ Gram\'atica Lineal por la Izquierda:}}
+
+\only<3->{\hspace{3cm}        $S \rightarrow S10, \quad S \rightarrow 0 $}
+\end{slide}
+}
+
+
+
+\begin{slide}{Gramática Regular $\rightarrow$ Autómata}
+\footnotesize
+\vspace*{-3mm}
+\linespread{0.9}
+
+    \Maroon{{\bf    Si { $L$} \Maroon{es un lenguaje generado por una gram\'atica regular, entonces existe  un
+aut\'omata finito determinista que lo reconoce.}}}
+
+\gray
+
+   \noindent
+   { $L$} es un lenguaje generado  por  la  gram\'atica
+   { $G=(V,T,P,S)$}   lineal por la derecha.
+AFND
+   con movimientos nulos que acepta  { $L$}:
+  { $M = (Q,T,\delta ,q_0 ,F)$} donde
+
+\begin{itemize}
+
+  \item\mbox{}   $Q = \set{ [\alpha ] \st  (\alpha  = S) \vee (\exists A\in V, u\in T^* ,\mbox{ tales que }A \rightarrow u\alpha  \in  P) }$
+    \item\mbox{}  $q_0  = [S]$
+     \item\mbox{}       $F = \set{[\epsilon]}$
+     \item\mbox{}  $\delta$ \gray  viene definida por
+       \begin{itemize}
+            \item\mbox{}\gray Si { $A$} \gray es una variable:
+             $ \delta ([A],\epsilon) = \set{[\alpha ]\st (A\rightarrow \alpha) \in  P}$
+       \item\mbox{}\gray  Si { $a\in T$} y { $\alpha \in (T^*V \cup T^*)$}, \gray entonces
+            \[  \vspace*{-2mm}  \delta ([a\alpha ],a) = {[\alpha ]} \]
+        \end{itemize}
+\end{itemize}
+\end{slide}
+
+{
+   \begin{slide}{Ejemplo}
+
+   Sea la gram\'atica:
+
+    \[ S \rightarrow 0A,\quad  A \rightarrow 10A, \quad A
+ \rightarrow \epsilon \]
+
+\black
+ El aut\'omata que se obtiene es el siguiente:
+
+ \vspace{1cm}
+
+\psset{fillstyle=solid, fillcolor=lyellow}
+  \[
+\only<2->{\psmatrix[mnode=oval,colsep=2]
+   {[S]} & {[0A]} & {[A]}\\
+       & {[10A]} & [doubleline=true]{[\epsilon]}
+ \endpsmatrix}
+\only<3->{\ncline{->}{1,1}{1,2}\Aput{\epsilon}
+  \ncline{->}{1,3}{2,2}\Aput{\epsilon}    \ncline{->}{1,3}{2,3}\Aput{\epsilon}       }
+\only<4->{\ncline{->}{1,2}{1,3}\Aput{0}\ncline{->}{2,2}{1,2}\Aput{1}
+}
+\SpecialCoor
+\only<3->{\inicial{1,1}}
+\NormalCoor
+\]
+
+
+
+
+
+   \end{slide}
+
+}
+
+
+
+\begin{slide}{Gram\'aticas Lineales por la Izquierda}
+
+\linespread{1.15}
+\footnotesize
+
+\vspace{-3mm}
+Gram\'atica lineal por la izquierda, { $G = (V,T,P,S)$}
+
+\blue 1. Consideraremos
+la gram\'atica  { $G' = (V,T,P',S)$} donde
+
+ \vspace*{-3mm}
+\[  P'= \set{A \rightarrow \alpha  \st
+A \rightarrow \alpha^{-1}     \in   P}\]
+
+\black
+Es inmediato que { $L(G') = L(G)^{-1}$}.
+
+\blue  2. Sea { $M'$} el aut\'omata finito no-determinista que acepta el
+   lenguaje { $L(G')$}.
+
+
+
+\blue
+  3. Calcular { $M$} a partir de { $M'$} invirtiendo el aut\'omata:
+
+\black
+\begin{itemize}
+   \item  Dejar s\'olo un estado final (ocurre siempre en nuestro caso).
+   \item Invertir las transiciones
+     \item Intercambiar el estado inicial y el final.
+\end{itemize}
+
+
+
+   El lenguaje aceptado por { $M$} es:
+   { $L(M')^{-1} = L(G')^{-1} =
+   \left(L(G)^{-1}\right)^{-1} = L(G)$}
+
+
+   \end{slide}
+
+
+{
+\begin{slide}{Ejemplo}
+\linespread{1.05}
+
+       $ S \rightarrow S10, \quad\quad S \rightarrow 0$
+
+\black
+Para construir un AFND con transiciones nulas que acepte este lenguaje  se  dan  los
+siguientes pasos:
+
+\begin{itemize}
+
+\item<2->
+ Invertir la parte derecha de las producciones:
+
+        {  {  $ S \rightarrow 01S$}}
+
+    {   {  $ S \rightarrow 0$ }}
+
+
+\item<3->     Construir el AFND con transiciones nulas asociado
+
+\vspace*{-3mm}
+{
+\psset{fillstyle=solid, fillcolor=lyellow}
+  \[
+{\psmatrix[mnode=oval,colsep=2]
+   {[S]} & {[0]} & [doubleline=true]{[\epsilon]}\\[-4mm]
+   {[1S]}    & {[01S]}  \\
+ \endpsmatrix}
+{\ncline{->}{1,1}{1,2}\Aput{\epsilon}
+  \ncline{->}{1,2}{1,3}\Aput{0}    \ncline{->}{1,1}{2,2}\Aput{\epsilon}       }
+{\ncline{->}{2,2}{2,1}\Aput{0}\ncline{->}{2,1}{1,1}\Aput{1}
+}
+\]
+\SpecialCoor
+{\inicial{1,1}}
+\NormalCoor
+}
+
+\end{itemize}
+\end{slide}}
+
+
+{
+\begin{slide}{Ejemplo Cont.}
+\vspace*{-3mm}
+  {
+\psset{fillstyle=solid, fillcolor=lyellow}
+  \[
+{\psmatrix[mnode=oval,colsep=2]
+   {[S]} & {[0]} & [doubleline=true]{[\epsilon]}\\[-4mm]
+   {[1S]}    & {[01S]}  \\
+ \endpsmatrix}
+{\ncline{->}{1,1}{1,2}\Aput{\epsilon}
+  \ncline{->}{1,2}{1,3}\Aput{0}    \ncline{->}{1,1}{2,2}\Aput{\epsilon}       }
+{\ncline{->}{2,2}{2,1}\Aput{0}\ncline{->}{2,1}{1,1}\Aput{1}
+}
+\]
+\SpecialCoor
+{\inicial{1,1}}
+\NormalCoor
+}
+
+\begin{itemize}
+\vspace*{-3mm}
+\item<2->    Invertimos el autómata
+
+{
+\psset{fillstyle=solid, fillcolor=lyellow}
+ \[
+{\psmatrix[mnode=oval,colsep=2]
+   [doubleline=true]{[S]} & {[0]} & {[\epsilon]}\\[-4mm]
+   {[1S]}    & {[01S]}  \\
+ \endpsmatrix}
+{\ncline{->}{1,2}{1,1}\Bput{\epsilon}
+  \ncline{->}{1,3}{1,2}\Bput{0}    \ncline{->}{2,2}{1,1}\Bput{\epsilon}       }
+{\ncline{->}{2,1}{2,2}\Bput{0}\ncline{->}{1,1}{2,1}\Bput{1}
+}
+\]
+\SpecialCoor
+{\iniciald{1,3}}
+\NormalCoor
+}
+
+
+\end{itemize}
+
+
+
+
+
+
+   \end{slide}
+}
+
+
+{
+\begin{slide}{Aut\'omata $\White{\rightarrow}$ Gram\'atica lineal}
+
+\linespread{0.9}
+\small
+\Maroon{ Si { $L$} \Maroon{es aceptado por un Aut\'omata Finito  Determin\'{\i}stico  entonces}  { $L$}
+\Maroon{puede
+generarse mediante una gram\'atica lineal por la  derecha  y  por  una  lineal  por  la
+izquierda.}}
+
+\only<2->{
+\gray
+Sea  { $L  =  L(M)$}  donde { $ M  =  (Q,A,\delta ,q ,F)$}  es  un  aut\'omata   finito
+ determinista.
+}
+
+\only<2->{
+La {\blue gram\'atica lineal por la derecha} es { $G  =  (Q,A,P,q_0 )$}
+  donde   las variables son los estados, la variable inicial es { $q_0$} y { $P$} contiene las producciones,
+
+\vspace*{-3mm}
+         \[  p \rightarrow aq, \quad   \mbox{ si } \delta (p,a) = q \]
+ \[       p \rightarrow \epsilon, \quad   \mbox{ si } p \in  F \]
+}
+
+\only<3->{
+\LINE
+}
+
+\only<3->{
+\gray
+   Para el caso de una {\blue gram\'atica lineal por la  izquierda},  invertimos  el  aut\'omata,
+constru\'{\i}mos la gram\'atica lineal por la derecha asociada e invertimos la parte derecha
+de las producciones.
+}
+
+
+
+   \end{slide}
+}
+
+{
+\begin{slide}{Ejemplo: Gramática Lineal por la Derecha}
+
+   Consideremos el aut\'omata:
+
+\psset{fillstyle=solid, fillcolor=lyellow, arrows=->, arcangle=30, labelsep=1pt}
+\pspicture(12,3)
+\rput(2,2.5){\circlenode{q0}{\blue $q_0$}}
+\rput(5,2.5){\circlenode{q1}{\blue $q_1$}}
+\rput(3.5,0.5){\circlenode[doubleline=true]{q2}{\blue $q_2$}}
+
+\psset{fillstyle=none}
+\ncline{q0}{q1}\Aput{\small $0$}
+\ncarc{q0}{q2}\Aput{\small $1$}
+\ncarc{q2}{q0}\Aput{\small $0$}
+\ncarc{q1}{q2}\Aput{\small $0,1$}
+\ncarc{q2}{q1}\Bput{\small $1$}
+\SpecialCoor
+{\inicial{q0}}
+\NormalCoor
+\endpspicture
+
+
+\only<2->{
+   La gram\'atica es (variable inicial { $q_0$}):
+
+   \[ q_0 \rightarrow 0q_1, \quad\quad  q_0 \rightarrow 1q_2,
+   \quad\quad  q_1 \rightarrow 0q_2, \quad\quad  q_1 \rightarrow 1q_2\]
+     \[ q_2 \rightarrow 0q_0, \quad\quad q_2 \rightarrow 1q_1,
+      \quad\quad q_2 \rightarrow \epsilon \]
+}
+
+   \end{slide}
+}
+
+{
+\begin{slide}{Ejemplo: Gram\'atica Lineal por la Izquierda}
+\vspace*{-0.1cm}
+   \small
+
+Autómata de Partida:  \hspace{2.5cm}   \only<2->{Invertimos el autómata:}
+
+\psset{fillstyle=solid, fillcolor=lyellow, arrows=->, arcangle=30, labelsep=1pt}
+\pspicture(5.5,3)
+\rput(2,2.5){\circlenode{q0}{\blue $q_0$}}
+\rput(5,2.5){\circlenode{q1}{\blue $q_1$}}
+\rput(3.5,0.5){\circlenode[doubleline=true]{q2}{\blue $q_2$}}
+
+\psset{fillstyle=none}
+\ncline{q0}{q1}\Aput{\small $0$}
+\ncarc{q0}{q2}\Aput{\small $1$}
+\ncarc{q2}{q0}\Aput{\small $0$}
+\ncarc{q1}{q2}\Aput{\small $0,1$}
+\ncarc{q2}{q1}\Bput{\small $1$}
+\SpecialCoor
+{\inicial{q0}}
+\NormalCoor
+\endpspicture
+\only<2->{
+\pspicture(5,3)
+\rput(2,2.5){\circlenode[doubleline=true]{q0}{\blue $q_0$}}
+\rput(5,2.5){\circlenode{q1}{\blue $q_1$}}
+\rput(3.5,0.5){\circlenode{q2}{\blue $q_2$}}
+\psset{fillstyle=none,arcangle=-30}
+\ncline{q1}{q0}\Bput{\small $0$}
+\ncarc{q0}{q2}\Bput{\small $0$}
+\ncarc{q2}{q0}\Bput{\small $1$}
+\ncarc{q2}{q1}\Bput{\small $0,1$}
+\ncarc{q1}{q2}\Aput{\small $1$}
+\SpecialCoor
+{\inicial{q2}}
+\NormalCoor
+\endpspicture
+}
+
+
+\only<3->{
+   La gram\'atica asociada a este aut\'omata es (variable inicial { $q_2$}):
+
+\vspace*{-3mm}
+\[ \vspace*{-3mm}   q_1 \rightarrow 0q_0, \quad\quad  q_2 \rightarrow 1q_0,
+   \quad\quad  q_2 \rightarrow 0q_1, \quad\quad  q_2 \rightarrow 1q_1\]
+     \[\vspace*{-3mm}   q_0 \rightarrow 0q_2, \quad\quad q_1 \rightarrow 1q_2,
+      \quad\quad q_0 \rightarrow \epsilon \]
+}
+
+\only<4->{
+\vspace{4mm}
+\black
+    Invertimos la parte derecha de las producciones:
+
+  \vspace*{-1mm}
+\[
+\begin{array}{c}
+q_1 \rightarrow q_00, \quad\quad  q_2 \rightarrow q_01,
+   \quad\quad  q_2 \rightarrow q_10, \quad\quad  q_2 \rightarrow q_11 \\
+      q_0 \rightarrow q_20, \quad\quad q_1 \rightarrow q_21,
+      \quad\quad q_0 \rightarrow \epsilon
+\end{array}
+      \]
+}
+
+   \end{slide}
+}
+
+\begin{frame}{Equivalencia Gramáticas Lineales por la Derecha y Lineales por la izquierda}
+
+\scriptsize
+Hemos demostrado:
+
+\pspicture(10,3.5)
+\psset{fillstyle=solid, fillcolor=lyellow, arrows=->, arcangle=30, labelsep=1pt}
+
+\rput(3,3){\ovalnode{gli1}{Gr. Lin. Izquierda}}
+
+
+\rput(3,1){\ovalnode{gld1}{Gr. Lin. Derecha}}
+
+\rput(6,2){\ovalnode{afd}{Autómata Finito}}
+
+\rput(9,3){\ovalnode{gli2}{Gr. Lin. Izquierda}}
+
+
+\rput(9,1){\ovalnode{gld2}{Gr. Lin. Derecha}}
+
+\ncline{gli1}{afd}
+\ncline{gld1}{afd}
+
+\ncline{afd}{gli2}
+\ncline{afd}{gld2}
+\endpspicture
+
+Componiendo dos de estas transformaciones se puede conseguir pasar de una gramática lineal por la izquierda a una lineal por la derecha que genere el mismo lenguaje y, de la misma forma, pasar de una gramática lineal por la derecha a una lineal por la izquierda que genere el mismo lenguaje.
+
+\begin{block}{Resultado}
+Dada una gramática lineal por la izquierda existe una gramática lineal por la derecha que genere el mismo lenguaje.
+
+Dada una gramática lineal por la derecha existe una gramática lineal por la izquierda que genere el mismo lenguaje.
+
+\end{block}
+
+\end{frame}
+
+\end{document}
+
+\end{document}
+
+   \begin{slide}{M\'aquinas de Estado Finito}
+
+
+\scriptsize
+
+\linespread{0.9}
+
+\vspace*{-3mm}
+
+
+ \begin{itemize}
+      \item \mbox{}\hspace*{-1mm} {\blue M\'aquinas de Moore}: con salida asociada al estado
+      \item  \mbox{}\hspace*{-1mm} {\blue M\'aquinas de Mealy}: con salida asociada a la
+      transici\'on
+\end{itemize}
+
+
+
+
+\heading{M\'aquinas de Moore}
+
+
+
+   Una {\blue m\'aquina de Moore} es una sextupla
+
+{ $\set{(Q,A,B,\delta ,\lambda,q_0 )}$} donde todo es igual en un AFD, excepto
+
+\begin{itemize}
+\item  \mbox{}\hspace*{-1mm} {  B}    alfabeto de salida
+\item   \mbox{}\hspace*{-1mm} { $\lambda: Q \rightarrow B $}  que es una aplicaci\'on que hace corresponder  a  cada  estado  su
+                     salida correspondiente.
+\end{itemize}
+
+
+
+
+   Si el aut\'omata lee la cadena { $u$} y pasa por los estados {$q_0
+   q_1, \ldots, q_n$}   entonces  produce la salida:
+
+\vspace*{-3mm}
+    \[\lambda(q_0)
+   \lambda(q_1) \ldots \lambda(q_n)\]
+
+\black
+ Para la cadena vac\'{\i}a: { $\lambda(q_0)$}.
+
+
+
+   \end{slide}
+
+
+
+
+   \begin{slide}{Ejemplo}
+
+        Control de sem\'aforos en un cruce.
+\vspace{0.5cm}
+
+ \pspicture(12,8)
+
+\psframe[fillstyle=solid,linecolor=gris,fillcolor=gris](1,5)(12,8)
+\psframe[fillstyle=solid,linecolor=gris,fillcolor=gris](5,5.2)(8,1)
+
+\psline[linewidth=1.5pt](1,8)(12,8)
+
+\psline[linewidth=1.5pt](1,5)(5,5)(5,1)
+\psline[linewidth=1.5pt](12,5)(8,5)(8,1)
+
+\psline[linewidth=3pt,linecolor=white](1,6.5)(5,6.5)
+\psline[linewidth=3pt,linecolor=white](8,6.5)(12,6.5)
+\psline[linewidth=3pt,linecolor=white](6.5,1)(6.5,5)
+\psline[linewidth=2pt,linecolor=white,linestyle=dashed](8,7.25)(12,7.25)
+
+
+\psframe[linecolor=blue,fillstyle=solid](8.0,7.3)(8.3,7.95)
+\psdot[dotsize=0.15,linecolor=red](8.15,7.8)
+\psdot[dotsize=0.15,linecolor=verde](8.15,7.45)
+\psdot[dotsize=0.15,linecolor=naranja](8.15,7.625)
+
+\rput(7.7,7.625){{1}}
+
+\psline[linewidth=1.5pt,linecolor=white]{->}(9.5,7.625)(8.5,7.625)
+
+\psline[linewidth=1.5pt,linecolor=white]{->}(11.5,7.625)(10.5,7.625)
+
+\psframe[linecolor=blue,fillstyle=solid](8,7.2)(8.3,6.55)
+\psdot[dotsize=0.15,linecolor=red](8.15,7.05)
+\psdot[dotsize=0.15,linecolor=verde](8.15,6.7)
+\psdot[dotsize=0.15,linecolor=naranja](8.15,6.875)
+
+
+\pscurve[linewidth=1.5pt,linecolor=white]{->}(9.5,6.875)(9,6.875)(8.5,6.65)
+
+\pscurve[linewidth=1.5pt,linecolor=white]{->}(11.8,6.875)(11.3,6.875)(10.8,6.65)
+
+\rput(10.15,6.875){\psframebox[fillstyle=solid,fillcolor=lyellow]{$\alpha$}}
+
+
+\rput(7.7,6.875){{2}}
+
+\psframe[linecolor=blue,fillstyle=solid](4.7,5.2)(5,6.3)
+\psdot[dotsize=0.15,linecolor=red](4.85,6.1)
+\psdot[dotsize=0.15,linecolor=verde](4.85,5.4)
+\psdot[dotsize=0.15,linecolor=naranja](4.85,5.75)
+
+
+\psline[linewidth=1.5pt,linecolor=white]{->}(3.5,5.75)(4.5,5.75)
+
+\psline[linewidth=1.5pt,linecolor=white]{->}(1.5,5.75)(2.5,5.75)
+
+
+\rput(5.3,5.75){{3}}
+
+\psframe[linecolor=blue,fillstyle=solid](6.7,4.7)(7.8,5)
+\psdot[dotsize=0.15,linecolor=red](6.9,4.85)
+\psdot[dotsize=0.15,linecolor=verde](7.6,4.85)
+\psdot[dotsize=0.15,linecolor=naranja](7.25,4.85)
+
+\rput(7.25,5.3){{4}}
+
+\rput(7.25,3){\psframebox[fillstyle=solid,fillcolor=lyellow]{$\beta$}}
+
+
+\pscurve[linewidth=1.5pt,linecolor=white]{->}(7.25,3.5)(7.25,4.05)(7.6,4.6)
+\pscurve[linewidth=1.5pt,linecolor=white]{->}(7.25,3.5)(7.25,4.05)(6.9,4.6)
+
+
+\pscurve[linewidth=1.5pt,linecolor=white]{->}(7.25,1.3)(7.25,1.85)(7.6,2.4)
+\pscurve[linewidth=1.5pt,linecolor=white]{->}(7.25,1.3)(7.25,1.85)(6.9,2.4)
+
+
+ \endpspicture
+
+\end{slide}
+
+
+\begin{slide}{Descripción}
+\linespread{1.05}\small
+
+\begin{itemize}
+
+\item Hay cuatro semáforos: \vm{1,2,3,4}.
+
+\item El tráfico más importante se realiza en la calle horizontal y, por defecto,
+los semáforos \vm{1} y \vm{3} están abiertos.
+
+\item Hay dos sensores que detectan si hay coches esperando: \vm{\alpha} para el \vm{2}
+y \vm{\beta} para el \vm{4}.
+
+\item Cuando se detectan coches en cualquiera de los dos semáforos, \vm{2} ó \vm{4},
+se cierran los semáforos necesarios y se abre el semáforo para que pasen estos coches.
+
+\item El alfabeto de entrada está formado por los pares \vm{(i,j), i,j= 0,1}, donde \vm{i} indica
+si \vm{\alpha} detecta coches y \vm{j} lo mismo para
+\vm{\beta}.
+
+\item El alfabeto de salida estará formada por los vectores \vm{(C_1,C_2,C_3,C_4)}, donde
+\vm{C_i} es el color del semáforo \vm{i}. Los posibles colores son: \vm{R} (Rojo), \vm{A} (Ámbar), \vm{V} (Verde).
+
+\end{itemize}
+
+\end{slide}
+
+
+
+{
+\begin{slide}{Máquina de Moore}
+
+\scriptsize
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.8pt}
+
+\vspace*{3mm}
+\hspace*{4mm}
+$
+\psmatrix[mnode=r,colsep=1.8cm,rowsep=1.08cm]
+\psframebox[framearc=0.3]{\begin{array}{c}
+                               q_0\\\hline
+                      (V,R,V,R)
+                       \end{array}} &
+\only<3}{\psframebox[framearc=0.3]{\begin{array}{c}
+                               q_1\\\hline
+                      (A,R,A,R)
+                       \end{array}}} &
+\only<4}{\psframebox[framearc=0.3]{\begin{array}{c}
+                               q_2\\\hline
+                      (R,R,R,V)
+                       \end{array}}}  \\
+\only<6}{\psframebox[framearc=0.3]{\begin{array}{c}
+                              q_3\\\hline
+                      (V,R,A,R)
+                       \end{array}}}&
+\only<9}{\psframebox[framearc=0.3]{\begin{array}{c}
+                               q_5\\\hline
+                      (R,R,R,A)
+                       \end{array}}}
+\\
+ \only<12}{\psframebox[framearc=0.3]{\begin{array}{c}
+                               q_6\\\hline
+                      (V,A,R,R)
+                       \end{array}}}
+ &  \only<7}{\psframebox[framearc=0.3]{\begin{array}{c}
+                               q_4\\\hline
+                      (V,V,R,R)
+                       \end{array}}} &
+ \only<14}{\psframebox[framearc=0.3]{\begin{array}{c}
+                               q_7\\\hline
+                      (A,A,R,R)
+                       \end{array}}}
+\endpsmatrix
+\psset{fillstyle=none}
+\only<3}{\ncline{->}{1,1}{1,2}\Aput{(0,1),(1,1)}}
+\only<4}{\ncline{->}{1,2}{1,3}\Aput{A}}
+\only<6}{\ncline{->}{1,1}{2,1}\Aput{(1,0)}}
+\only<7}{\ncline{->}{2,1}{3,2}\Aput{A}}
+\only<9}{\ncline{->}{1,3}{2,2}\Aput{(0,0),(1,0)}}
+\only<10}{\ncline{->}{2,2}{1,1}\Bput{(0,0),(0,1)}}
+\only<11}{\ncline{->}{2,2}{3,2}\Aput{(1,0),(1,1)}}
+\only<12}{\ncline{->}{3,2}{3,1}\Aput{(0,0)}}
+\only<14}{\ncline{->}{3,2}{3,3}\Aput{(0,1)}}
+\only<15}{\ncline{->}{3,3}{1,3}\Aput{A}}
+\only<13}{\ncarc[arcangle=45]{->}{3,1}{1,1}\Aput{A}}
+\SpecialCoor
+\only<2}{\loopaut{1,1}{(0,0)}}
+\only<1}{\inicial{1,1}}
+\only<5}{\loopaut{1,3}{(0,1),(1,1)}}
+\only<8}{\lowloop{3,2}{(1,0),(1,1)}}
+\NormalCoor
+$
+
+
+\end{slide}
+}
+
+
+
+\overlays{2}{
+\begin{slide}{M\'aquina de Mealy}
+
+
+
+
+
+
+
+       Una {\blue M\'aquina de Mealy} es   una sextupla
+{ $M  =  (Q,A,B,\delta ,\lambda,q_0 )$}  donde  todo  es
+   igual que en las m\'aquinas de Moore, excepto que { $\lambda$} es una aplicaci\'on de { $Q \times A$} en { $B$},
+
+\vspace{3mm}
+\centerline{{ $ \lambda: Q \times A \rightarrow B $}}
+\vspace{3mm}
+
+\noindent
+{\gray es decir, que la salida depende del estado en el que est\'a
+el  aut\'omata  y  del
+s\'{\i}mbolo leido.
+}
+
+\vspace*{4mm}
+\only<2}{  Si la entrada es { $a_1\ldots a_n$}  y pasa por los estados  { $q_0 ,q_1 ,\ldots,q_n$}, la salida es
+
+\[         \lambda(q_0 ,a_1 )\lambda(q_1 ,a_2 ) \ldots \lambda(q_{n-1}   ,a_n ) \]
+\black
+   Si se le suministra { $\epsilon$} como entrada produce { $\epsilon$} como salida.
+}
+
+
+ \end{slide}
+}
+
+ \begin{slide}{Ejemplo}
+
+    M\'aquina de Mealy que calcula  {\blue divisi\'on entera por tres}.
+
+    \vspace{0.5cm}
+
+\psset{fillstyle=solid, fillcolor=lyellow, arrows=->, arcangle=30, labelsep=1pt}
+\pspicture(12,3.5)
+\rput(2,2.5){\circlenode{q0}{\blue $q_0$}}
+\rput(5,2.5){\circlenode{q1}{\blue $q_1$}}
+\rput(5,0.5){\circlenode{q2}{\blue $q_2$}}
+
+\psset{fillstyle=none}
+\ncarc{q0}{q1}\Aput{\small $1/0$}
+\ncarc{q1}{q0}\Bput{\small $1/1$}
+\ncarc{q1}{q2}\Aput{\small $0/0$}
+\ncarc{q2}{q1}\Aput{\small $0/1$}
+\SpecialCoor
+{\inicial{q0}}\loopaut{q0}{\small $0/0$}\rigloop{q2}{\small $1/1$}
+\NormalCoor
+\endpspicture
+
+
+
+
+
+    \end{slide}
+
+
+\begin{slide}{Ejemplo: M\'aquina Codificadora}
+\linespread{0.94}
+\small
+
+
+\vspace{-2mm}
+El
+alfabeto de entrada es { $\set{0,1}$} y el de salida { $\set{0,1}$}. La traducci\'on viene dada  por  las
+siguientes reglas,
+
+\begin{itemize}
+    \item Primer s\'{\i}mbolo:
+       { $\quad\quad 0 \rightarrow 0 \quad\quad  1 \rightarrow 1$}
+    \item Siguientes s\'{\i}mbolos
+     \begin{itemize}
+       \item Si el anterior es un { 0}:
+       { $\quad\quad 0 \rightarrow 0, \quad\quad  1 \rightarrow 1$}
+
+       \item Si el anterior es un { 1}:
+      {  $\quad\quad 0 \rightarrow 1, \quad\quad  1 \rightarrow 0$}
+
+     \end{itemize}
+\end{itemize}
+
+
+
+La m\'aquina de Mealy que realiza esta codificaci\'on es la siguiente:
+
+
+\psset{fillstyle=solid, fillcolor=lyellow, arrows=->, arcangle=30, labelsep=1pt}
+\pspicture(12,2.5)
+\rput(2,1){\circlenode{q0}{\blue $q_0$}}
+\rput(5,1){\circlenode{q1}{\blue $q_1$}}
+
+
+\psset{fillstyle=none}
+\ncarc{q0}{q1}\Aput{\small $1/1$}
+\ncarc{q1}{q0}\Bput{\small $0/1$}
+\SpecialCoor
+{\inicial{q0}}\loopautb{q0}{\small $0/0$}\loopaut{q1}{\small $1/0$}
+\NormalCoor
+\endpspicture
+
+
+
+
+si lee { 0101}, la salida correspondiente es { 0111}.
+
+
+
+
+
+   \end{slide}
+
+
+
+
+\begin{slide}{M\'aquina de Moore $\rightarrow$   M\'aquina de Mealy}
+
+
+  Una m\'aquina  de  Moore,  { $M$},  y  una  M\'aquina  de
+  Mealy,  \vm{M'},  se  dicen  {\blue {\bf equivalentes}} sii para todo { $u \in
+  A^*, \quad T_M(u) = bT_{M'}(u)$}    donde { $b$} es la salida
+  correspondiente al estado inicial de la m\'aquina de Moore { $M$}.
+
+\LINE
+
+
+\BF{\MidnightBlue{Teorema}}
+\Maroon{Dada una máquina de Moore { $M$} \Maroon{existe una máquina de Mealy}
+ { $M'$} \Maroon{equivalente}.
+}
+\vspace{6mm}
+
+\BF{\MidnightBlue{Teorema}}
+\Maroon{Dada una máquina de Mealy { $M$}
+\Maroon{existe una máquina de Moore} { $M'$} \Maroon{equivalente}.
+}
+
+\end{slide}
+
+{
+\begin{slide}{Mealy $\longrightarrow$ Moore}
+
+Sea { $M = (Q,A,B,\delta,\lambda,q_0)$} una m\'aquina de Moore,
+
+La
+m\'aquina de Mealy equivalente ser\'a { $M' =  (Q,A,B,\delta,\lambda',q_0)$},
+donde
+
+
+
+\[ \lambda'(q,a) = \lambda(\delta(q,a)) \]
+\black
+
+\heading{Ejemplo}
+
+
+\psset{arrows=->,fillstyle=solid,fillcolor=lyellow,shortput=nab,labelsep=2pt}
+
+
+\[
+\begin{array}{ccccc}
+\ovalnode{q0}{q_0/{\red 1}} \hspace{1cm} & \ovalnode{q1}{q_1/{\red 0}} & \hspace{1.5cm} &
+\only<2->{\ovalnode[fillcolor=lgreen]{q02}{q_0}}\hspace{1.5cm}  & \only<2->{\ovalnode[fillcolor=lgreen]{q12}{q_1}}\\
+\end{array}
+\]
+\psset{fillstyle=none}
+\scriptsize
+ \ncarc[arcangle=25]{q0}{q1}\Aput{1}
+ \ncarc[arcangle=25]{q1}{q0}\Aput{0}
+ \only<2->{{\ncarc[arcangle=25]{q02}{q12}\Aput{1/{\red 0}}}}
+ \only<2->{{ \ncarc[arcangle=25]{q12}{q02}\Aput{0/{\red 1}  } }}
+
+\SpecialCoor
+\inicial{q0}
+\loopaut{q0}{0}
+\loopaut{q1}{1}
+\only<2->{\inicial{q02}
+\loopaut{q02}{0/{\red 1}}\loopaut{q12}{1/{\red 0}}
+}
+\NormalCoor
+
+
+
+\end{slide}
+}
+ \begin{slide}{  M\'aquina de Mealy  $ \rightarrow$  M\'aquina de Moore}
+
+
+ Sea { $M = (Q,A,B,\delta,\lambda,q_0)$} una m\'aquina de Mealy.
+
+ La m\'aquina de Moore ser\'a: { $M = (Q',A,B,\delta',\lambda',q_0')$}
+ donde
+
+ \begin{itemize}
+
+
+    \item\mbox{} $Q' = Q\times B$
+    \item\mbox{}  $\delta'((q,b),a) = (\delta(q,a),\lambda(q,a))$
+    \item\mbox{}  $\lambda'(q,b) = b$
+    \item\mbox{}  $q_0' = (q_0,b)$, {\black donde} $b\in B$\black, cualquiera.
+
+
+    \end{itemize}
+
+
+
+
+\end{slide}
+
+{
+\begin{slide}{Ejemplo}
+
+
+\psset{fillstyle=solid, fillcolor=lgreen, arrows=->, arcangle=30, labelsep=1pt}
+\pspicture(12,3)
+\rput(2,2.5){\circlenode{q0}{\blue $q_0$}}
+\rput(5,2.5){\circlenode{q1}{\blue $q_1$}}
+\rput(5,0.5){\circlenode{q2}{\blue $q_2$}}
+
+\psset{fillstyle=none}
+\ncarc{q0}{q1}\Aput{\small $1/0$}
+\ncarc{q1}{q0}\Bput{\small $1/1$}
+\ncarc{q1}{q2}\Aput{\small $0/0$}
+\ncarc{q2}{q1}\Aput{\small $0/1$}
+\SpecialCoor
+{\inicial{q0}}\lowloop{q0}{\small $0/0$}\rigloop{q2}{\small $1/1$}
+\NormalCoor
+\endpspicture
+
+
+\psset{fillstyle=solid, framearc=0.2, fillcolor=lyellow, arrows=->, arcangle=30, labelsep=1pt}
+\pspicture(12,4.5)
+
+\only<2->{
+\rput(4,2.3){
+$
+\psmatrix[mnode=r,colsep=1.3cm,rowsep=0.9cm]
+\psframebox[framearc=0.3]{\blue \scriptsize \begin{array}{c}
+                               (q_0,0)\\\hline
+                      0
+                       \end{array}} &
+\psframebox[framearc=0.3]{\blue \scriptsize \begin{array}{c}
+                               (q_1,0)\\\hline
+                      0
+                       \end{array}} &
+\psframebox[framearc=0.3]{\blue \scriptsize \begin{array}{c}
+                               (q_2,0)\\\hline
+                      0
+                       \end{array}}\\
+\psframebox[framearc=0.3]{\blue \scriptsize \begin{array}{c}
+                               (q_0,1)\\\hline
+                      1
+                       \end{array}} &
+\psframebox[framearc=0.3]{\blue \scriptsize \begin{array}{c}
+                               (q_1,1)\\\hline
+                      1
+                       \end{array}} &
+\psframebox[framearc=0.3]{\blue \scriptsize \begin{array}{c}
+                               (q_2,1)\\\hline
+                      1
+                       \end{array}}\\
+\endpsmatrix
+$
+}}
+
+\only<4->{\ncline{1,1}{1,2}\Aput{\scriptsize $1$}}
+
+\only<5->{\ncline{1,2}{1,3}\Aput{\scriptsize $0$}
+\ncline{2,1}{2,2}\Bput{\scriptsize $1$}
+\ncline{2,2}{2,3}\Bput{\scriptsize $0$}
+\ncline{2,1}{1,1}\Aput{\scriptsize $0$}
+\ncline{1,3}{2,3}\Aput{\scriptsize $1$}
+\psset{fillstyle=none}
+\ncarc{1,2}{2,1}\Bput{\scriptsize $1$}
+\ncarc{2,1}{1,2}\Bput{\scriptsize $1$}
+\ncarc{1,3}{2,2}\Bput{\scriptsize $0$}
+\ncarc{2,2}{1,3}\Bput{\scriptsize $0$}
+}
+
+\psset{fillstyle=none}
+\SpecialCoor
+\only<2->{\inicial{1,1}}\only<3->{\loopaut{1,1}{\scriptsize $0$}}
+\only<5->{\rigloop{2,3}{\scriptsize $1$}}
+\NormalCoor
+\endpspicture
+
+
+
+\end{slide}
+}
+
+
+\end{document}
+
+
+
+
+\begin{slide}{Ejemplo Introductorio}
+
+Vamos a diseñar un autómata que reconozca el paso de un alumno por una
+asignatura, por ejemplo, Modelos de Computación I.
+
+El alfabeto de entrada contendrá los siguientes elementos:
+
+\begin{itemize}
+
+\item\mbox{} { $P$}: El alumno se presenta a un examen.
+\item\mbox{} {  $N$}: El alumno no se presenta a un examen.
+\item\mbox{} {  $A$}: El alumno aprueba un examen.
+\item\mbox{} {  $S$}: El alumno suspende un examen.
+
+
+
+\end{itemize}
+
+
+
+\end{slide}
+
+
+{
+\begin{slide}{Ejemplo Introductorio}
+
+
+\pspicture(0.3,0)(12,9)
+ \psset{arrows=->,labelsep=2pt,fillstyle=solid,fillcolor=lyellow}
+
+
+
+ \rput(1,7.5){\ovalnode{Inicio}{\small Inicio}}
+\only<2->{\rput(3.5,7.5){\ovalnode{ExaFeb}{\small Febr.}}
+ \rput(1,5){\ovalnode{NoFeb}{\small Dec2}}}
+\only<3->{\rput(3.5,6){\ovalnode[doubleline=true]{Apro1}{\small Fin1}}
+\rput(6,7.5){\ovalnode{SuFeb}{\small Dec1}}}
+\only<4->{\rput(8.5,8.5){\ovalnode{ExaSept}{\small Sept1.}}}
+\only<5->{\rput(11,8.5){\ovalnode[doubleline=true]{Apro2}{\small Fin2}}}
+\only<6->{\rput(11,5){\ovalnode{Sept2}{\small Sept2.}}
+\rput(8.5,3.3){\ovalnode{DecDic}{\small Dec3}}}
+\only<8->{\rput(6.5,1.3){\ovalnode{Dic}{\small Dic.}}}
+\only<9->{\rput(3.5,1.3){\ovalnode[doubleline=true]{Fin3}{\small Fin3}}}
+
+\psset{fillstyle=none}
+ \only<2->{\ncline{Inicio}{ExaFeb}\Aput{\scriptsize $P$}
+ \ncline{Inicio}{NoFeb}\Bput{\scriptsize $N$}}
+ \only<3->{\ncline{ExaFeb}{Apro1}\Aput{\scriptsize $A$}
+\ncline{ExaFeb}{SuFeb}\Aput{\scriptsize $S$}}
+\only<4->{\ncline{SuFeb}{ExaSept}\Aput{\scriptsize $P$}}
+ \only<6->{ \ncline{SuFeb}{DecDic}\Aput{\scriptsize $N$}}
+ \only<5->{\ncline{ExaSept}{Apro2}\Aput{\scriptsize $A$}
+\ncarc[arcangle=-25]{ExaSept}{Inicio}\Aput{\scriptsize $S$}}
+  \only<6->{\ncarc[arcangle=-35]{NoFeb}{DecDic}\Aput{\scriptsize $N$}
+\ncline{NoFeb}{Sept2}\Aput{\scriptsize $P$}}
+
+ \only<7->{\ncline{Sept2}{Apro2}\Aput{\scriptsize $A$}
+\ncline{Sept2}{DecDic}\Aput{\scriptsize $S$}}
+ \only<8->{\ncline{DecDic}{Dic}\Aput{\scriptsize $P$}}
+
+ \only<9->{\ncline{Dic}{Fin3}\Aput{\scriptsize $A$}}
+
+
+
+
+
+\SpecialCoor
+\inicial{Inicio}
+ \only<8->{\rput([angle=-90,nodesep=0.7]NoFeb){\scriptsize $N$}}
+ \only<9->{\rput([angle=-90,nodesep=1.8]NoFeb){\scriptsize $S$}}
+ \only<8->{\pscurve([angle=-150]DecDic)([angle=-150,nodesep=1.5]DecDic)([angle=-90,nodesep=1]NoFeb)([angle=180,nodesep=0.2]NoFeb)([angle=-135]Inicio)}
+ \only<9->{\pscurve([angle=135]Dic)([angle=-90,nodesep=1.5]NoFeb)([angle=180,nodesep=0.6]NoFeb)([angle=-155]Inicio)}
+\NormalCoor
+
+\endpspicture
+
+\end{slide}
+}
+\begin{frame}{Método alternativo: Eliminar estados}
+\small
+ \begin{itemize}
+  \item Para cada estado final $q\in F$ construir un autómata finito equivalente que tenga sólo el estado inicial y ese final y con transiciones
+  que vienen etiquetadas por expresiones regulares. A cada uno de esos autómatas se le asocia de forma sencilla una expresión regular:
+  la expresión regular que etiqueta la transición del estado inicial a $q$ y que se denotará
+  como $\mathbf{r_q}$.
+
+  \item Entonces la expresión
+  regular del autómata incial completo es:  $\sum_{q\in F} \mathbf{r_q}$ (la suma de todas las expresiones regulares que se obtienen para los distintos estados
+  finales).
+
+  \pause
+  \item Hay que tener en cuenta que si el estado inicial es final, habrá que construir un autómata equivalente
+  con un solo estado y $\mathbf{r_q}$ será 
+  la etiqueta de la transición que vaya de ese estado a él mismo.
+
+  \pause
+
+  \item Para construir un autómata equivalente con expresiones regulares en las transiciones y con sólo estado inicial y final 
+  se procede con
+  un proceso de eliminación de estados intermedios que comienza con el autómata de partida.
+ \end{itemize}
+
+
+
+
+\end{frame}
+
+
+\begin{frame}{Eliminación de estado intermedio}
+\small
+Para eliminar todo estado intermedio $q_k$, la etiqueta $\mathbf{r_{ij}}$ de cada transición de $q_i$ a $q_j$ se actualiza con
+
+\[ \mathbf{r_{ij}} \leftarrow \mathbf{r_{ij}} +  \mathbf{r_{ik}} \mathbf{r_{kk}}^* \mathbf{r_{kj}} \]
+
+\psset{labelsep=2pt}
+\psset{fillstyle=solid, fillcolor=lyellow}
+\begin{pspicture}(15,1)
+{
+\rput(1,0){\circlenode{A}{$q_i$}}    \rput(4,0){\circlenode{B}{$q_k$}}
+\ncarc[fillstyle=none]{->}{A}{B}\aput(0.35){ $\mathbf{r_{ik}}$}
+ }
+\SpecialCoor
+{
+
+\psset{fillstyle=none}
+\loopaut{B}{\small $\mathbf{r_{kk}}$}
+}
+{
+\psset{fillstyle=solid}
+
+}
+{
+ \rput(7,0){\circlenode{C}{$q_j$}}
+\ncarc[fillstyle=none]{->}{B}{C}\aput(0.75){ $\mathbf{r_{kj}}$}
+}
+
+\ncarc[fillstyle=none,arcangle=-30]{->}{A}{C}\aput(0.35){ $\mathbf{r_{ij}}$}
+
+\NormalCoor
+
+\rput(0,-2){
+{
+\rput(1,0){\circlenode{A}{$q_i$}}
+ }
+
+{
+ \rput(5,0){\circlenode{C}{$q_j$}}
+\ncarc[fillstyle=none]{->}{A}{C}\aput(0.5){ $\scriptsize \mathbf{r_{ij}} +  \mathbf{r_{ik}} \mathbf{r_{kk}}^* \mathbf{r_{kj}}$}
+
+}
+}
+
+\end{pspicture}
+\NormalCoor
+
+
+ \vspace{3cm}
+
+
+
+ Hay que recalcular todas las todas las transiciones posibles del nuevo autómata.
+  Si una transición no existe, entonces se supone que es vacía $\mathbf{\emptyset}$ y hay que tener en cuenta que $\mathbf{\emptyset^*}
+  = \mathbf{\epsilon}$
+\end{frame}
+
+\begin{frame}{Asociar expresión regular a autómata simplificado}
+
+
+\vspace*{-1cm}
+\begin{pspicture}(15,1)
+
+\psset{labelsep=2pt}
+\psset{fillstyle=solid, fillcolor=lyellow}
+\rput(1,0){\circlenode{A}{$q_i$}}
+ \rput(4,0){\circlenode[doubleline=true]{B}{$q_j$}}
+
+ \psset{fillstyle=none}
+
+ \ncarc[fillstyle=none,arcangle=30]{->}{A}{B}\aput(0.5){ $\mathbf{r_{ij}}$}
+
+ \ncarc[fillstyle=none,arcangle=30]{->}{B}{A}\aput(0.5){ $\mathbf{r_{ji}}$}
+
+\SpecialCoor
+\loopaut{A}{\small $\mathbf{r_{ii}}$}
+\inicial{A}
+
+ \loopaut{B}{\small $\mathbf{r_{jj}}$}
+\end{pspicture}
+
+
+ \vspace{1cm}
+
+ Se le asocia: $\mathbf{(r_{ii} + r_{ij}r_{jj}^*r_{ji})^*r_{ij}r_{jj}^*}$
+
+
+ \pause
+
+
+ \begin{pspicture}(15,1.8)
+
+\psset{labelsep=2pt}
+\psset{fillstyle=solid, fillcolor=lyellow}
+\rput(1,0){\circlenode[doubleline=true]{A}{$q_i$}}
+
+
+ \psset{fillstyle=none}
+
+
+
+\SpecialCoor
+\loopaut{A}{\small $\mathbf{r_{ii}}$}
+
+ \inicial{A}
+\end{pspicture}
+
+
+ \vspace{1cm}
+
+ Se le asocia: $\mathbf{r_{ii}^*} $
+
+
+
+\end{frame}
+
+
+\begin{frame}{Ejemplo}
+
+
+ \pspicture(15,2)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(2,1){\circlenode{q1}{\blue $q_1$}}
+\rput(4,1){\circlenode[doubleline=true]{q2}{\blue $q_2$}}
+\rput(6,1){\circlenode[doubleline=true]{q3}{\blue $q_3$}}
+
+
+\psset{fillstyle=none,arcangle=35}
+\ncline{->}{q1}{q2}\Aput{$0$}
+\ncline{->}{q2}{q3}\Aput{$1$}
+\ncarc{->}{q2}{q1}\Aput{$0$}
+\ncarc{->}{q3}{q2}\Aput{$0,1$}
+\ncarc{->}{q1}{q3}\Aput{$1$}
+
+
+\SpecialCoor
+\inicial{q1}
+\NormalCoor
+
+\endpspicture
+
+\pause
+
+Obtenemos la expresión regular $\mathbf{r_2}$ para el estado final $q_2$ eliminando $q_3$
+
+
+ \pspicture(15,2)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(2,1){\circlenode{q1}{\blue $q_1$}}
+\rput(5,1){\circlenode[doubleline=true]{q2}{\blue $q_2$}}
+
+
+
+\psset{fillstyle=none,arcangle=35}
+\ncarc{->}{q1}{q2}\Aput{\small $0+1(0+1)$}
+\ncarc{->}{q2}{q1}\Aput{\small $0$}
+
+
+
+\SpecialCoor
+\inicial{q1}
+\loopaut{q2}{\small $1(0+1)$}
+\NormalCoor
+
+\endpspicture
+
+
+Expresión regular: $\mathbf{r_2 = (0+1(0+1))(1(0+1))^*0)^*(0+1(0+1))(1(0+1))^*}$
+
+
+
+\end{frame}
+
+\begin{frame}{Ejemplo}
+
+
+ \pspicture(15,2)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(2,1){\circlenode{q1}{\blue $q_1$}}
+\rput(4,1){\circlenode[doubleline=true]{q2}{\blue $q_2$}}
+\rput(6,1){\circlenode[doubleline=true]{q3}{\blue $q_3$}}
+
+
+\psset{fillstyle=none,arcangle=35}
+\ncline{->}{q1}{q2}\Aput{$0$}
+\ncline{->}{q2}{q3}\Aput{$1$}
+\ncarc{->}{q2}{q1}\Aput{$0$}
+\ncarc{->}{q3}{q2}\Aput{$0,1$}
+\ncarc{->}{q1}{q3}\Aput{$1$}
+
+
+\SpecialCoor
+\inicial{q1}
+\NormalCoor
+
+\endpspicture
+
+
+ Obtenemos la expresión regular $\mathbf{r_3}$ para el estado final $q_3$ eliminando $q_2$
+
+
+ \pspicture(15,2)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(2,1){\circlenode{q1}{\blue $q_1$}}
+\rput(5,1){\circlenode[doubleline=true]{q3}{\blue $q_3$}}
+
+
+
+\psset{fillstyle=none,arcangle=35}
+\ncarc{->}{q1}{q3}\Aput{\small $1+01$}
+\ncarc{->}{q3}{q1}\Aput{\small $(0+1)0$}
+
+
+
+\SpecialCoor
+\inicial{q1}
+\loopaut{q3}{\small $(0+1)1$}
+\loopaut{q1}{\small $00$}
+\NormalCoor
+
+\endpspicture
+
+
+Expresión regular: $\mathbf{r_3 = (00+(1+01)((0+1)1)^*(0+1)0)^*(1+01)((0+1)1)^*  }$
+
+ \pause
+
+ \alert{Expresión regular final}
+
+ $\mathbf{r_2+r_3} =\mathbf{(0+1(0+1))(1(0+1))^*0)^*(0+1(0+1))(1(0+1))^* + }$
+
+ \hspace{11mm} $\mathbf{(00+(1+01)((0+1)1)^*(0+1)0)^*(1+01)((0+1)1)^* }
+ $
+\end{frame}
+
+
+\begin{frame}{El método de eliminación con autómatas no deterministas}
+\vspace*{-5mm}
+ \small
+ \begin{itemize}
+  \item El método de eliminación que hemos visto vale con autómatas no deterministas y con transiciones nulas. No hace falta pasar el autómata a determinista.
+  \item En vez de hacer un proceso de eliminación para cada estado final, se puede diseñar uno equivalente con un solo estado final y así
+  aplicar la eliminación de estados intermedios solo para ese estado:
+  \begin{itemize}
+  \item Se añade un estado nuevo estado que es el único final
+  \item Los antiguos estados finales dejan de serlo y se unen con transiciones nulas con el nuevo estado final.
+
+ \end{itemize}
+ \end{itemize}
+
+ \pspicture(15,2)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(2,1){\circlenode{q1}{\blue $q_1$}}
+\only<1>{\rput(4,1){\circlenode[doubleline=true]{q2}{\blue $q_2$}}
+\rput(6,1){\circlenode[doubleline=true]{q3}{\blue $q_3$}}
+}
+
+\only<2>{\rput(4,1){\circlenode{q2}{\blue $q_2$}}
+\rput(6,1){\circlenode{q3}{\blue $q_3$}}
+}
+
+\only<2>{\rput(4,-0.6){\circlenode[doubleline=true]{q4}{\blue $q_4$}}
+\rput(6,1){\circlenode{q3}{\blue $q_3$}}
+}
+
+\psset{fillstyle=none,arcangle=35}
+\ncline{->}{q1}{q2}\Aput{$0$}
+\ncline{->}{q2}{q3}\Aput{$1$}
+\ncarc{->}{q2}{q1}\Aput{$0$}
+\ncarc{->}{q3}{q2}\Aput{$0,1$}
+\ncarc{->}{q1}{q3}\Aput{$1$}
+
+\only<2>{\ncline{->}{q2}{q4}\Aput{$\epsilon$}
+\ncline{->}{q3}{q4}\Aput{$\epsilon$}}
+
+
+\SpecialCoor
+\inicial{q1}
+\NormalCoor
+
+\endpspicture
+
+
+
+
+\end{frame}
+
+\begin{frame}{Lema de Arden}
+
+
+\begin{block}{Ecuaciones con expressiones regulares}
+
+
+
+\end{block}
+Arden's rule states that the set A*?B is the smallest language that is a solution for X in the linear equation X = A?X ? B where X, A, B are sets of strings. Moreover, if the set A does not contain the empty word, then this solution is unique.
+
+
+
+
+
+\end{frame}

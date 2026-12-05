@@ -1,0 +1,517 @@
+% !LW recipe = pstricks
+
+\documentclass[dvips]{beamer}
+
+%\documentclass[ps,slideColor,carmelo,accumulate]{prosper}
+
+\mode<presentation>
+{
+  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Warsaw}
+
+
+ \usecolortheme{crane}
+
+% \usecolortheme{seahorse}
+
+  \usefonttheme[onlysmall]{structurebold}
+}
+
+
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+
+
+
+
+\setbeamercolor{math text}{fg=green!50!black}
+\setbeamercolor{normal text in math text}{parent=math text}
+
+\usepackage{pstricks,pst-node,pst-text,pst-3d,pst-tree}
+%\usepackage{amsmath}
+\usepackage{mathptm}
+\usepackage{epsfig}
+\usepackage{fancybox}
+\usepackage{epic,eepic}
+
+\usepackage{pifont}
+% \usepackage[usenames]{color}
+% \usepackage{multicol}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{colordvi}
+
+ \usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+% comandos
+
+\newcommand{\tp}{\textbf{T}$^\prime$}
+
+
+
+\newcommand{\BF}[1]{{\bf #1:}\hspace{1em}\ignorespaces}
+\newcommand{\SP}{\par\bigskip\noindent}
+\newcommand{\LINE}{\noindent\rule[0.0in]{3.7in}{0.5pt}\vspace{0.1cm}}
+
+\input{macros.sty}
+
+\newcommand{\heading}[1]{
+  \begin{center}
+    \large
+    \shadowbox{#1}
+  \end{center}
+  \vspace{1ex minus 1ex} }
+
+
+\newenvironment{slide}[1]{\begin{frame}{#1}}
+{\end{frame}}
+
+
+
+\title{{Modelos de Computaci\'on}}
+
+
+\author{{Seraf\'{\i}n Moral}\\
+smc@decsai.ugr.es\\
+ Departamento de Ciencias de la Computaci\'on\\
+ Despacho 4.4}
+
+\date{Septiembre, 2026}
+
+
+
+
+\begin{document}
+
+
+\frame{\titlepage}
+
+
+
+
+
+
+\begin{slide}{Horarios}
+
+\begin{itemize}
+
+\item {\blue Doble Grado Matemáticas - Informática}
+
+\begin{itemize}  
+\item \alert{Teoría:} Viernes, 17:30-19:30 (Aula 0.2) \textbf{Nuria Rodríguez Barroso} rbnuria@ugr.es
+
+\item \alert{Prácticas:}  
+
+\begin{itemize}
+\item Grupo 1: Miércoles 15:30-17:30 (Aula 1.4) Prof. \textbf{Serafín Moral Callejón} smc@decsai.ugr.es
+\item Grupo 2: Viernes 15:30-17:30 (Aula 1.4) \textbf{Juan José Herrera Aranda} juanjoha@ugr.es
+\end{itemize} 
+
+
+\end{itemize}
+
+
+
+\item {\blue Doble Grado Informática - Administración Dirección Empresas}
+
+\begin{itemize}  
+\item \alert{Teoría:} Miércoles, 11:30-13:30 (Aula 1.8) Prof. \textbf{Serafín Moral Callejón} smc@decsai.ugr.es
+
+\item \alert{Prácticas:}
+Prof. \textbf{Nicolás Segura Kunsagi} nkunsagi@ugr.es
+
+\begin{itemize}
+    \item  Miércoles, 9:30-11:30 (Aula 1.8)
+\end{itemize}
+
+\end{itemize}
+
+\end{itemize}
+
+\end{slide}
+
+
+
+\begin{frame}{Tutorías}
+
+\begin{itemize}
+    \item \alert{Serafin Moral}{
+{\bf \mbox{  }  Despacho 4 - Planta 4ª, Ciencias de la Computación}
+\begin{itemize}
+\item Lunes 11-13
+\item {Martes: 11-13}
+\item Jueves: 11-13
+\end{itemize}
+}
+
+  
+\end{itemize} 
+
+
+\end{frame}
+
+
+  
+
+
+\begin{slide}{Informática Teórica: Dos Asignaturas}
+
+
+\begin{itemize}
+
+\item \mbox{} \hspace{-1mm}
+  {\bf \red Modelos de Computaci\'on}
+
+     Primer Cuatrimestre - Obligatoria - Tercer  Curso (3+3)
+    
+    (Autómatas, Lenguajes Formales, Computabilidad)
+
+\item\mbox{} \hspace{-1mm}
+   {\bf \red Modelos Avanzados de Computación}
+
+    Segundo Cuatrimestre - Especialidad Computación y Sistemas Inteligentes - Tercer Curso (3+3)
+
+     (Computatibilidad, Complejidad Algorítmica)
+
+\end{itemize}
+\end{slide}
+
+
+
+{
+\begin{slide}{Modelos de Computaci\'on}
+
+\BF{\RoyalBlue{Objetivo b\'asico}}
+
+Las estructuras matem\'aticas b\'asicas para la computaci\'on con
+s\'{\i}mbolos y palabras. Límites a la computación.
+
+{
+ \LINE}
+
+{ Veremos {\blue Gram\'aticas} y {\blue Aut\'omatas}.
+}
+
+{
+ \LINE}
+
+{ Son esenciales en muchas tareas, sobre todo en la compilaci\'on.
+}
+
+\end{slide}
+}
+
+
+\begin{slide}{Bibliograf\'ia BibTex}
+
+
+
+\noindent
+@inproceedings\{\Peach{kipe83},\\
+title = \{\Peach{A Computational Model for Causal and\\
+Diagnostic\\
+Reasoning in Inference Systems}\},\\
+booktitle = \{\Peach{Proceedings of the 8th IJCAI Conference (IJCAI' 83)}\},\\
+author = \{\Peach{J. Kim and J. Pearl}\},\\
+year = \{\Peach{1983}\},\\
+address = \{\Peach{Karlsruje}\},
+pages = \{\Peach{190--203}\}\}\\
+
+\end{slide}
+
+
+\begin{slide}{Bibliografía BibTex}
+
+\noindent
+@article\{\Peach{pe86},\\
+author   =\\
+\{\Peach{J. Pearl}\},\\
+title=\{\Peach{Fusion, Propagation and Structuring in Belief Networks}\},\\
+journal = \{\Peach{Artificial Intelligence}\},\\
+year = \Peach{1986},\\
+volume = \Peach{29},\\
+pages = \{\Peach{241--288}\}\\
+\}
+
+\end{slide}
+
+
+
+
+
+\begin{slide}{Temario}
+
+
+
+\begin{itemize}
+\item[\Peach{Tema 1}]\mbox{}\RoyalBlue{{\bf  Introducción a la Computación}}\\
+{\small Conceptos Elementales\\
+      Modelos de Cálculo\\
+      La noción de Gramática Generativa\\
+      Operaciones con Lenguajes\\
+}
+\item[\Peach{Tema 2}]\mbox{}\RoyalBlue{{\bf   Autómatas Finitos y Expresiones Regulares}}\\
+{\small Autómatas Finitos Deterministas\\
+         Autómatas No-Deterministas\\
+        Expresiones Regulares\\
+        Gramáticas Regulares\\
+}
+\end{itemize}
+
+\end{slide}
+
+
+\begin{slide}{Temario}
+
+
+
+\begin{itemize}
+
+\item[\Peach{Tema 3}]\mbox{}\RoyalBlue{{\bf  Propiedades de los Conjuntos Regulares}}\\
+  {\small       Lema de Bombeo y Aplicaciones\\
+Algoritmos para Conjuntos Regulares\\
+  Minimización de Autómatas\\
+}
+
+
+\item[\Peach{Tema 4}] \mbox{}\RoyalBlue{{\bf Gramáticas Independientes del Contexto}}\\
+{\small Introducción\\
+        Arboles de Derivación. Ambigüedad\\
+      Simplificación de Gramáticas\\
+      Formas Normales\\}
+
+\end{itemize}
+\end{slide}
+
+
+\begin{slide}{Temario}
+
+
+
+\begin{itemize}
+
+\item[\Peach{Tema 5}]\mbox{}\RoyalBlue{{\bf  Autómatas con Pila}}\\
+{\small Definiciones\\
+      Autómatas con Pila y Lenguajes Libres del Contexto\\
+  Autómatas con Pila Deterministas\\
+}
+
+\item[\Peach{Tema 6}]\mbox{}\RoyalBlue{{\bf  Propiedades de los Lenguajes Independientes del Contexto}}\\
+{\small
+          Lema de Bombeo\\
+     Propiedades de Clausura\\
+     Algoritmos\\
+      }
+      
+      \item[\Peach{Tema 7}]\mbox{}\RoyalBlue{{\bf Máquinas de Turing}}\\
+{\small
+         Introducción\\
+     Lenguajes Recursivos y Recursivamente Enumerables\\
+     El Problema de la Parada para Máquinas de Turing\\
+      }
+
+\end{itemize}
+
+
+\end{slide}
+
+\begin{slide}{Prácticas}
+
+\begin{itemize}
+    \item\mbox{}\RoyalBlue{Relaciones de problemas} (defensa en clase y pruebas)
+
+    \item\RoyalBlue{Cuadernillos de trabajo} Implementaciones de algoritmos y cuadernillos para su utilización.
+
+
+
+
+    \item\mbox{}\RoyalBlue{Trabajos}:
+     \begin{itemize}
+      \item Práctica de Lex (construcción de programas en C a partir de expresiones regulares)
+      \item Realización de programas en Python para implementar algoritmos en clase
+      
+     \end{itemize}
+
+
+
+   
+
+
+\end{itemize}
+
+\end{slide}
+
+\begin{slide}{Material Docente}
+
+Podéis encontrarlo en la plataforma del Departamento de Ciencias de la Computación e Inteligencia Artificial. 
+
+
+\begin{itemize}
+
+
+\item\mbox{}\RoyalBlue{{\em Presentaciones.-}} {\small Se ajustan al contenido de la asignatura.
+Se actualizarán a lo largo del curso.}
+
+\item\mbox{}\RoyalBlue{{\em Relaciones de Problemas.-}}
+{\small Incluyen todas las preguntas de examen de los último años.
+}
+
+\item\mbox{}\RoyalBlue{{\em Preguntas Tipo Test.-}}
+{\small Preguntas de verdadero - falso para repasar la teoría.
+}
+
+
+\item\mbox{}\RoyalBlue{{\em Exámenes de otros años.-}}
+
+\item\mbox{}\RoyalBlue{{\em Vídeos de clases y de temas concretos.-}}
+
+
+\item\mbox{}\RoyalBlue{{\em Implementaciones.-}}\url{https://github.com/seramoral/Computational-Models}
+
+\end{itemize}
+
+\end{slide}
+
+
+
+\begin{slide}{BIBLIOGRAFÍA}
+
+
+
+
+\begin{itemize}
+
+      \item\mbox{}\RoyalBlue{M. Alfonseca, J. Sancho. M. Martínez,}
+      \Peach{Teoría de Autómatas y Lenguajes Formales.} Publicaciones R.A.E.C., Textos Cátedra (1997).
+      \item\mbox{}\RoyalBlue{J.G. Brookshear,}
+      \Peach{Teoría de la Computación. Lenguajes formales, autómatas y complejidad.} Addison Wesley Iberoamericana
+      (1993).
+  \item\mbox{}\RoyalBlue{J. Carrol, D. Long,}
+  \Peach{Theory of Finite Automata with an Introduction to Formal Languages.} Prentice Hall (1989)
+ 
+  
+ \item\mbox{}\RoyalBlue{D.I. Cohen}
+  \Peach{Introduction to Computer Theory.} John Wiley, Nueva York (1991)
+
+  
+  \item\mbox{}\RoyalBlue{M. Harrison,} \Peach{Introduction to Formal Language Theory.} Addison-Wesley (1978) 
+
+ \item\mbox{}\RoyalBlue{ J.E. Hopcroft, J.D. Ullman,}
+   \Peach{Introduction to Automata Theory, Languages and Computation. Addison-Wesley (1979)}
+  \end{itemize}
+
+\end{slide}
+
+\begin{slide}{Bibliografía (Cont.)}
+\begin{itemize}
+  
+  \item\mbox{}\RoyalBlue{ J.E. Hopcroft, R. Motwani, J.D. Ullman,}
+  \Peach{Introducci\'on a la Teor\'{\i}a de Aut\'omatas, Lenguajes y Programaci\'on,} 3ª Ed. Addison
+  Wesley (2002) {{\red \em (referencia básica)}}
+\psline[linecolor=red,linewidth=2pt]{->}(-10.1,0.3)(-9.5,1.1)
+
+    \item\mbox{}\RoyalBlue{    D. Kelley,}
+    \Peach{Teoría de Autómatas y Lenguajes Formales.} Prentice Hall, Madrid (1995)
+ \item\mbox{}\RoyalBlue{J. MacCormick,} \Peach{What Can Be Computed. A Practical Guide to the Theory of Computation.} Princeton University Press (2018)
+  \item\mbox{}\RoyalBlue{      G.E. Revesz,}
+  \Peach{Introduction to Formal Languages.} Dover Publications, Nueva York (1991)
+  
+  
+  \item\mbox{}\RoyalBlue{M. Sipser,} \Peach{Introduction to the Theory of Computation.} Course Technology (2006) 
+
+          \end{itemize}
+
+
+
+\end{slide}
+
+
+
+\begin{slide}{MÉTODO DE EVALUACIÓN}
+
+\begin{itemize}
+      \item\mbox{}\RoyalBlue{Examen Final} de la Asignatura (50\%)
+\begin{itemize}
+
+\item Preguntas cortas
+\item Problemas
+
+\end{itemize}
+      \item\mbox{}\RoyalBlue{Prácticas}  (50\%)
+
+\begin{itemize}
+      \item\mbox{}\RoyalBlue{Trabajos Personales, participación en clase y/o Exposición} (20\%)
+      
+     
+      
+      \item\mbox{}\RoyalBlue{Pruebas de problemas:} (30\%) 
+      
+      
+ \end{itemize}
+     
+            \item Puede haber hasta un punto adicional por participación en clase.
+  
+ 
+             \item \alert{Hay que tener un mínimo de 3.50 (sobre 10) en cada parte para poder hacer media}.
+
+\end{itemize}
+
+
+
+\end{slide}
+
+\begin{frame}{Normas para los trabajos}
+
+\begin{itemize}
+\item Se puede colaborar pero hay que respetar los siguientes puntos:
+
+\begin{itemize}
+\item Hay que intentar primero hacer los ejercicios por uno mismo.
+\item Hay que escribir las soluciones por uno mismo. Por supuesto, copiar directamente no está permitido.
+\item Si uno recibe ayuda relevante de algún compañero o fuente, tiene que citar la ayuda recibida.
+
+\end{itemize}
+
+
+\end{itemize}
+
+
+\end{frame}
+
+
+\begin{frame}{Demostraciones Matemáticas}
+\begin{itemize}
+\item En esta asignatura veremos demostraciones.
+\item Usualmente una demostración se puede contar en tres niveles:
+\begin{enumerate}
+\item Una frase o dos indicando el método de demostración empleado (por ejemplo, se va a realizar por reducción al absurdo).
+\item Una descripción de las ideas principales en las que se basa la demostración.
+\item La demostración completa paso a paso.
+
+
+\end{enumerate}
+
+\item En esta asignatura, nos centraremos principalmente en los dos primeros niveles. Con entrenamiento matemático el tercer
+nivel es una cuestión de {\em oficio}: es un buen ejercicio para vosotros el pensar en desarrollar la demostración en detalle a partir de lo contado en los dos primeros niveles.
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Preguntas}
+ 
+ \Large Si teneis dudas, comentarios o preguntas... ahora es el momento
+ 
+\end{frame}
+
+
+
+\end{document}
+

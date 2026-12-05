@@ -1,0 +1,2161 @@
+% !LW recipe = pstricks
+ \documentclass[dvips]{beamer}
+%  \documentclass[dvips,handout]{beamer}
+% \usepackage{ucs}
+% \usepackage[utf8x]{inputenc}
+
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+
+\mode<presentation> {
+  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Warsaw}
+
+% \usecolortheme{seahorse}
+
+  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+
+
+\setbeamercolor{math text}{fg=green!50!black}
+\setbeamercolor{normal text in math text}{parent=math text}
+
+\usepackage{colordvi}
+
+% \documentclass[ps,ic-bn,accumulate]{prosper}
+
+\usepackage{pstricks,pst-node,pst-text,pst-3d,pst-tree}
+%\usepackage{amsmath}
+\usepackage{mathptm}
+
+\usepackage{pifont}
+
+\usepackage{epsfig}
+\usepackage{fancybox}
+\usepackage{epic,eepic}
+
+\usepackage{pifont}
+% \usepackage[usenames]{color}
+\usepackage{multicol}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{colordvi}
+
+ \usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+% comandos
+
+\newcommand{\p}{^\prime}
+\newcommand{\tp}{\textbf{T}$^\prime$}
+
+
+\newcommand{\loopaut}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[bl]([angle=60,nodesep=10pt]#1){#2}}
+
+
+
+\newcommand{\loopautb}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[br]([angle=120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\lowloop}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tl]([angle=-60,nodesep=10pt]#1){#2}}
+
+\newcommand{\lowloopb}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tr]([angle=-120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\rigloop}[2]{
+\pscurve{->}([angle=30]#1)([angle=15,nodesep=15pt]#1)([angle=0,nodesep=18pt]#1)([angle=-15,nodesep=15pt]#1)([angle=-30]#1)
+\rput[tl]([angle=0,nodesep=20pt]#1){#2}}
+
+\newcommand{\pasabatras}[4]{
+\pscurve{->}([angle=225]#1)([angle=270,nodesep=15pt]#2)([angle=-45]#3)
+\rput[bl]([angle=270,nodesep=13pt]#2){#4}}
+
+\newcommand{\inicial}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=180,nodesep=5pt]#1)([angle=180]#1)}
+
+
+\newcommand{\iniciald}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=0,nodesep=5pt]#1)([angle=0]#1)}
+
+\newrgbcolor{lyellow}{1 1 0.7}\newrgbcolor{lgreen}{0.75 1 0.75}
+\newrgbcolor{verde}{0.1 0.5 0.0}
+\newrgbcolor{rojos}{0.7 0.2 0.2}
+\newrgbcolor{gris}{0.6 0.6 0.6}
+\newrgbcolor{naranja}{1.0 0.6 0.6}
+
+
+\newrgbcolor{grisclaro}{0.6 0.6 0.6}
+
+
+\newcommand{\pasaaltras}[4]{
+\pscurve{->}([angle=135]#1)([angle=90,nodesep=20pt]#2)([angle=45]#3)
+\rput[bl]([angle=90,nodesep=22pt]#2){#4}}
+
+
+\newcommand{\BF}[1]{{\bf  #1:}\hspace{1em}\ignorespaces}
+\newcommand{\SP}{\par\bigskip\noindent}
+\newcommand{\LINE}{\noindent\rule[0.0in]{3.7in}{0.5pt}\vspace{0.1cm}}
+
+
+\newrgbcolor{lred}{1 0.7 0.7}
+\newcommand{\heading}[1]{
+  \begin{center}
+    \large
+    \shadowbox{{\RoyalBlue{#1}}}
+  \end{center}
+  \vspace{1ex minus 1ex} }
+
+
+        % actually see the overlays.
+
+
+
+\input{macros.sty}
+
+
+\newenvironment{slide}[1]{\begin{frame}{#1}}{\end{frame}}
+
+\title{Tema 6: Propiedades de los Lenguajes Independientes del Contexto}
+\author{Seraf\'{\i}n Moral}
+
+
+\institute{Universidad de Granada}
+
+\date{Noviembre, 2025}
+
+
+\usepackage{macrostalf}
+
+
+% comandos
+
+\newrgbcolor{verde}{0.0 0.5 0.0}\newrgbcolor{grisclaro}{.8 0.8 0.8}
+\newrgbcolor{lyellow}{1 1 0.7}\newrgbcolor{lgreen}{0.75 1 0.75}
+\newrgbcolor{celeste}{0.2 0.2 0.6}
+
+
+
+
+
+
+
+
+% From formac.tex
+\def\bsk{\bigskip}
+\def\msk{\medskip}
+\def\ssk{\smallskip}
+\def\pagebreak{\vfill\eject}
+\def\leftdisplay#1$${\leftline{\hskip 36pt$\displaystyle{#1}$}$}
+
+% created 18/5/90
+\newcount\commenton
+\def\comment#1 \par{\ifnum\commenton=1
+    \medskip{\it [#1]}\medskip\fi}
+
+\def\myitem#1{\par\setbox1=\hbox{#1\enspace} \noindent
+\hangindent=\wd1 \hangafter=0 \llap{#1\enspace}\ignorespaces}
+
+
+
+% In the following, \medskip replaces \ssubsectionskip (bsk)
+\def\result#1\par{\medskip\leftline{\bf
+                  #1}\nobreak\noindent}
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+
+
+
+
+
+
+\begin{slide}{Contenido}
+\begin{itemize}
+
+\item Lema de bombeo
+
+\item Operaciones con lenguajes independientes del contexto
+
+\begin{itemize}
+    \item Cerradas: Unión, Concatenación, Clausura
+    \item No cerradas: Intersección, Complementario
+    \item Complementario de lenguajes independientes del contexto deterministas
+    \end{itemize}
+
+
+    \item Algoritmos para gramáticas independientes del contexto
+
+\begin{itemize}
+\item Algoritmos de pertenencia
+\begin{itemize}
+\item Algoritmo de Cocke, Younger, Kasami
+\item Algoritmo de Early
+
+
+\end{itemize}
+
+
+
+\end{itemize}
+
+\item Problemas indecidibles
+
+\end{itemize}
+
+\end{slide}
+
+\begin{slide}{LEMA DE BOMBEO}
+
+
+
+\begin{block}{Lema}
+Sea {\verde $L$} un lenguaje independiente del  contexto. Entonces, existe una constante
+{\verde $n$}, que depende solo de {\verde $L$}, tal que si {\verde $z \in L$} y
+{\verde $|z| \geq n$}, {\verde $z$} se puede escribir de la forma {\verde $ z = uvwxy$}
+verficando:
+\begin{enumerate}
+\item ${\verde |vx| \geq 1}$
+\item  ${\verde|vwx| \leq  n}$
+\item $ {\verde\forall i \geq 0, uv^iwx^iy \in L}$
+\end{enumerate}
+
+\end{block}
+
+
+
+
+\end{slide}
+
+
+\begin{frame}{Propiedad Previa}
+ \begin{block}{Propiedad}
+  Si en una gramática en forma normal de Chomsky, existe una palabra que es derivada a partir de una variable cualquiera con un árbol de derivación en el que todos los caminos desde la raíz a una hoja son de longitud menor o igual a $m$, entonces la palabra tiene de longitud menor
+  o igual a $2^{m-1}$, además en un camino de la raíz a la hoja de longitud $k$ aparecen $k$ variables.
+ \end{block}
+
+
+ 
+\begin{center}
+  \pstree[nodesep=2pt,levelsep=1.2cm]{\TR{\verde $S$}}
+   {
+    \pstree{\TR{\verde $A_1$}}
+       {
+        \pstree{\TR{\verde $B_1$}}
+          {
+           \TR{\blue $a$}
+          }
+         \pstree{\TR{\verde $B_2$}}
+          {
+             \TR{\blue $b$}
+          }
+       }
+        \pstree{\TR{\verde $A_2$}}
+       {
+        \pstree{\TR{\verde $B_3$}}
+          {
+           \TR{\blue $c$}
+          }
+         \pstree{\TR{\verde $B_4$}}
+          {
+             \TR{\blue $d$}
+          }
+       }
+  
+   }
+\end{center}
+ 
+ 
+\end{frame}
+
+
+{
+\begin{slide}{Demostraci\'on (idea)}
+\scriptsize
+Supongamos una gramática en forma normal de Chomsky que genera el lenguaje y $p$ su número de variables.
+Sea $n=2^{p}$. 
+Si $|u|\geq n$, sea el camino más largo de la raíz a las hojas,  entonces necesariamente  tiene longitud necesariamente, al menos,  $p+1$ (en otro caso, la palabra tendría una longitud menor o igual a $2^{p-1} <n$).
+
+\only<2->{En dicho camino   hay al menos $p+1$ variables.
+   Por lo tanto, se da una repetición de una variable.
+
+
+   \pspicture(10,6)
+
+\rput(5,3.2){
+ \pstree[nodesep=3pt,levelsep=1cm]{\TR{\verde $S$}}{
+ \TR[name=u1]{\verde $\ldots$}
+ \pstree{\TR{\verde $\ldots$}}{
+  \TR[name=u2]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+\TR[name=v1]{\verde $\ldots$}
+\pstree{\TR{\verde $\ldots$}}{
+\TR[name=v2]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+\TR[name=w1]{\verde $\ldots$}
+\TR[name=w2]{\verde $\ldots$}
+}
+\TR[name=x1]{\verde $\ldots$}
+}
+\TR[name=x2]{\verde $\ldots$}
+}
+\TR[name=y1]{\verde $\ldots$}
+ }
+ \TR[name=y2]{\verde $\ldots$}
+ }}
+ \only<3->{
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{u1}{u2}\Aput{\blue $u$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{v1}{v2}\Aput{\blue $v$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.3,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{w1}{w2}\Aput{\blue $w$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{x1}{x2}\Aput{\blue $x$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{y1}{y2}\Aput{\blue $y$}
+\rput(5,3.2){
+ \pstree[nodesep=3pt,levelsep=1cm]{\TR{\verde $S$}}{
+ \TR[name=u1]{\verde $\ldots$}
+ \pstree{\TR{\verde $\ldots$}}{
+  \TR[name=u2]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+\TR[name=v1]{\verde $\ldots$}
+\pstree{\TR{\verde $\ldots$}}{
+\TR[name=v2]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+\TR[name=w1]{\verde $\ldots$}
+\TR[name=w2]{\verde $\ldots$}
+}
+\TR[name=x1]{\verde $\ldots$}
+}
+\TR[name=x2]{\verde $\ldots$}
+}
+\TR[name=y1]{\verde $\ldots$}
+ }
+ \TR[name=y2]{\verde $\ldots$}
+ }}}
+   \endpspicture
+   }
+   
+\only<3->{ \rput(9.2,4.5){
+\begin{minipage}{4cm} \small \Peach{Esta
+es la partición que hace que se verifique el teorema.
+}
+\end{minipage}
+}}
+
+
+\only<4->{\rput(1.5,4.5){
+\begin{minipage}{4cm} \small {$|vx|\geq 1$ ya que no hay producciones nulas ni unitarias
+}
+\end{minipage}
+}}
+
+
+
+\only<5->{\rput(1.5,2.5){
+\begin{minipage}{4cm} \small {$|vwx|\leq n$ ya que la longitud del camino más largo que parte de la $A$ más cercana a la raíz es menor o igual a $p+1$
+}
+\end{minipage}
+}}
+
+
+
+\only<6->{ \rput(9.2,2.9){
+\begin{minipage}{4cm} \small {$uv^iwx^iy \in L$, ya que un subárbol con una $A$ se puede sustituir por cualquier otro árbol etiquetado con $A$
+}
+\end{minipage}
+}}
+
+   \end{slide}
+}
+
+\begin{frame}{Repetición}
+
+
+\hspace*{-4cm}
+   \pspicture(4,5)
+
+\rput(5,3.2){
+ \pstree[nodesep=3pt,levelsep=1cm]{\TR{\verde $S$}}{
+ \TR[name=u1]{\verde $\ldots$}
+ \pstree{\TR{\verde $\ldots$}}{
+  \TR[name=u2]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+\TR[name=v1]{\verde $\ldots$}
+\pstree{\TR{\verde $\ldots$}}{
+\TR[name=v2]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+\TR[name=w1]{\verde $\ldots$}
+\TR[name=w2]{\verde $\ldots$}
+}
+
+
+
+\TR[name=x1]{\verde $\ldots$}
+}
+\TR[name=x2]{\verde $\ldots$}
+}
+\TR[name=y1]{\verde $\ldots$}
+ }
+ \TR[name=y2]{\verde $\ldots$}
+ }}
+ {
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{u1}{u2}\Aput{\blue $u$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{v1}{v2}\Aput{\blue $v$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.3,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{w1}{w2}\Aput{\blue $w$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{x1}{x2}\Aput{\blue $x$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{y1}{y2}\Aput{\blue $y$}
+\rput(5,3.2){
+ \pstree[nodesep=3pt,levelsep=1cm]{\TR{\verde $S$}}{
+ \TR[name=u1]{\verde $\ldots$}
+ \pstree{\TR{\verde $\ldots$}}{
+  \TR[name=u2]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+\TR[name=v1]{\verde $\ldots$}
+\pstree{\TR{\verde $\ldots$}}{
+\TR[name=v2]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+
+
+
+\TR[name=w1]{\verde $\ldots$}
+\TR[name=w2]{\verde $\ldots$}
+}
+\TR[name=x1]{\verde $\ldots$}
+}
+\TR[name=x2]{\verde $\ldots$}
+}
+\TR[name=y1]{\verde $\ldots$}
+ }
+ \TR[name=y2]{\verde $\ldots$}
+ }}}
+   \endpspicture
+ \only<2->{\pspicture(6,5)
+\rput(6,6){$i=2$}
+
+\rput(5,2.2){
+ \pstree[nodesep=3pt,levelsep=1cm]{\TR{\verde $S$}}{
+ \TR[name=u1]{\verde $\ldots$}
+ \pstree{\TR{\verde $\ldots$}}{
+  \TR[name=u2]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+\TR[name=v1]{\verde $\ldots$}
+\pstree{\TR{\verde $\ldots$}}{
+\TR[name=v2]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+\TR[name=v3]{\verde $\ldots$}
+\pstree{\TR{\verde $\ldots$}}{
+\TR[name=v4]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+\TR[name=w1]{\verde $\ldots$}
+\TR[name=w2]{\verde $\ldots$}
+}
+\TR[name=x3]{\verde $\ldots$}
+}
+\TR[name=x4]{\verde $\ldots$}
+}
+\TR[name=x1]{\verde $\ldots$}
+}
+\TR[name=x2]{\verde $\ldots$}
+}
+\TR[name=y1]{\verde $\ldots$}
+ }
+ \TR[name=y2]{\verde $\ldots$}
+ }}
+ 
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{u1}{u2}\Aput{\blue $u$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{v1}{v2}\Aput{\blue $v$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.3,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{w1}{w2}\Aput{\blue $w$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{x1}{x2}\Aput{\blue $x$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{y1}{y2}\Aput{\blue $y$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{v3}{v4}\Aput{\blue $v$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{x3}{x4}\Aput{\blue $x$}
+\rput(5,2.2){
+ \pstree[nodesep=3pt,levelsep=1cm]{\TR{\verde $S$}}{
+ \TR[name=u1]{\verde $\ldots$}
+ \pstree{\TR{\verde $\ldots$}}{
+  \TR[name=u2]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+\TR[name=v1]{\verde $\ldots$}
+\pstree{\TR{\verde $\ldots$}}{
+\TR[name=v2]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+\TR[name=v3]{\verde $\ldots$}
+\pstree{\TR{\verde $\ldots$}}{
+\TR[name=v4]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+\TR[name=w1]{\verde $\ldots$}
+\TR[name=w2]{\verde $\ldots$}
+}
+\TR[name=x3]{\verde $\ldots$}
+}
+\TR[name=x4]{\verde $\ldots$}
+}
+\TR[name=x1]{\verde $\ldots$}
+}
+\TR[name=x2]{\verde $\ldots$}
+}
+\TR[name=y1]{\verde $\ldots$}
+ }
+ \TR[name=y2]{\verde $\ldots$}
+ }}
+   \endpspicture
+   }
+   \hspace{-2cm}
+ \only<3>{ \pspicture(2,5)
+\rput(5,5.5){$i=0$}
+\rput(5,3.2){
+ \pstree[nodesep=3pt,levelsep=1cm]{\TR{\verde $S$}}{
+ \TR[name=u1]{\verde $\ldots$}
+ \pstree{\TR{\verde $\ldots$}}{
+  \TR[name=u2]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+\TR[name=w1]{\verde $\ldots$}
+\TR[name=w2]{\verde $\ldots$}
+}
+\TR[name=y1]{\verde $\ldots$}
+ }
+ \TR[name=y2]{\verde $\ldots$}
+ }}
+ {
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{u1}{u2}\Aput{\blue $u$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.3,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{w1}{w2}\Aput{\blue $w$}
+\ncarcbox[linearc=.3,boxsize=.3,linestyle=dashed,nodesep=0.4,linecolor=blue,fillcolor=lyellow,fillstyle=solid]{y1}{y2}\Aput{\blue $y$}
+\rput(5,3.2){
+ \pstree[nodesep=3pt,levelsep=1cm]{\TR{\verde $S$}}{
+ \TR[name=u1]{\verde $\ldots$}
+ \pstree{\TR{\verde $\ldots$}}{
+  \TR[name=u2]{\verde $\ldots$}
+\pstree{\TR{\verde $A$}}{
+\TR[name=w1]{\verde $\ldots$}
+\TR[name=w2]{\verde $\ldots$}
+}
+\TR[name=y1]{\verde $\ldots$}
+ }
+ \TR[name=y2]{\verde $\ldots$}
+ }}
+ 
+ }
+   \endpspicture
+}
+
+\end{frame}
+
+{
+\begin{slide}{Ejemplo}
+
+\begin{block}{Aplicación}
+ {\blue $L = \{a^ib^ic^i~|~i \geq 1\}$ no es independiente del  contexto.}
+\end{block}
+
+Sea {\verde $n$} cualquiera.
+
+ Consideremos la palabra \only<2->{{\verde $z = a^nb^nc^n \in L$}.}
+
+\only<2->{Supongamos que {\verde $z$} se puede descomponer de la forma {\verde $z =
+uvwxy$}, verificando las dos primeras condiciones  del lema de bombeo:
+ {\verde $|vx| \geq 1$} y  {\verde $|vwx| \leq  n$}.}
+
+\only<3->{No es posible para {\verde $vx$} tener s\'{\i}mbolos {\verde $a$} y {\verde $c$} al mismo
+tiempo y tiene alguno de los s\'{\i}mbolos {\verde $a, b, c$}.}
+
+\only<4->{\gray En {\verde $uv^2wx^2y$} se a\~nade de uno o dos de
+los s\'{\i}mbolos de la palabra, pero no de los tres. Por tanto
+ {\verde $uv^2wx^2y \not\in L$}.}
+
+ \only<4->{\BF{Conclusi\'on} {\verde $L$} \Peach{no es independiente del contexto.}}
+
+\end{slide}
+}
+
+
+
+\begin{slide}{Contraejemplo}
+
+
+
+\verde \[ L = \{a^ib^jc^kd^l| (i=0) \vee (j=k=l) \} \]
+
+\black
+No es independiente del contexto y verifica la condici\'on del lema de bombeo.
+
+\end{slide}
+
+{
+\begin{slide}{Operaciones con Lenguajes Ind. del Cont.}
+
+
+\only<2->{${\verde L_1=L(G_1), L_2=L(G_2), \quad G_1=(V_1,T,P_1,S_1),
+ G_2=(V_2,T,P_2,S_2)}$}
+
+Los lenguajes independientes del contexto son cerrados para las operaciones:
+\begin{itemize}
+\item \mbox{}\hspace{-1mm}\blue Uni\'{o}n \black
+
+
+\only<2->{{\verde $G$} para {\verde $L_1 \cup L_2$} \\
+{\verde $S\rightarrow S_1, \quad S\rightarrow S_2$} y producciones de las dos
+gram\'aticas.}
+
+\item \mbox{}\hspace{-1mm}\blue Concatenaci\'{o}n \black
+
+
+\only<3->{{\verde $G$} para {\verde $L_1L_2$}\\
+{\verde $S\rightarrow S_1S_2$} y producciones de las dos
+gram\'aticas.}
+
+\item \mbox{}\hspace{-1mm}\blue  Clausura \black
+
+
+\only<4->{{\verde $G$} para {\verde $L_1^*$}:
+{\verde $\quad S\rightarrow S_1S, \quad S \rightarrow \epsilon$} y producciones
+{\verde $G_1$}.}
+
+
+
+\end{itemize}
+
+\end{slide}
+}
+
+
+\begin{slide}{Intersecci\'on}
+\begin{block}{Intersección de Lenguajes Independientes del Contexto}
+{La clase de los lenguajes independientes del contexto no es cerrada para la intersecci\'{o}n}.
+\end{block}
+
+ {\verde $L = \{a^ib^ic^i|i\geq 1\}$} {\red no} es independiente del  contexto.
+
+{\verde $L_1 = \{a^ib^ic^j|i\geq 1\mbox{ y } j \geq 1\}$ \\
+ $L_2 = \{a^ib^jc^j|i\geq 1\mbox{ y } j \geq 1\}$} {\red si} lo son.
+
+\vspace{0.3cm}
+ El primero de ellos es generado por la gram\'{a}tica:
+
+ {\verde $S \rightarrow AB,~~~ A \rightarrow aAb|ab,~~~ B \rightarrow cB|c$}
+
+y el segundo, por la gram\'{a}tica:
+
+{\verde $S \rightarrow CD,~~~ C \rightarrow aC|a,~~~ D \rightarrow bDc|bc$}
+
+\vspace{0.7cm}
+{\red Tenemos que {\verde $L=L_1\cap L_2$}}
+
+\end{slide}
+
+
+\begin{slide}{Complementario}
+
+\begin{block}{Complementario de un Lenguaje Independiente del Contexto}
+{La clase de lenguajes independientes del contexto no es cerrada para
+el complementario.}
+\end{block}
+
+{\gray Si fuese para el complementario, como ya es cerrada para la
+uni\'on ser\'{\i}a tambi\'en para la intersecci\'on.
+}
+\end{slide}
+
+
+\begin{frame}{Complementario  L. Independiente del Contexto Determ.}
+ 
+ \begin{block}{Complementario de un Lenguaje IC Determinista}
+  Si $L$ es un lenguaje independiente del contexto determinista sobre el alfabeto $A$, entonces
+  su complementario $\overline{L} = A^*\setminus L$ es independiente del contexto determinista
+  
+ \end{block}
+ \small
+
+ La demostración no es simple por la presencia de transiciones nulas. Se basa en considerar un APD que acepte $L$ por estados finales completo (se puedan leer las palabras completas).
+
+ 
+El problema fundamental es que después de leer la palabra de entrada completa, el autómata tiene que pasar por todas las transiciones nulas posibles y si nunca ha pasado por un estado final, entonces acepta.
+
+\end{frame}
+
+\begin{frame}{Demostración}
+\small
+
+Para ello hace tres copias de cada estado $q$: $(q,0),(q,1),(q,2)$ con el siguiente significado:
+\begin{itemize}
+\item $(q,0)$: está en $q$, no ha pasado por ningún estado final desde el último símbolo leído y con el contenido actual de la pila, pueden quedar transiciones nulas por hacer.
+
+\item $(q,1)$: está en $q$ y si ha pasado por algún estado final desde el último símbolo leído.
+\item $(q,2)$: está en $q$, no ha pasado por ningún estado final desde el último símbolo leído y con el contenido actual de la pila, no quedan transiciones nulas por hacer.
+
+\end{itemize}
+ 
+ Los finales van a ser $(q,2)$ donde $q\in Q$. El estado inicial es $(q_0,0)$ si $q_0 \not\in F$ y $(q_0,1)$ en caso contrario.
+ 
+ \end{frame}
+
+
+\begin{frame}{Complementario  L. Ind. del Contexto Determ. (Cont.)}
+\small
+Las transiciones son como sigue:
+
+\begin{itemize}
+\item Si $\delta(q,\epsilon,X) = {(p,\alpha)}$ entonces añadimos al autómata nuevo:
+\begin{itemize}
+\item $((p,1),\alpha) \in \delta'((q,1),\epsilon,X)$ 
+\item $((p,1),\alpha) \in \delta'((q,0),\epsilon,X)$  si $p\in F$
+
+\item $((p,0),\alpha) \in \delta'((q,0),\epsilon,X)$  si  $p\not\in F$.
+\end{itemize}
+ 
+ \item Si $\delta(q,\epsilon,X) = \emptyset$ 
+ 
+ 
+ \begin{itemize}
+     \item  $((q,2),X) \in \delta((q,0),\epsilon,X)$ para indicar que si la palabra termina aquí aceptamos (no hemos pasado por un estado final desde el último símbolo leído).
+ \end{itemize}
+\item  Si $(p,\alpha) \in \delta(q,a,X)$ donde $a\in A$, añadimos al autómata 
+\begin{itemize}
+
+\item $((p,0),\alpha) \in \delta'((q,j),a,X)$ donde $j=1,2$, si $p\not\in F$
+\item $((p,1),\alpha) \in \delta'((q,j),a,X)$ donde $j=1,2$, si $p\in F$
+
+ \end{itemize}
+\end{itemize} 
+ 
+ El autómata así construido acepta el lenguaje complementario y es determinista.
+ 
+ \vspace{1.5mm}
+ 
+ \alert{Nota:} Este resultado no implica que la intersección de lenguajes ic deterministas sea determinista, ya que la unión de deterministas no es siempre determinista.
+ 
+\end{frame}
+
+\begin{frame}{Intersección de un lenguaje independiente del contexto y un lenguaje regular}
+ 
+ \begin{block}{Resultado}
+  Si $L$ es un lenguaje independiente del contexto y $R$ es un lenguaje regular, entonces $L\cap R$ es independiente del contexto.
+  
+ \end{block}
+ 
+ \scriptsize
+ Supongamos un autómata con pila $M=(Q,A,B,\delta,q_0,Z_0,F)$ que acepta $L$ por el criterio de estados finales y un autómata finito determinista $M'=(Q',A,\delta',q_0',F')$.
+ 
+ Construimos el autómata con pila $M''=(Q'',A,B,\delta'',q''_0,Z_0,F'')$ de la siguiente forma:
+ 
+ \begin{itemize}
+  \item $Q'' = Q\times Q'$
+  \item $q''_0 = (q_0,q_0')$
+  \item $F'' = F\times F'$
+  \item $\delta''((p,q),a,X) = \{ ((r,s),\alpha) \,|\, (r,\alpha) \in \delta(p,a,X),\, s = \delta'(q,a)\}$, donde $a\in A$
+  
+   $\delta''((p,q),\epsilon,X) = \{ ((r,q),\alpha) \,|\, (r,\alpha) \in \delta(p,\epsilon,X)\}$
+  
+ \end{itemize}
+
+ Este autómata acepta $L\cap R$ y por tanto es independiente del contexto.
+
+ 
+\end{frame}
+
+\begin{frame}{Lenguaje no Determinista}
+ \begin{block}{Lenguaje $\White{L = \{a^ib^jc^k \,|\, i\neq j \vee j \neq k\}}$ es independiente del contexto pero  no es determinista}
+  Si fuese independiente del contexto determinista, entonces su complementario $\overline{L}$ sería independiente del contexto determinista.
+  
+  Sea $L_1$ el lenguaje asociado a la expresión regular $\mathbf{a^*b^*c^*}$. Entonces $L_2 = \overline{L} \cap L_1$ sería independiente 
+  del contexto.
+  
+  Pero $L_2 = \overline{L} \cap L_1 =   \{a^ib^ic^i \,|\, i\geq 0\}$ que sabemos que no es independiente del contexto.
+  
+  Luego si $L = \{a^ib^jc^k \,|\, i\neq j \vee j \neq k\}$ fuese independiente del contexto determinista, llegaríamos a una contradicción.
+  
+  
+ \end{block}
+
+ 
+\end{frame}
+
+
+\begin{slide}{Algoritmos}
+
+\begin{itemize}
+
+\item Ya vimos un algoritmo para determinar si el lenguaje generado por una
+gramática es \Blue{vacío}: {\gray En el algoritmo de eliminar símbolos y
+producciones inútiles, si en la primera parte {\verde $S$}  \gray resulta  inútil
+el lenguaje es vacío, y es distinto del vaci en caso contrario}.
+
+\item Un algoritmo para determinar si el lenguaje generado por una gramática independiente
+del contexto es \Blue{infinito} se puede basar en lo siguiente: \gray se eliminan símbolos y producciones
+inútiles y producciones nulas y unitarias; entonces se construye un grafo dirigido en el que los nodos
+son las variables y hay un arco de {\verde $A$} a
+{\verde $B$} si y solo si tenemos una producción {\verde $A\rightarrow {\alpha}B\beta$}.
+El lenguaje es infinito si y solo si este grafo tiene ciclos.
+
+
+\end{itemize}
+
+\end{slide}
+
+{
+\begin{slide}{Ejemplo: finito-infinito}
+
+Consideremos la gram\'{a}tica con producciones,
+{\verde  \[ S \rightarrow AB,\quad
+ A \rightarrow BC|a,\quad
+  B \rightarrow CC|b,\quad
+C \rightarrow a\]}
+
+\only<2->{El grafo asociado es:}
+
+\only<2->{
+\pspicture(10,3)
+\psset{fillstyle=solid,fillcolor=lgreen,arrows=->}
+\rput(4,2.5){\circlenode{S}{$S$}}
+\rput(6,2.5){\circlenode{A}{$A$}}
+\rput(4,1.2){\circlenode{B}{$B$}}
+\rput(6,1.2){\circlenode{C}{$C$}}
+\ncline{S}{A}
+\ncline{S}{B}
+\ncline{A}{B}
+\ncline{A}{C}
+\ncline{B}{C}
+\endpspicture
+}
+
+\only<2->{\Peach{El grafo no tiene ciclos y el lenguaje generado es finito.
+\gray De hecho sólo se pueden generar las siguientes palabras: \verde
+$\set{ab,aaa,bab,baaa,aaab,aaaaa}$}}
+
+\end{slide}
+}
+
+
+
+
+\begin{slide}{Ejemplo: finito-infinito}
+
+Si al ejemplo anterior le añadimos la producción: $C \rightarrow AB$, obtendríamos la
+gramática:
+{\verde  \[ S \rightarrow AB,\quad
+ A \rightarrow BC|a,\quad
+  B \rightarrow CC|b,\quad
+C \rightarrow a, \quad C \rightarrow AB\]}
+
+{El grafo asociado es:}
+
+
+\pspicture(10,3)
+\psset{fillstyle=solid,fillcolor=lgreen,arrows=->}
+\rput(4,2.5){\circlenode{S}{$S$}}
+\rput(6,2.5){\circlenode{A}{$A$}}
+\rput(4,1.2){\circlenode{B}{$B$}}
+\rput(6,1.2){\circlenode{C}{$C$}}
+\psset{fillstyle=none,arcangle=18}
+\ncline{S}{A}
+\ncline{S}{B}
+\ncline{A}{B}
+\ncarc{A}{C}
+\ncarc{B}{C}
+\ncarc{C}{A}
+\ncarc{C}{B}
+\endpspicture
+
+
+{\Peach{El grafo tiene ciclos y el lenguaje generado es infinito.}}
+
+\end{slide}
+
+
+
+
+\begin{slide}{Algoritmos de Pertenencia}
+
+
+Dada una
+gram\'{a}tica de tipo 2, {\verde $G = (V,T,P,S)$} y una palabra {\verde $u \in
+T^*$}, determinar si la palabra puede ser generada por la gram\'{a}tica.
+
+Ya hemos visto algoritmos anteriormente para gram\'aticas sin producciones
+nulas ni unitarias o para gram\'aticas en forma normal de Greibach.
+
+
+Eran algoritmos de b\'usqueda en el espacio de todas las posibles
+derivaciones.
+
+Aqu\'{\i} vamos a ver algoritmos m\'as sofisticados.
+
+\begin{itemize}
+\blue \item  \mbox{}\hspace{-1mm}\blue  { El algoritmo de Cocke-Younger-Kasami} \black para gram\'aticas en
+forma normal de Chomsky.\blue
+      \item  \mbox{}\hspace{-1mm}\blue {\blue El algoritmo de Early}\black \hspace{2mm} para gram\'aticas
+      cualesquiera.
+
+   \end{itemize}
+
+
+\end{slide}
+
+
+
+
+\begin{slide}{El Algoritmo de Cocke-Younger-Kasami}
+
+\begin{itemize}
+\item Complejidad {\verde $O(n^3)$}, donde {\verde $n$} es la longitud de la palabra {\verde $u$}.
+\item Para gram\'aticas en forma normal de Chomsky.
+\end{itemize}
+
+\begin{block}{Estrategia}
+Sea {\verde $u_{i,j}$} subcadena de {\verde $u$} que comienza en la posici\'on {\verde $i$} y tiene
+logitud {\verde $j$} ({\verde $j=1,\ldots,n, \quad i=1,\ldots,n-j+1$}).
+
+Se trata de calcular {\verde $V_{ij}$}: variables que generan   {\verde $u_{i,j}$}.
+\end{block}
+
+\end{slide}
+
+\begin{frame}{Algoritmo de Cocke-Younger-Kasami}
+
+\begin{itemize}
+   \item  \mbox{}\hspace{-1mm}{ \blue  Condici\'on b\'asica:} Si el $i$-\'esimo s\'{\i}mbolo de
+   {\verde $u$} es {\verde $a$} y tenemos la producci\'on {\verde $A\rightarrow
+   a$}, entonces {\verde $A\in V_{i1}$}.
+
+   \item  \mbox{}\hspace{-1mm} {\blue Condici\'on recursiva ({\verde $j>1$}\black):} Si {\verde $A \rightarrow BC$}
+   es una producci\'on y {\verde $B\in V_{ik}, \quad C\in V_{i+k,j-k}$}, entonces
+   {\verde $A\in V_{ij}$}
+
+\verde
+   \[ A \Rightarrow BC \Rightarrow u_{ik}u_{i+k,j-k} = u_{ij}\]
+   \end{itemize}
+
+\end{frame}
+
+\begin{slide}{Algoritmo}
+
+\begin{tabbing}
+\Red{1.} \= Para {\verde $i=1$} hasta {\verde $n$} \\
+\> \Red{2.} Calcular   \verde $V_{i1} =$\verde \= $\verde \{A~|~A \rightarrow a$ \verde es una
+producci{o}n\\
+\>\>\verde y el s{i}mbolo i-{e}simo de  $\verde{u} \mbox{ es }\verde{a}\}$ \\
+\Red{3.} Para {\verde $j=2$} hasta {\verde $n$} \\
+  \> \Red{4.} \= Para {\verde $i=1$} hasta {\verde $n-j+1$}\\
+\> \> \Red{5.} {\verde $V_{ij} = \emptyset$}\\
+\>\> \Red{6.} \= Para {\verde $k=1$} hasta {\verde $j-1$}\\
+\>\>\> {\verde $V_{ij} = V_{ij} \cup$} \verde \= {\verde $\{ A~|~A \rightarrow BC$ es una produccion,}\\
+\>\>\>\> {\verde $B \in V_{ik}$ y $C \in V_{i+k,j-k} \}$}\\
+\end{tabbing}
+
+{\gray \em Se calcula para todo $i,j (j \in \{1,\ldots,n\}, i \leq  n-j+1)$,
+el conjunto de variables $V_{ij}$ que generan $u_{ij}$}.
+
+\end{slide}
+
+
+
+
+
+
+\begin{slide}{Ejemplo}
+
+\vspace*{-3mm}
+{\verde $S \rightarrow AB|BC, \quad A \rightarrow BA|a, \quad
+ B \rightarrow CC|b, \quad C \rightarrow AB|a$}
+
+Comprobar la pertenencia de las palabras {\celeste $baaba, aaaaa$}
+
+
+
+
+
+\begin{center}
+
+   \Peach{{\bf Representaci\'on Gr\'afica}}
+   \end{center}
+
+
+\pspicture(6,7.5)
+
+
+ \psline(0,7)(6,7)
+ \psline(0,5.8)(6,5.8)
+  \psline(0,4.6)(4.8,4.6)
+   \psline(0,3.4)(3.6,3.4)
+      \psline(0,2.2)(2.4,2.2)
+     \psline(0,1)(1.2,1)
+\psline(0,7)(0,1)
+ \psline(1.2,7)(1.2,1)
+\psline(2.4,7)(2.4,2.2)
+\psline(3.6,7)(3.6,3.4)
+\psline(4.8,7)(4.8,4.6)
+\psline(6,7)(6,5.8)
+\celeste
+\rput(0.6,7.3){\verde $u_{11}$}\rput(1.8,7.3){\verde $u_{21}$}\rput(3,7.3){\verde $u_{31}$}
+\rput(4.2,7.3){\verde $u_{41}$}\rput(5.4,7.3){\verde $u_{51}$}
+\celeste
+\rput(0.6,6.4){$V_{11}$}\rput(1.8,6.4){$V_{21}$}\rput(3,6.4){$V_{31}$}
+\rput(4.2,6.4){$V_{41}$}\rput(5.4,6.4){$V_{51}$}
+\rput(0.6,5.2){$V_{12}$}\rput(1.8,5.2){$V_{22}$}\rput(3,5.2){$V_{32}$}
+\rput(4.2,5.2){$V_{42}$}
+\rput(0.6,4){$V_{13}$}\rput(1.8,4){$V_{23}$}\rput(3,4){$V_{33}$}
+\rput(0.6,2.8){$V_{14}$}\rput(1.8,2.8){$V_{24}$}
+\rput(0.6,1.6){$V_{15}$}
+\endpspicture
+
+
+\end{slide}
+
+
+\begin{slide}{Ejemplo. Cálculo segunda fila}
+
+\vspace*{-3mm}
+{\verde $S \rightarrow AB|BC, \quad A \rightarrow BA|a, \quad
+ B \rightarrow CC|b, \quad C \rightarrow AB|a$}
+
+Comprobar la pertenencia de las palabras {\celeste $baaba, aaaaa$}
+
+
+
+
+
+\begin{center}
+
+   \Peach{{\bf Representaci\'on Gr\'afica}}
+   \end{center}
+
+
+\pspicture(6,7.5)
+
+
+ \psline(0,7)(6,7)
+ \psline(0,5.8)(6,5.8)
+  \psline(0,4.6)(4.8,4.6)
+   \psline(0,3.4)(3.6,3.4)
+      \psline(0,2.2)(2.4,2.2)
+     \psline(0,1)(1.2,1)
+\psline(0,7)(0,1)
+ \psline(1.2,7)(1.2,1)
+\psline(2.4,7)(2.4,2.2)
+\psline(3.6,7)(3.6,3.4)
+\psline(4.8,7)(4.8,4.6)
+\psline(6,7)(6,5.8)
+\celeste
+\rput(0.6,7.3){\verde $u_{11}$}\rput(1.8,7.3){\verde $u_{21}$}\rput(3,7.3){\verde $u_{31}$}
+\rput(4.2,7.3){\verde $u_{41}$}\rput(5.4,7.3){\verde $u_{51}$}
+\celeste
+\rput(1.8,6.4){\rnode{n21}{$V_{21}$}}
+\rput(3,6.4){\rnode{n31}{$V_{21}$}}
+\rput(1.8,5.2){\red $V_{22}$}
+\ncline[linecolor=red,linewidth=1.5pt]{n21}{n31}
+\endpspicture
+
+
+
+
+\end{slide}
+
+
+\begin{slide}{Ejemplo. Cálculo tercera fila}
+
+\vspace*{-3mm}
+{\verde $S \rightarrow AB|BC, \quad A \rightarrow BA|a, \quad
+ B \rightarrow CC|b, \quad C \rightarrow AB|a$}
+
+Comprobar la pertenencia de las palabras {\celeste $baaba, aaaaa$}
+
+
+
+
+
+\begin{center}
+
+   \Peach{{\bf Representaci\'on Gr\'afica}}
+   \end{center}
+
+
+\pspicture(6,7.5)
+
+
+ \psline(0,7)(6,7)
+ \psline(0,5.8)(6,5.8)
+  \psline(0,4.6)(4.8,4.6)
+   \psline(0,3.4)(3.6,3.4)
+      \psline(0,2.2)(2.4,2.2)
+     \psline(0,1)(1.2,1)
+\psline(0,7)(0,1)
+ \psline(1.2,7)(1.2,1)
+\psline(2.4,7)(2.4,2.2)
+\psline(3.6,7)(3.6,3.4)
+\psline(4.8,7)(4.8,4.6)
+\psline(6,7)(6,5.8)
+\celeste
+\rput(0.6,7.3){\verde $u_{11}$}\rput(1.8,7.3){\verde $u_{21}$}\rput(3,7.3){\verde $u_{31}$}
+\rput(4.2,7.3){\verde $u_{41}$}\rput(5.4,7.3){\verde $u_{51}$}
+\celeste
+\rput(1.8,6.4){\rnode{n21}{$V_{21}$}}
+\rput(4.2,6.4){\rnode{n41}{$V_{41}$}}
+\rput(1.8,5.2){\rnode{n22}{$V_{22}$}}
+\rput(3,5.2){\rnode{n32}{$V_{32}$}}
+\rput(1.8,4){\red $V_{23}$}
+\ncline[linecolor=red,linewidth=1.5pt]{n21}{n32}
+\ncline[linecolor=red,linewidth=1.5pt]{n22}{n41}
+\endpspicture
+
+
+
+
+\end{slide}
+
+
+\begin{slide}{Ejemplo.  Fila Cuarta}
+
+\vspace*{-3mm}
+{\verde $S \rightarrow AB|BC, \quad A \rightarrow BA|a, \quad
+ B \rightarrow CC|b, \quad C \rightarrow AB|a$}
+
+Comprobar la pertenencia de las palabras {\celeste $baaba, aaaaa$}
+
+
+
+
+
+\begin{center}
+
+   \Peach{{\bf Representaci\'on Gr\'afica}}
+   \end{center}
+
+
+\pspicture(6,7.5)
+
+
+ \psline(0,7)(6,7)
+ \psline(0,5.8)(6,5.8)
+  \psline(0,4.6)(4.8,4.6)
+   \psline(0,3.4)(3.6,3.4)
+      \psline(0,2.2)(2.4,2.2)
+     \psline(0,1)(1.2,1)
+\psline(0,7)(0,1)
+ \psline(1.2,7)(1.2,1)
+\psline(2.4,7)(2.4,2.2)
+\psline(3.6,7)(3.6,3.4)
+\psline(4.8,7)(4.8,4.6)
+\psline(6,7)(6,5.8)
+\psframe[linewidth=1pt,linecolor=verde,fillcolor=lgreen,fillstyle=solid](1.2,7)(2.4,5.8)
+\psframe[linewidth=1pt,linecolor=verde,fillcolor=lgreen,fillstyle=solid](1.2,5.8)(2.4,4.6)
+\psframe[linewidth=1pt,linecolor=verde,fillcolor=lgreen,fillstyle=solid](1.2,4.6)(2.4,3.4)
+\psframe[linewidth=1pt,linecolor=black,fillcolor=lyellow,fillstyle=solid](1.2,3.4)(2.4,2.2)
+\psframe[linewidth=1pt,linecolor=verde,fillcolor=lgreen,fillstyle=solid](4.8,7)(6,5.8)
+\psframe[linewidth=1pt,linecolor=verde,fillcolor=lgreen,fillstyle=solid](3.6,5.8)(4.8,4.6)
+\psframe[linewidth=1pt,linecolor=verde,fillcolor=lgreen,fillstyle=solid](2.4,4.6)(3.6,3.4)
+\psline[linecolor=blue,linewidth=1.5pt]{->}(0.8,6.4)(0.8,4)
+\psline[linecolor=blue,linewidth=1.5pt]{->}(3.6,3.0)(6.6,6)
+\celeste
+\rput(0.6,7.3){\verde $u_{11}$}\rput(1.8,7.3){\verde $u_{21}$}\rput(3,7.3){\verde $u_{31}$}
+\rput(4.2,7.3){\verde $u_{41}$}\rput(5.4,7.3){\verde $u_{51}$}
+\celeste
+\rput(1.8,6.4){\rnode{n21}{$V_{21}$}}
+\rput(5.4,6.4){\rnode{n51}{$V_{51}$}}
+\rput(1.8,5.2){\rnode{n22}{$V_{22}$}}
+\rput(4.2,5.2){\rnode{n42}{$V_{42}$}}
+\rput(1.8,4){\rnode{n23}{$V_{23}$}}
+\rput(3,4){\rnode{n33}{$V_{33}$}}
+\rput(1.8,2.8){\red $V_{24}$}
+\ncline[linecolor=red,linewidth=1.5pt]{n21}{n33}
+\ncline[linecolor=red,linewidth=1.5pt]{n22}{n42}
+\ncline[linecolor=red,linewidth=1.5pt]{n23}{n51}
+\endpspicture
+
+
+
+
+\end{slide}
+
+{
+\begin{slide}{Ejemplo}
+
+
+{\verde $\rnode{r1}{S \rightarrow AB,} \quad \rnode{r2}{S \rightarrow BC,} \quad
+\rnode{r3}{A \rightarrow BA,} \quad \rnode{r4}{A \rightarrow a,}$
+
+$\rnode{r5}{B \rightarrow CC,} \quad \rnode{r6}{B\rightarrow b,} \quad
+\rnode{r7}{C \rightarrow AB,} \quad
+\rnode{r8}{C\rightarrow a}$}
+
+ \pspicture(10,8)
+
+ \only<2->{
+ \psline(0,7)(6,7)
+ \psline(0,5.8)(6,5.8)
+  \psline(0,4.6)(4.8,4.6)
+   \psline(0,3.4)(3.6,3.4)
+      \psline(0,2.2)(2.4,2.2)
+     \psline(0,1)(1.2,1)
+\psline(0,7)(0,1)
+ \psline(1.2,7)(1.2,1)
+\psline(2.4,7)(2.4,2.2)
+\psline(3.6,7)(3.6,3.4)
+\psline(4.8,7)(4.8,4.6)
+\psline(6,7)(6,5.8)
+\celeste
+\rput(0.6,7.3){b}\rput(1.8,7.3){a}\rput(3,7.3){a}
+\rput(4.2,7.3){b}\rput(5.4,7.3){a}
+}
+
+ \SpecialCoor
+\only<3|handout:0>{\psframe[linewidth=2pt,linecolor=red](0,7)(1.2,5.8)
+\psellipse[linewidth=2pt,linecolor=red](r6)(0.8,0.35)}
+
+ \only<3->{\rput(0.3,6.7){\celeste B}}
+
+ \only<4|handout:0>{\psframe[linewidth=2pt,linecolor=red](1.2,7)(2.4,5.8)
+\psellipse[linewidth=2pt,linecolor=red](r4)(0.8,0.35)
+\psellipse[linewidth=2pt,linecolor=red](r8)(0.8,0.35)}
+  \only<4->{\rput(1.5,6.7){\celeste A}\rput(2.1,6.7){\celeste C}}
+
+ \only<5|handout:0>{\psframe[linewidth=2pt,linecolor=red](2.4,7)(3.6,5.8)
+\psellipse[linewidth=2pt,linecolor=red](r4)(0.8,0.35)
+\psellipse[linewidth=2pt,linecolor=red](r8)(0.8,0.35)}
+
+  \only<5->{\rput(2.7,6.7){\celeste A}\rput(3.3,6.7){\celeste C}}
+
+  \only<6|handout:0>{\psframe[linewidth=2pt,linecolor=red](3.6,7)(4.8,5.8)
+\psellipse[linewidth=2pt,linecolor=red](r6)(0.8,0.35)}
+
+ \only<6->{\rput(3.9,6.7){\celeste B}}
+
+ \only<7|handout:0>{\psframe[linewidth=2pt,linecolor=red](4.8,7)(6,5.8)
+\psellipse[linewidth=2pt,linecolor=red](r4)(0.8,0.35)
+\psellipse[linewidth=2pt,linecolor=red](r8)(0.8,0.35)}
+  \only<7->{\rput(5.1,6.7){\celeste A}\rput(5.7,6.7){\celeste C}}
+
+   \only<8-10|handout:0>{{\psframe[linewidth=2pt,linecolor=red](0,5.8)(1.2,4.6)
+\psframe[linewidth=3pt,linecolor=verde](0,7)(1.2,5.8)
+\psframe[linewidth=3pt,linecolor=verde](1.2,7)(2.4,5.8)
+}}
+\only<9->{\rput(0.3,5.5){\celeste A}}
+ \only<9|handout:0>{\pscircle[linewidth=2pt,linecolor=red](1.5,6.7){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](0.3,6.7){0.3}
+ \psellipse[linewidth=2pt,linecolor=red](r3)(0.9,0.4)
+ }
+  \only<10->{\rput(0.9,5.5){\celeste S}}
+ \only<10|handout:0>{\pscircle[linewidth=2pt,linecolor=red](2.1,6.7){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](0.3,6.7){0.3}
+ \psellipse[linewidth=2pt,linecolor=red](r2)(0.9,0.4)
+ }
+   \only<11|handout:0>{
+   \psframe[linewidth=2pt,linecolor=red](1.2,5.8)(2.4,4.6)
+\psframe[linewidth=3pt,linecolor=verde](2.4,7)(3.6,5.8)
+\psframe[linewidth=3pt,linecolor=verde](1.2,7)(2.4,5.8)
+}
+
+    \only<11->{\rput(1.5,5.5){\celeste B}}
+ \only<11|handout:0>{\pscircle[linewidth=2pt,linecolor=red](2.1,6.7){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](3.3,6.7){0.3}
+ \psellipse[linewidth=2pt,linecolor=red](r5)(0.9,0.4)
+ }
+   \only<12|handout:0>{{
+   \psframe[linewidth=2pt,linecolor=red](2.4,5.8)(3.6,4.6)
+\psframe[linewidth=3pt,linecolor=verde](2.4,7)(3.6,5.8)
+\psframe[linewidth=3pt,linecolor=verde](3.6,7)(4.8,5.8)
+}}
+    \only<12->{\rput(2.7,5.5){\celeste S}\rput(3.3,5.5){\celeste C}}
+  \only<12|handout:0>{\pscircle[linewidth=2pt,linecolor=red](3.9,6.7){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](2.7,6.7){0.3}
+ \psellipse[linewidth=2pt,linecolor=red](r1)(0.9,0.4)
+  \psellipse[linewidth=2pt,linecolor=red](r7)(0.9,0.4)
+  }
+    \only<13-14|handout:0>{{
+   \psframe[linewidth=2pt,linecolor=red](3.6,5.8)(4.8,4.6)
+\psframe[linewidth=3pt,linecolor=verde](4.8,7)(6,5.8)
+\psframe[linewidth=3pt,linecolor=verde](3.6,7)(4.8,5.8)
+} }
+    \only<13->{\rput(3.9,5.5){\celeste A}}
+     \only<14->{\rput(4.5,5.5){\celeste S}}
+  \only<13|handout:0>{\pscircle[linewidth=2pt,linecolor=red](3.9,6.7){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](5.1,6.7){0.3}
+ \psellipse[linewidth=2pt,linecolor=red](r3)(0.9,0.4)
+  }
+   \only<14|handout:0>{\pscircle[linewidth=2pt,linecolor=red](3.9,6.7){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](5.7,6.7){0.3}
+ \psellipse[linewidth=2pt,linecolor=red](r2)(0.9,0.4)
+  }
+
+    \only<15-16|handout:0>{{
+   \psframe[linewidth=2pt,linecolor=red](0,4.6)(1.2,3.4)}}
+
+\only<15|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,7)(1.2,5.8)
+\psframe[linewidth=3pt,linecolor=verde](1.2,5.8)(2.4,4.6)
+}
+
+\only<16|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,5.8)(1.2,4.6)
+\psframe[linewidth=3pt,linecolor=verde](2.4,7)(3.6,5.8)
+}
+
+  \only<17->{\rput(0.3,4.3){\celeste $\emptyset$}
+  \rput(1.5,4.3){\celeste B}}
+
+    \only<17-18|handout:0>{{
+   \psframe[linewidth=2pt,linecolor=red](1.2,4.6)(2.4,3.4)}}
+
+  \only<17|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](1.2,7)(2.4,5.8)
+\psframe[linewidth=3pt,linecolor=verde](2.4,5.8)(3.6,4.6)
+ \psellipse[linewidth=2pt,linecolor=red](r5)(0.9,0.4)
+ \pscircle[linewidth=2pt,linecolor=red](2.1,6.7){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](3.3,5.5){0.3}
+}
+  \only<18|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](1.2,5.8)(2.4,4.6)
+\psframe[linewidth=3pt,linecolor=verde](3.6,7)(4.8,5.8)
+   }
+
+
+       \only<19-20|handout:0>{{
+   \psframe[linewidth=2pt,linecolor=red](2.4,4.6)(3.6,3.4)}}
+
+  \only<19|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](2.4,7)(3.6,5.8)
+\psframe[linewidth=3pt,linecolor=verde](3.6,5.8)(4.8,4.6)
+}
+  \only<20|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](2.4,5.8)(3.6,4.6)
+\psframe[linewidth=3pt,linecolor=verde](4.8,7)(6,5.8)
+ \psellipse[linewidth=2pt,linecolor=red](r5)(0.9,0.4)
+ \pscircle[linewidth=2pt,linecolor=red](5.7,6.7){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](3.3,5.5){0.3}
+   }
+
+    \only<20->{
+  \rput(2.7,4.3){\celeste B}}
+
+         \only<21-23|handout:0>{{
+   \psframe[linewidth=2pt,linecolor=red](0,3.4)(1.2,2.2)}}
+
+     \only<21|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,7)(1.2,5.8)
+\psframe[linewidth=3pt,linecolor=verde](1.2,4.6)(2.4,3.4)
+}
+
+    \only<22|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,5.8)(1.2,4.6)
+\psframe[linewidth=3pt,linecolor=verde](2.4,5.8)(3.6,4.6)
+}
+
+  \only<23|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,4.6)(1.2,3.4)
+\psframe[linewidth=3pt,linecolor=verde](3.6,7)(4.8,5.8)
+}
+ \only<24->{\rput(0.3,3.1){\celeste $\emptyset$}
+  }
+
+   \only<24-26|handout:0>{{
+   \psframe[linewidth=2pt,linecolor=red](1.2,3.4)(2.4,2.2)}}
+
+     \only<24|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](1.2,7)(2.4,5.8)
+\psframe[linewidth=3pt,linecolor=verde](2.4,4.6)(3.6,3.4)
+ \psellipse[linewidth=2pt,linecolor=red](r1)(0.9,0.4)
+ \psellipse[linewidth=2pt,linecolor=red](r7)(0.9,0.4)
+ \pscircle[linewidth=2pt,linecolor=red](1.5,6.7){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](2.7,4.3){0.3}
+}
+
+\only<24->{\rput(1.5,3.1){\celeste S}\rput(2.1,3.1){\celeste C}
+}
+
+    \only<25|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](1.2,5.8)(2.4,4.6)
+\psframe[linewidth=3pt,linecolor=verde](3.6,5.8)(4.8,4.6)
+ \psellipse[linewidth=2pt,linecolor=red](r3)(0.9,0.4)
+ \pscircle[linewidth=2pt,linecolor=red](1.5,5.5){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](3.9,5.5){0.3}
+}
+
+\only<25->{\rput(1.5,2.5){\celeste A}
+}
+
+  \only<26|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](1.2,4.6)(2.4,3.4)
+\psframe[linewidth=3pt,linecolor=verde](4.8,7)(6,5.8)
+ \psellipse[linewidth=2pt,linecolor=red](r3)(0.9,0.4)
+  \psellipse[linewidth=2pt,linecolor=red](r2)(0.9,0.4)
+   \pscircle[linewidth=2pt,linecolor=red](1.5,4.3){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](5.1,6.7){0.3}
+   \pscircle[linewidth=2pt,linecolor=red](5.7,6.7){0.3}
+ }
+
+  \only<27-30|handout:0>{{
+   \psframe[linewidth=2pt,linecolor=red](0,2.2)(1.2,1)}}
+
+
+     \only<27|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,7)(1.2,5.8)
+\psframe[linewidth=3pt,linecolor=verde](1.2,3.4)(2.4,2.2)
+ \psellipse[linewidth=2pt,linecolor=red](r3)(0.9,0.4)
+  \psellipse[linewidth=2pt,linecolor=red](r2)(0.9,0.4)
+ \pscircle[linewidth=2pt,linecolor=red](0.3,6.7){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](2.1,3.1){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](1.5,2.5){0.3}
+}
+
+  \only<27->{\rput(0.3,1.9){\celeste S}\rput(0.9,1.9){\celeste A}
+}
+
+
+     \only<28|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,5.8)(1.2,4.6)
+\psframe[linewidth=3pt,linecolor=verde](2.4,4.6)(3.6,3.4)
+ \psellipse[linewidth=2pt,linecolor=red](r1)(0.9,0.4)
+  \psellipse[linewidth=2pt,linecolor=red](r7)(0.9,0.4)
+ \pscircle[linewidth=2pt,linecolor=red](0.3,5.5){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](2.7,4.3){0.3}
+}
+
+  \only<28->{\rput(0.3,1.3){\celeste C}
+}
+
+  \only<29|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,4.6)(1.2,3.4)
+\psframe[linewidth=3pt,linecolor=verde](3.6,5.8)(4.8,4.6)}
+
+ \only<30|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,3.4)(1.2,2.2)
+\psframe[linewidth=3pt,linecolor=verde](4.8,7)(6,5.8)}
+
+
+
+\only<31->{\rput(6,3){\blue La palabra $baaba$ es generada}
+ \pscircle[linewidth=2pt,linecolor=blue](0.3,1.9){0.3}
+}
+
+ \NormalCoor
+ \endpspicture
+
+
+   \end{slide}
+}
+
+
+{
+\begin{slide}{Ejemplo}
+
+
+{\verde $\rnode{r1}{S \rightarrow AB,} \quad \rnode{r2}{S \rightarrow BC,} \quad
+\rnode{r3}{A \rightarrow BA,} \quad \rnode{r4}{A \rightarrow a,}$
+
+$\rnode{r5}{B \rightarrow CC,} \quad \rnode{r6}{B\rightarrow b,} \quad
+\rnode{r7}{C \rightarrow AB,} \quad
+\rnode{r8}{C\rightarrow a}$}
+
+ \pspicture(10,8)
+
+ \only<2->{
+ \psline(0,7)(6,7)
+ \psline(0,5.8)(6,5.8)
+  \psline(0,4.6)(4.8,4.6)
+   \psline(0,3.4)(3.6,3.4)
+      \psline(0,2.2)(2.4,2.2)
+     \psline(0,1)(1.2,1)
+ \psline(0,7)(0,1)
+ \psline(1.2,7)(1.2,1)
+\psline(2.4,7)(2.4,2.2)
+\psline(3.6,7)(3.6,3.4)
+\psline(4.8,7)(4.8,4.6)
+\psline(6,7)(6,5.8)
+\celeste
+\rput(0.6,7.3){a}\rput(1.8,7.3){a}\rput(3,7.3){a}
+\rput(4.2,7.3){a}\rput(5.4,7.3){a}
+}
+
+ \SpecialCoor
+\only<3|handout:0>{\psframe[linewidth=2pt,linecolor=red](0,7)(1.2,5.8)
+\psellipse[linewidth=2pt,linecolor=red](r4)(0.8,0.35)
+\psellipse[linewidth=2pt,linecolor=red](r8)(0.8,0.35)
+}
+
+ \only<3->{\rput(0.3,6.7){\celeste A}
+ \rput(0.9,6.7){\celeste C}
+ }
+
+ \only<4|handout:0>{\psframe[linewidth=2pt,linecolor=red](1.2,7)(2.4,5.8)
+\psellipse[linewidth=2pt,linecolor=red](r4)(0.8,0.35)
+\psellipse[linewidth=2pt,linecolor=red](r8)(0.8,0.35)}
+  \only<4->{\rput(1.5,6.7){\celeste A}\rput(2.1,6.7){\celeste C}}
+
+ \only<5|handout:0>{\psframe[linewidth=2pt,linecolor=red](2.4,7)(3.6,5.8)
+\psellipse[linewidth=2pt,linecolor=red](r4)(0.8,0.35)
+\psellipse[linewidth=2pt,linecolor=red](r8)(0.8,0.35)}
+
+  \only<5->{\rput(2.7,6.7){\celeste A}\rput(3.3,6.7){\celeste C}}
+
+  \only<6|handout:0>{\psframe[linewidth=2pt,linecolor=red](3.6,7)(4.8,5.8)
+\psellipse[linewidth=2pt,linecolor=red](r4)(0.8,0.35)
+ \psellipse[linewidth=2pt,linecolor=red](r8)(0.8,0.35)}
+
+ \only<6->{\rput(3.9,6.7){\celeste A}\rput(4.5,6.7){\celeste C} }
+
+ \only<7|handout:0>{\psframe[linewidth=2pt,linecolor=red](4.8,7)(6,5.8)
+\psellipse[linewidth=2pt,linecolor=red](r4)(0.8,0.35)
+\psellipse[linewidth=2pt,linecolor=red](r8)(0.8,0.35)}
+  \only<7->{\rput(5.1,6.7){\celeste A}\rput(5.7,6.7){\celeste C}}
+
+   \only<8|handout:0>{\psframe[linewidth=2pt,linecolor=red](0,5.8)(1.2,4.6)
+\psframe[linewidth=3pt,linecolor=verde](0,7)(1.2,5.8)
+\psframe[linewidth=3pt,linecolor=verde](1.2,7)(2.4,5.8)
+ \psellipse[linewidth=2pt,linecolor=red](r5)(0.9,0.4)
+  \pscircle[linewidth=2pt,linecolor=red](0.9,6.7){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](2.1,6.7){0.3}
+  }
+
+\only<8->{\rput(0.3,5.5){\celeste B}}
+
+   \only<9|handout:0>{\psframe[linewidth=2pt,linecolor=red](1.2,5.8)(2.4,4.6)
+\psframe[linewidth=3pt,linecolor=verde](1.2,7)(2.4,5.8)
+\psframe[linewidth=3pt,linecolor=verde](2.4,7)(3.6,5.8)
+ \psellipse[linewidth=2pt,linecolor=red](r5)(0.9,0.4)
+  \pscircle[linewidth=2pt,linecolor=red](2.1,6.7){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](3.3,6.7){0.3}
+  }
+
+\only<9->{\rput(1.5,5.5){\celeste B}}
+
+
+   \only<10|handout:0>{\psframe[linewidth=2pt,linecolor=red](2.4,5.8)(3.6,4.6)
+\psframe[linewidth=3pt,linecolor=verde](2.4,7)(3.6,5.8)
+\psframe[linewidth=3pt,linecolor=verde](3.6,7)(4.8,5.8)
+ \psellipse[linewidth=2pt,linecolor=red](r5)(0.9,0.4)
+  \pscircle[linewidth=2pt,linecolor=red](3.3,6.7){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](4.5,6.7){0.3}
+  }
+
+\only<10->{\rput(2.7,5.5){\celeste B}}
+
+
+   \only<11|handout:0>{\psframe[linewidth=2pt,linecolor=red](3.6,5.8)(4.8,4.6)
+\psframe[linewidth=3pt,linecolor=verde](3.6,7)(4.8,5.8)
+\psframe[linewidth=3pt,linecolor=verde](4.8,7)(6,5.8)
+ \psellipse[linewidth=2pt,linecolor=red](r5)(0.9,0.4)
+  \pscircle[linewidth=2pt,linecolor=red](4.5,6.7){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](5.7,6.7){0.3}
+  }
+
+\only<11->{\rput(3.9,5.5){\celeste B}}
+
+
+
+    \only<12-13|handout:0>{{
+   \psframe[linewidth=2pt,linecolor=red](0,4.6)(1.2,3.4)}}
+
+\only<12|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,7)(1.2,5.8)
+\psframe[linewidth=3pt,linecolor=verde](1.2,5.8)(2.4,4.6)
+ \psellipse[linewidth=2pt,linecolor=red](r1)(0.9,0.4)
+ \psellipse[linewidth=2pt,linecolor=red](r7)(0.9,0.4)
+  \pscircle[linewidth=2pt,linecolor=red](0.3,6.7){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](1.5,5.5){0.3}
+  }
+
+    \only<12->{\rput(0.3,4.3){\celeste S}
+  \rput(0.9,4.3){\celeste C}}
+
+\only<13|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,5.8)(1.2,4.6)
+\psframe[linewidth=3pt,linecolor=verde](2.4,7)(3.6,5.8)
+ \psellipse[linewidth=2pt,linecolor=red](r2)(0.9,0.4)
+ \psellipse[linewidth=2pt,linecolor=red](r3)(0.9,0.4)
+  \pscircle[linewidth=2pt,linecolor=red](0.3,5.5){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](2.7,6.7){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](3.3,6.7){0.3}
+  }
+
+     \only<13->{\rput(0.3,3.7){\celeste A} }
+
+      \only<14-15|handout:0>{{
+   \psframe[linewidth=2pt,linecolor=red](1.2,4.6)(2.4,3.4)}}
+
+\only<14|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](1.2,7)(2.4,5.8)
+\psframe[linewidth=3pt,linecolor=verde](2.4,5.8)(3.6,4.6)
+ \psellipse[linewidth=2pt,linecolor=red](r1)(0.9,0.4)
+ \psellipse[linewidth=2pt,linecolor=red](r7)(0.9,0.4)
+  \pscircle[linewidth=2pt,linecolor=red](1.5,6.7){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](2.7,5.5){0.3}
+  }
+
+    \only<14->{\rput(1.5,4.3){\celeste S}
+  \rput(2.1,4.3){\celeste C}}
+
+\only<15|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](1.2,5.8)(2.4,4.6)
+\psframe[linewidth=3pt,linecolor=verde](3.6,7)(4.8,5.8)
+ \psellipse[linewidth=2pt,linecolor=red](r2)(0.9,0.4)
+ \psellipse[linewidth=2pt,linecolor=red](r3)(0.9,0.4)
+  \pscircle[linewidth=2pt,linecolor=red](1.5,5.5){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](3.9,6.7){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](4.5,6.7){0.3}
+  }
+
+     \only<15->{\rput(1.5,3.7){\celeste A}
+  }
+
+
+       \only<16-17|handout:0>{{
+   \psframe[linewidth=2pt,linecolor=red](2.4,4.6)(3.6,3.4)}}
+
+\only<16|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](2.4,7)(3.6,5.8)
+\psframe[linewidth=3pt,linecolor=verde](3.6,5.8)(4.8,4.6)
+ \psellipse[linewidth=2pt,linecolor=red](r1)(0.9,0.4)
+ \psellipse[linewidth=2pt,linecolor=red](r7)(0.9,0.4)
+  \pscircle[linewidth=2pt,linecolor=red](2.7,6.7){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](3.9,5.5){0.3}
+  }
+
+    \only<16->{\rput(2.7,4.3){\celeste S}
+  \rput(3.3,4.3){\celeste C}}
+
+\only<17|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](2.4,5.8)(3.6,4.6)
+\psframe[linewidth=3pt,linecolor=verde](4.8,7)(6,5.8)
+ \psellipse[linewidth=2pt,linecolor=red](r2)(0.9,0.4)
+ \psellipse[linewidth=2pt,linecolor=red](r3)(0.9,0.4)
+  \pscircle[linewidth=2pt,linecolor=red](2.7,5.5){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](5.1,6.7){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](5.7,6.7){0.3}
+  }
+
+     \only<17->{\rput(2.7,3.7){\celeste A} }
+
+
+
+
+         \only<18-20|handout:0>{{
+   \psframe[linewidth=2pt,linecolor=red](0,3.4)(1.2,2.2)}}
+
+     \only<18|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,7)(1.2,5.8)
+\psframe[linewidth=3pt,linecolor=verde](1.2,4.6)(2.4,3.4)
+ \psellipse[linewidth=2pt,linecolor=red](r5)(0.9,0.4)
+  \pscircle[linewidth=2pt,linecolor=red](0.9,6.7){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](2.1,4.3){0.3}
+}
+
+   \only<18->{\rput(0.3,3.1){\celeste B}}
+
+    \only<19|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,5.8)(1.2,4.6)
+\psframe[linewidth=3pt,linecolor=verde](2.4,5.8)(3.6,4.6)
+}
+
+  \only<20|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,4.6)(1.2,3.4)
+\psframe[linewidth=3pt,linecolor=verde](3.6,7)(4.8,5.8)
+ \psellipse[linewidth=2pt,linecolor=red](r5)(0.9,0.4)
+  \pscircle[linewidth=2pt,linecolor=red](0.9,4.3){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](4.5,6.7){0.3}
+}
+
+
+         \only<21-23|handout:0>{{
+   \psframe[linewidth=2pt,linecolor=red](1.2,3.4)(2.4,2.2)}}
+
+     \only<21|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](1.2,7)(2.4,5.8)
+\psframe[linewidth=3pt,linecolor=verde](2.4,4.6)(3.6,3.4)
+ \psellipse[linewidth=2pt,linecolor=red](r5)(0.9,0.4)
+  \pscircle[linewidth=2pt,linecolor=red](2.1,6.7){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](3.3,4.3){0.3}
+}
+
+   \only<21->{\rput(1.5,3.1){\celeste B}}
+
+    \only<22|handout:0>{
+   \psframe[linewidth=3pt,linecolor=verde](1.2,5.8)(2.4,4.6)
+\psframe[linewidth=3pt,linecolor=verde](3.6,5.8)(4.8,4.6)
+}
+
+  \only<23|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](1.2,4.6)(2.4,3.4)
+\psframe[linewidth=3pt,linecolor=verde](4.8,7)(6,5.8)
+ \psellipse[linewidth=2pt,linecolor=red](r5)(0.9,0.4)
+  \pscircle[linewidth=2pt,linecolor=red](2.1,4.3){0.3}
+  \pscircle[linewidth=2pt,linecolor=red](5.7,6.7){0.3}
+}
+
+
+
+  \only<24-27|handout:0>{{
+   \psframe[linewidth=2pt,linecolor=red](0,2.2)(1.2,1)}}
+
+
+     \only<24|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,7)(1.2,5.8)
+\psframe[linewidth=3pt,linecolor=verde](1.2,3.4)(2.4,2.2)
+ \psellipse[linewidth=2pt,linecolor=red](r1)(0.9,0.4)
+  \psellipse[linewidth=2pt,linecolor=red](r7)(0.9,0.4)
+ \pscircle[linewidth=2pt,linecolor=red](0.3,6.7){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](1.5,3.1){0.3}
+}
+
+  \only<24->{\rput(0.3,1.9){\celeste S}\rput(0.9,1.9){\celeste C}
+}
+
+
+     \only<25|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,5.8)(1.2,4.6)
+\psframe[linewidth=3pt,linecolor=verde](2.4,4.6)(3.6,3.4)
+ \psellipse[linewidth=2pt,linecolor=red](r2)(0.9,0.4)
+  \psellipse[linewidth=2pt,linecolor=red](r3)(0.9,0.4)
+ \pscircle[linewidth=2pt,linecolor=red](0.3,5.5){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](3.3,4.3){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](2.7,3.7){0.3}
+ }
+
+  \only<25->{\rput(0.3,1.3){\celeste A}
+}
+
+  \only<26|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,4.6)(1.2,3.4)
+\psframe[linewidth=3pt,linecolor=verde](3.6,5.8)(4.8,4.6)
+ \psellipse[linewidth=2pt,linecolor=red](r1)(0.9,0.4)
+  \psellipse[linewidth=2pt,linecolor=red](r7)(0.9,0.4)
+   \pscircle[linewidth=2pt,linecolor=red](0.3,3.7){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](3.9,5.5){0.3}
+}
+
+ \only<27|handout:0>{
+\psframe[linewidth=3pt,linecolor=verde](0,3.4)(1.2,2.2)
+\psframe[linewidth=3pt,linecolor=verde](4.8,7)(6,5.8)
+ \psellipse[linewidth=2pt,linecolor=red](r2)(0.9,0.4)
+  \psellipse[linewidth=2pt,linecolor=red](r3)(0.9,0.4)
+   \pscircle[linewidth=2pt,linecolor=red](0.3,3.1){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](5.1,6.7){0.3}
+ \pscircle[linewidth=2pt,linecolor=red](5.7,6.7){0.3}
+}
+
+
+
+\only<28->{\rput(6,3){\blue La palabra $aaaaa$ es generada}
+ \pscircle[linewidth=2pt,linecolor=blue](0.3,1.9){0.3}
+}
+
+ \NormalCoor
+ \endpspicture
+
+
+   \end{slide}
+}
+
+
+
+\begin{slide}{El algoritmo de Early}
+
+\begin{block}{Propiedades}
+ Es un algoritmo para el problema de la pertenencia que se puede aplicar a toda gramática sin producciones nula ni unitarias.
+ Está basado en programación dinámica. Es $O(n^3)$ en general, pero $O(n^2)$ para gramáticas no ambiguas y lineal en muchas gramáticas
+ de uso común.
+\end{block}
+
+\end{slide}
+
+\begin{slide}{Algoritmo de Early}
+
+\begin{itemize}
+\item Queremos ver si $u$ es generada por la gramática $G$.
+
+\item Supondremos que {\verde $u[i..j]$} es la subcadena de {\verde $u$} que va de la
+posici\'on {\verde $i$} a la posici\'on {\verde $j$}.
+
+Si $u=a_1\ldots a_n$, entonces
+
+\[ u[i..j] = a_i\ldots a_j\]
+
+\item Si $i>j$, por ejemplo $u[i+1,i]$ entonces se supone que $u[i+1,i] = \epsilon$. 
+
+
+\end{itemize}
+\end{slide}
+
+\begin{slide}{Algoritmo de Early: Registros}
+\begin{itemize}
+\item El algoritmo producir\'a
+registros de la forma {\verde $(i,j,A,\alpha,\beta)$}, donde {\verde $i$} y
+{\verde $j$}
+son enteros y {\verde $A \rightarrow \alpha\beta$} es una producci\'on de la
+gram\'atica.
+
+\item Un registro indicar\'a un hecho y un
+objetivo. El hecho es que {\verde $u[i+1..j]$} es derivable a partir de
+{\verde $\alpha$} y el objetivo es encontrar todos los {\verde $k$} takes que
+{\verde $\beta$} deriva a {\verde $u[j+1..k]$}. Si encontramos uno de estos
+{\verde $k$} sabemos que {\verde $A$} deriva {\verde $u[i+1..k]$}.
+
+\pspicture(8,3.5)
+\rput(3.6,2){
+\pstree[nodesep=2pt,levelsep=1.1cm,treesep=2mm]{\TR{ ${\color{orange}  A}$}}
+{\pstree{\TR{\verde ${\color{blue} \alpha}$}}
+{
+\TR{$\scriptsize \color{blue} u[i+1..j]$}
+}
+
+{\pstree{\TR{\verde ${\red \beta}$}}
+{
+\TR{$\scriptsize \red u[j+1 \ldots$}
+}
+
+}
+
+
+
+}
+}
+\rput(2.2,0.4){\blue Hecho}
+\rput(4.6,0.4){\red Objetivo}
+\endpspicture
+
+\item Para cada {\verde $j$}, {\verde $REGISTROS[j]$} contendr\'a todos los registros
+existentes de la forma {\verde $(i,j,A,\alpha,\beta)$}.
+\end{itemize}
+
+\end{slide}
+
+
+
+
+
+
+\begin{slide}{Algoritmo}\small
+\begin{itemize}\blue
+\item[\Red{P1}] {\em \Blue{Inicializaci\'on.-}} \black Sea
+   \begin{itemize}
+      \verde
+      \item \mbox{}\hspace{-1mm}\verde $REGISTROS[0] = \set{(0,0,S,\epsilon,\beta) \st S
+      \rightarrow \beta \mbox{ es una producci\'on}}$
+
+      \item \mbox{}\hspace{-1mm}\verde$REGISTROS[j] = \emptyset$ para $j=1,\ldots,n$.
+
+      \item \mbox{}\hspace{-1mm}\verde $j=0$
+   \end{itemize}
+   \blue
+   \item[\Red{P2}] {\em  \Blue{Clausura.-}} \black Para cada registro
+   {\verde $(i,j,A,\alpha,B\gamma)$} en {\verde $REGISTROS[j]$} y cada
+   producci\'on {\verde $B \rightarrow \delta$}, crear el registro
+   {\verde $(j,j,B,\epsilon,\delta)$} e insertarlo en {\verde $REGISTROS[j]$}.
+   Repetir la operaci\'on recursivamente para los nuevos registros
+   insertados.
+
+   \blue
+   \item[\Red{P3}] {\em \Blue{Avance.-}} \black Para cada registro
+   {\verde $(i,j,A,\alpha,c\gamma)$} en {\verde $REGISTROS[j]$}, donde {\verde
+   $c$} es un s\'{\i}mbolo terminal que aparece en la posici\'on {\verde $j+1$}
+   de {\verde $u$}, crear {\verde $(i,j+1,A,\alpha c,\gamma)$}  e insertarlo en\\
+   {\verde $REGISTROS[j+1]$}.
+
+   Hacer {\verde $j = j+1$}.
+   \end{itemize}
+
+   \end{slide}
+
+   \begin{slide}{Algoritmo de Early (II)}
+      \begin{itemize}
+     \blue
+   \item[\Red{P4}] {\em \Blue{Terminaci\'on.-}}  \black Para cada registro {\verde $({\blue i},j,{\blue A},\alpha,\alert{\epsilon})$} (\alert{registro completo}) en {\verde $REGISTROS[j]$}, buscar los registros 
+   de la forma   {\verde $(h,{\blue i},B,\gamma , {\blue A} \delta)$} en  {\verde $REGISTROS[{\blue i}]$}
+  
+  y para cada uno de ellos 
+   crear el
+   nuevo registro {\verde $(h,j,B,\gamma A,\delta)$} e insertarlo en
+   {\verde $REGISTROS[j]$}.
+  
+  \hspace*{-1cm} 
+\[
+  \hspace*{-1cm} 
+\left. 
+\begin{array}{l}
+({\blue i},{\gray j},{\blue A}, \alpha,\alert{\epsilon}) \in REGISTROS[{\gray j}]\\
+({\color{orange} h},{\blue i},{\color{orange}  B},{\color{orange} \gamma} , {\blue A} {\color{orange} \delta}) \in  REGISTROS[{\blue i}]\\
+\end{array}
+\right\} 
+\Rightarrow ({\color{orange} h},{\gray j},{\color{orange} B},{\color{orange} \gamma} {\blue A},{\color{orange} \delta}) \in REGISTROS[{\gray j}]
+\]   
+   
+
+   \item[\Red{P5}] Si {\verde $j<n$} ir a \Red{P2}.
+
+   \item[\Red{P6}] Si en  {\verde $REGISTROS[n]$} hay un registro de la forma
+   {\verde $(0,n,S,\alpha,\epsilon)$}, entonces {\verde $u$} es generada. En caso
+   contrario no es generada.
+\end{itemize}
+
+\end{slide}
+
+\begin{frame}{Terminación}
+\[
+  \hspace*{-1cm} 
+\left. 
+\begin{array}{l}
+({\blue i},{\gray j},{\blue A}, \alpha,\alert{\epsilon}) \in REGISTROS[{\gray j}]\\
+({\color{orange} h},{\blue i},{\color{orange}  B},{\color{orange} \gamma} , {\blue A} {\color{orange} \delta}) \in  REGISTROS[{\blue i}]\\
+\end{array}
+\right\} 
+\only<2>{\Rightarrow ({\color{orange} h},{\gray j},{\color{orange} B},{\color{orange} \gamma} {\blue A},{\color{orange} \delta}) \in REGISTROS[{\gray j}]}
+\]   
+
+
+\pspicture(8,7)
+\rput(0.2,6.8){
+$({\blue i},{\gray j},{\blue A}, \alpha,\alert{\epsilon})$ 
+}
+
+\rput(0.2,5){
+\pstree[nodesep=2pt,levelsep=1.1cm]{\TR{\verde ${\blue A}$}}
+{\pstree{\TR{\verde $\alpha$}}
+{
+\TR{$u[i+1..j]$}
+}
+}
+}
+
+\rput(0.2,3.4){\verde Hecho}
+
+
+\rput(3.9,6.8){
+$({\color{orange} h},{\blue i},{\color{orange}  B},{\color{orange} \gamma} , {\blue A} {\color{orange} \delta}) $
+}
+
+\rput(3.6,5){
+\pstree[nodesep=2pt,levelsep=1.1cm,treesep=2mm]{\TR{ ${\color{orange}  B}$}}
+{\pstree{\TR{\verde ${\color{orange} \gamma}$}}
+{
+\TR{$\scriptsize u[h+1..i]$}
+}
+
+{\pstree{\TR{\verde ${\blue A}$}}
+{
+\TR{$\scriptsize \red u[i+1 \ldots$}
+}
+
+}
+
+{\pstree{\TR{\verde $ {\color{orange} \delta} $}}
+{
+\TR{$\scriptsize \red \ldots$}
+}
+
+}
+
+}
+}
+\rput(2.2,3.4){\verde Hecho}
+\rput(4.6,3.4){\red Objetivo}
+
+\only<2>{
+\rput(8.7,6.8){
+$({\color{orange} h},{\gray j},{\color{orange} B},{\color{orange} \gamma} {\blue A},{\color{orange} \delta}) $
+}
+
+\rput(8.7,5){
+\pstree[nodesep=2pt,levelsep=1.1cm,treesep=1mm]{\TR{ ${\color{orange}  B}$}}
+{\pstree{\TR{\verde ${\color{orange} \gamma}$}}
+{
+\TR{$ u[h+1..i]$}
+}
+
+{\pstree{\TR{\verde ${\blue A}$}}
+{
+\TR{$ u[i+1..j]$}
+}
+
+}
+
+{\pstree{\TR{\verde $ {\color{orange} \delta} $}}
+{
+\TR{$\red u[j+1\ldots $}
+}
+
+}
+
+}
+}
+\rput(7.8,3.4){\verde Hecho}
+\rput(7.8,2.9){\verde $u[h+1..j]$}
+\rput(10.4,3.4){\red Objetivo}
+}
+
+
+
+
+\endpspicture 
+
+\end{frame}
+
+{
+\begin{slide}{Ejemplo}\small
+\hspace*{-7mm}{\verde $\rnode{r1}{S \rightarrow AB,} \quad \rnode{r2}{S
+\rightarrow BC,} \quad \rnode{r3}{A \rightarrow BA,} \quad \rnode{r4}{A
+\rightarrow a,}\quad \rnode{r5}{B \rightarrow CC,} \quad
+\rnode{r6}{B\rightarrow b,} \quad  \rnode{r7}{C \rightarrow AB,} \quad
+\rnode{r8}{C\rightarrow a}$}
+
+\vspace*{4mm}
+ Palabra {\verde $baa$}.
+\vspace*{4mm}
+
+\only<2->{
+ ${\blue REGISTROS[0]:}  (0,0,S,\epsilon,AB), (0,0,S,\epsilon,BC),$}
+ \only<3->{$(0,0,A,\epsilon,BA),$ \\ $(0,0,A,\epsilon,a),$}
+  \only<4->{$(0,0,B,\epsilon,CC), (0,0,B,\epsilon,b),$}
+        \only<5->{$(0,0,C,\epsilon,AB), (0,0,C,\epsilon,a),$\\ }
+ \only<6->{${\blue REGISTROS[1]:}  (0,1,B,b,\epsilon),$}
+ \only<7->{$(0,1,S,B,C),(0,1,A,B,A),$}
+  \only<8->{$(1,1,C,\epsilon,AB),$ \\ $(1,1,C,\epsilon,a),$}
+   \only<8->{$(1,1,A,\epsilon,BA), (1,1,A,\epsilon,a),$}
+   \only<8->{$(1,1,B,\epsilon,CC), (1,1,B,\epsilon,b)$\\ }
+  \only<9->{
+ ${\blue REGISTROS[2]:}(1,2,C,a,\epsilon),(1,2,A,a,\epsilon),$}
+  \only<10->{$(0,2,S,BC,\epsilon),(0,2,A,BA,\epsilon), $\\ }
+    \only<10->{$(1,2,C,A,B), (1,2,B,C,C), (0,2,S,A,B),
+    (0,2,C,A,B),$}
+     \only<11->{$(2,2,B,\epsilon,CC),$ \\ }
+        \only<11->{$(2,2,B,\epsilon,b),
+    (2,2,C,\epsilon,AB),    (2,2,C,\epsilon,a),
+    (2,2,A,\epsilon,BA),    (2,2,A,\epsilon,a)$\\ }
+     \only<12->{
+ ${\blue REGISTROS[3]:} (2,3,C,a,\epsilon), (2,3,A,a,\epsilon),$}
+   \only<13->{$(1,3,B,CC,\epsilon),(2,3,B,C,C)$\\
+       $(2,3,C,A,B),(1,3,A,B,A)$}
+
+\only<14>{\red Como {\celeste $(0,3,S,\alpha,\epsilon)$} no est\'a en ${\celeste
+REGISTROS[3]}$, la palabra {\celeste $baa$} no es generada}
+
+  \pspicture(10,2)
+  \large
+  \SpecialCoor
+   \only<2|handout:0>{\psellipse[linewidth=2pt,linecolor=red](r1)(0.9,0.4)
+  \psellipse[linewidth=2pt,linecolor=red](r2)(0.9,0.4)
+  \rput(1,1){Inicializaci\'on}}
+     \only<3|handout:0>{\psellipse[linewidth=2pt,linecolor=red](r3)(0.9,0.4)
+  \psellipse[linewidth=2pt,linecolor=red](r4)(0.9,0.4)
+  \rput(1,1){Clausura}}
+
+    \only<4|handout:0>{\psellipse[linewidth=2pt,linecolor=red](r5)(0.9,0.4)
+  \psellipse[linewidth=2pt,linecolor=red](r6)(0.9,0.4)
+  \rput(1,1){Clausura}}
+    \only<5|handout:0>{\psellipse[linewidth=2pt,linecolor=red](r7)(0.9,0.4)
+  \psellipse[linewidth=2pt,linecolor=red](r8)(0.9,0.4)
+  \rput(1,1){Clausura}}
+   
+ \only<6|handout:0>{ \rput(1,1){Avance}}
+     \only<7|handout:0>{ \rput(1,1){Terminaci\'on}}
+        \only<8|handout:0>{ \rput(1,1){Clausura}}
+       \only<9|handout:0>{ \rput(1,1){Avance}}
+       \only<10|handout:0>{ \rput(1,1){Terminaci\'on}}
+  \only<11|handout:0>{ \rput(1,1){Clausura}}
+   \only<12|handout:0>{ \rput(1,1){Avance}}
+     \only<13|handout:0>{ \rput(1,1){Terminación}}
+\NormalCoor
+
+
+\endpspicture
+
+\end{slide}
+}
+
+{
+\begin{slide}{Ejemplo}\scriptsize
+\vspace{-5mm}
+{\verde $S \rightarrow T, \quad S \rightarrow S+T,\quad T \rightarrow F, \quad T \rightarrow T*F,
+\quad F \rightarrow a, \quad F \rightarrow b, \quad F \rightarrow (S)$}
+
+Palabra: {\verde $(a+b)*a$}
+
+\only<2->{
+ ${\blue REGISTROS[0]:}  (0,0,S,\epsilon,T), (0,0,S,\epsilon,S+T), $}
+\only<3->{$(0,0,T,\epsilon,F),
+ (0,0,T,\epsilon,T*F), $}
+\only<4->{$(0,0,F,\epsilon,a), (0,0,F,\epsilon,b), (0,0,F,\epsilon,(S))$\\}
+\only<5->{
+ ${\blue REGISTROS[1]:} (0,1,F,(,S)),$}
+\only<7->{$(1,1,S,\epsilon,T),
+(1,1,S,\epsilon,S+T), (1,1,T,\epsilon,F),$\\
+$(1,1,T,\epsilon,T*F), (1,1,F,\epsilon,a), (1,1,F,\epsilon,b), (1,1,F,\epsilon,(S)), $\\}
+\only<8->{
+ ${\blue REGISTROS[2]:} (1,2,F,a,\epsilon), $}
+\only<9->{$(1,2,T,F, \epsilon), (1,2,S,T,\epsilon),(1,2,T,T,*F),
+(0,2,F,(S,)),  (1,2,S,S,+T)$\\}
+\only<11->{
+ ${\blue REGISTROS[3]:} (1,3,S,S+,T),$}
+\only<13->{$(3,3,T,\epsilon,F),
+(3,3,T,\epsilon,T*F), (3,3,F,\epsilon,a), (3,3,F,\epsilon,b), (3,3,F,\epsilon,(S))$\\}
+\only<14->{
+ ${\blue REGISTROS[4]:}  (3,4,F,b,\epsilon), $}
+\only<15->{$(3,4,T,F,\epsilon),$ $(1,4,S,S+T,\epsilon),$
+$(3,4,T,T,*F),(0,4,F,(S,)),(1,4,S,S,+T) $}
+
+ \only<17->{
+ ${\blue REGISTROS[5]:} (0,5,F,(S),\epsilon), $}
+\only<18->{$(0,5,T,F,\epsilon),$ $(0,5,S,T,\epsilon),$ $(0,5,T,T,*F),$ $(0,5,S,S,+T),$\\}
+\only<20->{
+ ${\blue REGISTROS[6]:} (0,6,T,T*,F), $}
+\only<22->{$(6,6,F,\epsilon,a),$  $(6,6,F,\epsilon,b),$  $(6,6,F,\epsilon,(S)), $\\}
+ \only<23->{
+ ${\blue REGISTROS[7]:} (6,7,F,a,\epsilon), $}
+\only<24->{$(0,7,T,T*F,\epsilon), $ $\Red{(0,7,S,T,\epsilon)},$ $(0,7,T,T,*F),$
+$(0,7,S,S,+T)$}
+
+\only<25->{\red Como tenemos {\celeste $(0,7,S,T,\epsilon)$}, entonces
+la palabra {\celeste $(a+b)*c$} es generada.}
+
+\only<26->{\black Para recuperar un árbol de derivación, cada registro contiene una lista de enlaces a otros registros. Esta lista está inicialmente vacía. Cada vez que se produzca
+una terminación se añade a la lista del registro el registro completo que ha intervenido. En los avances, la lista se hereda.
+}
+ 
+\end{slide}
+}
+
+
+
+
+
+
+\begin{slide}{Problemas Indecidibles}
+
+
+Suponemos que $G, G_1$ y $G_2$ son gram\'{a}ticas independientes del contexto
+dadas y $R$ es un lenguaje regular.
+
+\setlength{\itemsep}{0.1cm}
+\begin{itemize}\setlength{\itemsep}{-0.1cm}
+\item Saber si $L(G_1) \cap L(G_2) = \emptyset$.
+\item Determinar si $L(G) = T^*$,
+donde $T$ es el conjunto de s\'{\i}mbolos terminales.
+\item Comprobar si $L(G_1) = L(G_2)$.
+\item Determinar si $L(G_1) \subseteq L(G_2)$.
+\item Determinar si $L(G_1) = R$.
+\item Comprobar si $L(G)$ es regular.
+\item Determinar si $G$ es ambigua.
+\item Conocer si $L(G)$ es inherentemente ambiguo.
+\item Comprobar si $L(G)$ es determinista.
+
+\end{itemize}
+\end{slide}
+
+
+
+
+
+\end{document}

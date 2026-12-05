@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper,aguaugr]{examen}
+
+%%\graphicspath{{./}}
+%%\graphicspath{{../../../../ModeloExamen/img/}}
+\graphicspath{{img/}}
+
+\usepackage{hyperref}
+\usepackage{shortvrb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+% Datos de la asignatura
+\setasignatura{Modelos de Computación}
+\settitulacion{ Doble Grado de Ingeniería Informática y (Matemáticas ó ADE)}
+\setcurso{3º}
+\setanno{2021/22}
+\setfecha{10 de febrero de 2022}
+
+% Si se desea modificar la separación entre párrafos
+\parskip=4pt
+
+\setnormaspersonalizadas{
+\item Es conveniente seguir los procedimientos algorítmicos vistos en clase.
+\item Se deben de explicar las ideas básicas en las que se basa la construcción de un autómata o gramática.
+\item Quién no haya superado las prácticas en el curso debe de hacer los problemas de los ejercicios 7 y 8. Los que las tengan superadas deben de hacer los ejercicios 1-6.
+
+  	
+}
+
+\begin{document}
+
+%% ------------ Instrucciones del examen
+%\Instrucciones{p}{1.5}
+\Instrucciones{p}{2.5+1}
+%\Instrucciones{}{2.5}
+%\Instrucciones{p}{2:30}
+%\Instrucciones{p}{0}
+
+%\Instrucciones{p}{1}
+
+\begin{Pregunta}{Problema}{2}
+Construir autómatas finitos deterministas para los siguientes lenguajes sobre el alfabeto $\{0,1\}$:
+\begin{ListaItemsNum}
+\item $L_1$: Palabras en las que cada 0 está seguido exactamente por uno o por tres 1s.
+\item $L_2$: Palabras que no contienen la subcadena $110$.
+\item $L_1\setminus L_2$, es decir, palabras que están en $L_1$ pero no están en $L_2$.
+\end{ListaItemsNum}
+
+
+
+  
+    
+    
+    \end{Pregunta}
+
+\begin{Pregunta}{Problema}{2}
+Encuentra autómatas con pila para los siguientes lenguajes sobre el alfabeto \{0,1\}, tratando de hacerlos deterministas cuando sea posible:
+
+\begin{ListaItemsNum}
+    \item Palabras que empiezan por 0 y en las que toda sucesión de 0s consecutivos va seguida de una sucesión de 1s de la misma longitud (la longitud total de los 1s es la misma). Un ejemplo de palabra sería $0011000111$
+    \item Palabras que empiezan por 0 y en las que toda sucesión de 0s consecutivos va seguida de una sucesión de 1s que puede ser igual o del doble del tamaño que la longitud de 0s. Un ejemplo de palabra sería $001111000111$
+\end{ListaItemsNum}
+
+    
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Indica bajo qué condiciones es cierta la igualdad entre expresiones regulares:
+$\mathbf{r_1(r_1+r_2)^* = (r_1+r_2)^*r_2}$. Hay que especificar si siempre se da la igualdad  o hay algunas condiciones simples que si se cumplen, entonces si se da la igualdad. 
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Explica cómo se aplica la función que hemos llamado ELIMINA$_2$(A) y que se usa para pasar una gramática a forma normal de Greibach para eliminas las producciones $A \rightarrow A\alpha$
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Enuncia los lemas de bombeo para lenguajes regulares y lenguajes independientes del contexto. Indica las bases intuitivas de su demostración sin entrar en detalles. 
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Razona si son verdaderas o falsas las siguientes afirmaciones:
+
+\begin{ListaItemsNum}
+\item Para aplicar el algoritmo para pasar a forma normal de Greibach es necesario que la gramática de entrada esté en forma normal de Chomsky.
+\item Dado un autómata con pila determinista que acepta un lenguaje por el criterio de pila vacía, se puede construir un autómata con pila determinista que acepta el mismo lenguaje por el criterio de estados finales.
+\end{ListaItemsNum}
+
+\end{Pregunta}
+
+\newpage
+
+\begin{Pregunta}{Problema Prácticas 1}{5}
+ Resuelve de forma razonada los siguientes problemas:
+\begin{ListaItemsNum}
+\item Encuentra una gram\'atica regular o libre de contexto que genere el lenguaje complementario a $\{a^nb^n \text{ tales que } n\geq 0\}$.
+\item Analiza si el lenguaje $\{0^n1^m \text{ tal que } n\not = m\}$ es regular.
+\item Encuentra un autómata que acepte el lenguaje de las cadenas con ceros y unos que representen los número en binario múltiplos de 6.
+\end{ListaItemsNum}
+\end{Pregunta}
+
+\begin{Pregunta}{Problema Prácticas 2}{5}
+Resuelve de forma razonada los siguientes problemas:
+\begin{ListaItemsNum}
+\item Encuentra una gramática libre de contexto en forma normal de Chomsky que genere el lenguaje  $L=\{auava \text{ tales que } u,v\in\{0,1\}^* \text{ y } u^{-1} =v\}$, definido sobre el alfabeto $\{a, 0, 1\}$. Aplica el algoritmo CYK para comprobar que la palabra $a011a110a$ pertenece al lenguaje.
+\item Analiza si el lenguaje $\{a^p \text{ tales que $p$ es primo} \}$ es libre de contexto.
+\item Construye un autómata con pila determinista que acepte el lenguaje $$L=\{a^mb^nc^pd^q \text{ tales que } m+n\geq p+q\geq 1\}$$.
+\end{ListaItemsNum}
+\end{Pregunta}
+
+
+
+
+\end{document}

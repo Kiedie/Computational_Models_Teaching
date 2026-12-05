@@ -1,0 +1,73 @@
+\documentclass{article}
+ \usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{enumerate}
+%
+% SIZES
+%
+\setlength{\textwidth}{16truecm}
+\setlength{\textheight}{22truecm}
+\setlength{\oddsidemargin}{2mm}
+\setlength{\evensidemargin}{2mm}
+\setlength{\topmargin}{0mm}
+\def\baselinestretch{1.5}
+
+
+
+\title {}
+\author {
+        }
+\date{ \  \ }
+\begin{document}
+
+\setcounter{page}{1}
+\vspace*{-2cm}
+\begin{center}
+{\bf\LARGE MODELOS DE COMPUTACIÓN}
+
+
+{\bf RELACION DE PROBLEMAS 1 bis}
+\end{center}
+
+Calcula, de forma razonada, gram\'aticas que generen cada uno de los siguientes lenguajes:
+
+\begin{itemize}
+\item SENCILLOS
+\begin{enumerate}[$a)$]
+\item $\{u\in \{0,1\}^* \text{ tales que } |u|\leq 4\}$
+\item Palabras con 0's y 1's que no contengan dos 1's consecutivos y que empiecen por un 1 y que terminen por dos 0's.
+\item El conjunto vac\'io.
+\item El lenguaje formado por los n\'umeros naturales.
+\item $\{a^n\in\{a,b\}^* \text{ con }  n\geq 0 \}\cup  \{a^nb^n\in \{a,b\}^* \text{ con }  n\geq 0 \}$
+\item  $\{a^nb^{2n}c^{m}\{a,b,c\}^* \text{ con }  n,m> 0 \}$
+\item $\{a^nb^ma^n\in \{a,b\}^* \text{ con } m, n\geq 0 \}$
+\item Palabras con 0's y 1's que contengan la subcadena 00 y 11.
+\item Pal\'indromos formados con las letras $a$ y $b$.
+\end{enumerate}
+\item DIFICULTAD MEDIA
+\begin{enumerate}[$a)$]
+\item $\{uv\in \{0,1\}^* \text{ tales que $u^{-1}$ es un prefijo de $v$}\}$
+\item $\{ucv\in \{a,b,c\}^* \text{ tales que $u$ y $v$ tienen la misma longitud}\}$
+\item $\{u1^n\in \{0,1\}^* \text{ donde } |u|=n\}$. 
+\item $\{a^nb^na^{n+1}\in \{a,b\}^* \text{ con }  n\geq 0 \}$ (mirar transparencias de teor\'ia)
+\end{enumerate}
+\item DIF\'ICILES
+\begin{enumerate}[$a)$]
+\item $\{a^nb^mc^k \text{ tales que } k = m+n\}$
+\item Palabras que son m\'ultiplos de 7 en binario.
+\end{enumerate}
+\item EXTREMADAMENTE DIF\'ICILES (no son libres de contexto)
+\begin{enumerate}[$a)$]
+\item $\{ww \text{ con }  w\in \{0,1\}^* \}$
+\item $\{a^{n^2}\in \{a\}^* \text{ con }  n\geq 0 \}$
+\item $\{a^{p}\in \{a\}^* \text{ con $p$ primo}\}$
+\item $\{a^{n}b^m\in \{a,b\}^* \text{ con } n\leq m^2\}$
+\end{enumerate}
+\end{itemize}
+
+
+   \end{document}
+
+
+

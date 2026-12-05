@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper,aguaugr]{examen}
+
+%%\graphicspath{{./}}
+%%\graphicspath{{../../../../ModeloExamen/img/}}
+\graphicspath{{img/}}
+
+\usepackage{hyperref}
+\usepackage{shortvrb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+% Datos de la asignatura
+\setasignatura{Modelos de Computación}
+\settitulacion{ Doble Grado de Ingeniería Informática y (Matemáticas ó ADE)}
+\setcurso{3º}
+\setanno{2024/25}
+\setfecha{10 de febrero de 2025}
+
+% Si se desea modificar la separación entre párrafos
+\parskip=4pt
+
+\setnormaspersonalizadas{
+\item Es conveniente seguir los procedimientos algorítmicos vistos en clase.
+\item Se deben de explicar las ideas básicas en las que se basa la construcción de un autómata o gramática.
+\item Los que no tengan aprobadas las prácticas en la convocatoria ordinaria, deben de hacer los ejercicios 7 y 8. 
+
+  	
+}
+
+\begin{document}
+
+%% ------------ Instrucciones del examen
+%\Instrucciones{p}{1.5}
+\Instrucciones{p}{2.5+1}
+%\Instrucciones{}{2.5}
+%\Instrucciones{p}{2:30}
+%\Instrucciones{p}{0}
+
+%\Instrucciones{p}{1}
+
+\begin{Pregunta}{Problema}{2}
+Decir cuales de los siguientes lenguajes sobre el alfabeto $\{0,1\}$ son regulares y/o independientes del contexto. Justificar las respuestas.
+\begin{ListaItemsNum}
+\item $L_1 = \{ 0^i1^j0^k1^{j+k}0^{i+j} ~|~ i,j,k\geq 1\}$.
+\item $L_2 =  \{ 0^i1^j0^k1^{i}0^{j+k} ~|~ i,j,k\geq 1\}$.
+\item $L_3 =  \{ 0^i1^j0^k1^{j+k} ~|~ i,j,k\geq 1\}$.
+\item $L_4 = \{ 0^i1^j0^k1^{j+k} ~|~ i,j,k\geq 1,\, j,k\leq 5\}$.
+
+\end{ListaItemsNum}
+
+
+
+  
+    
+    
+    \end{Pregunta}
+
+\begin{Pregunta}{Problema}{2}
+Describid autómatas con pila  que acepte el siguiente lenguaje sobre el albabeto $\{0,1\}$:
+
+ Palabras $u$ en las que el número de 0's en $u$ es el triple del número de 1's.
+
+A partir de dicho autómata, construir una gramática independiente del contexto que genere el mismo lenguaje.
+
+ 
+    
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Describe el paso de clausura en el algoritmo de Early
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Si $L$ es un lenguaje regular y $f$ un homomorfismo, sabemos que $f(L)$ es regular. Describe brevemente cómo se obtiene este resultado.
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Describe los dos pasos básicos del algoritmo para pasar a forma normal de Greibach.
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Razona si son verdaderas o falsas las siguientes afirmaciones:
+
+\begin{ListaItemsNum}
+\item Si $p,q$ son dos estados de un autómata y $a$ un símbolo del alfabeto de entrada, entonces si $\delta(p,a)$ y $\delta(q,a)$ son indistingles, entonces $p$ y $q$ también lo serán. 
+\item Si $G$ es una gramática, siempre se puede construir una gramática $G'$ en forma normal de Chomsky que genere el mismo lenguaje.
+\item Si $\mathbf{r,s}$ son expresiones regulares, entonces $\mathbf{(r^*s^*)^+  = (r+s)^+}. $
+ \end{ListaItemsNum}
+
+\end{Pregunta}
+
+
+\newpage
+
+\begin{Pregunta}{Problema Prácticas 1}{5}
+
+
+Sean los lenguajes:
+
+\begin{itemize}
+   \item[--] $L_1 = (01+1)^*00$
+   \item[--] $L_2 = 01(01+1)^*$
+\end{itemize}
+
+\noindent
+construir un aut\'omata finito determin\'{\i}stico minimal
+que acepte el lenguaje $L_1\setminus L_2$, a partir de aut\'omatas
+que acepten $L_1$ y $L_2$.
+
+
+\end{Pregunta}
+
+\begin{Pregunta}{Problema Prácticas 2}{5}
+
+
+Comprobar, usando el algoritmo de Cocke-Younger-Kasami y el
+algoritmo de Early si la palabras $bba0d1$ pertenece
+al lenguaje generado por la gram\'atica:
+
+\[ S \rightarrow AaB|AaC \]
+\[ A \rightarrow Ab|Ac|b|c \]
+\[ B \rightarrow BdC|0 \]
+\[ C \rightarrow CeB|1 \]
+
+\end{Pregunta}
+
+
+
+
+\end{document}

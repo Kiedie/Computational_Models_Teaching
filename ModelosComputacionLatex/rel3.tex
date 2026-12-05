@@ -1,0 +1,584 @@
+% !LW recipe = pstricks
+\documentclass{article}
+\usepackage{pstricks}
+\usepackage{graphicx}
+
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+
+\usepackage{lmodern}
+\usepackage{pstricks,pst-node,pst-text,pst-3d,pst-tree}
+
+
+\newcommand{\inicial}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=180,nodesep=5pt]#1)([angle=180]#1)}
+
+
+\newcommand{\iniciald}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=0,nodesep=5pt]#1)([angle=0]#1)}
+
+\newcommand{\loopaut}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[bl]([angle=60,nodesep=10pt]#1){#2}}
+
+
+
+\newcommand{\loopautb}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[br]([angle=120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\lowloop}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tl]([angle=-60,nodesep=10pt]#1){#2}}
+
+\newcommand{\lowloopb}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tr]([angle=-120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\rigloop}[2]{
+\pscurve{->}([angle=30]#1)([angle=15,nodesep=15pt]#1)([angle=0,nodesep=18pt]#1)([angle=-15,nodesep=15pt]#1)([angle=-30]#1)
+\rput[tl]([angle=0,nodesep=20pt]#1){#2}}
+\newrgbcolor{lyellow}{1 1 0.7}\newrgbcolor{lgreen}{0.75 1 0.75}
+\newrgbcolor{verde}{0.1 0.5 0.0}
+\newrgbcolor{rojos}{0.7 0.2 0.2}
+\newrgbcolor{gris}{0.6 0.6 0.6}
+\newrgbcolor{naranja}{1.0 0.6 0.6}
+
+%
+% SIZES
+%
+\setlength{\textwidth}{14.5truecm}
+\setlength{\textheight}{22truecm}
+\setlength{\oddsidemargin}{8mm}
+\setlength{\evensidemargin}{8mm}
+\setlength{\topmargin}{0mm}
+\def\baselinestretch{1.5}
+\input{macros.sty}
+\title {}
+\author {
+        }
+\date{ \  \ }
+\begin{document}
+
+\setcounter{page}{1}
+\vspace*{-2cm}
+\begin{center}
+{\bf\LARGE MODELOS DE COMPUTACIÓN}
+
+
+{\bf RELACION DE PROBLEMAS 3}
+\end{center}
+
+\begin{enumerate}
+
+
+\item Determinar si los siguientes lenguajes son regulares
+o libres de contexto. Justificar las respuestas.
+
+\begin{itemize}
+\item $\{0^i b^j ~|~ i=2j \mbox{ \'o } 2i = j \}$
+\item $\{ u u^{-1} ~|~ u \in \{0,1\}^*, |u| \leq 1000 \}$
+\item $\{ u u^{-1} ~|~ u \in \{0,1\}^*, |u| \geq 1000 \}$
+\item $\{ 0^i 1^j 2^k ~|~ i=j \mbox{ \'o } j=k \}$
+\end{itemize}
+
+\item Determinar qué lenguajes son regulares o libres de contexto de los
+siguientes:
+
+\begin{enumerate}
+\item $\{u0u^{-1} ~|~ u \in \{0,1\}^* \}$
+\item N\'umeros en binario que sean m\'ultiplos de 4
+\item Palabras de $\{0,1\}^*$ que no contienen la cabcadena $0110$
+\end{enumerate}
+
+\item Determinar qu\'e lenguajes son regulares y qu\'e lenguajes
+son libres de contexto entre los siguientes:
+
+\begin{itemize}
+
+\item[a)] Conjunto de palabras sobre el alfabeto $\{0,1\}$ en las que
+cada $1$ va precedido por un n\'umero par de ceros.
+
+\item[b)] Conjunto $\{0^i1^2j0^{i+j} | i,j \geq 0\}$
+\item[c)] Conjunto $\{ 0^i1^j0^{i*j} | i,j \geq 0\}$
+\end{itemize}
+
+\item Determina si los siguientes lenguajes son regulares. Encuentra una gramática que los genere o un reconocedor que los acepte.
+
+\begin{enumerate}
+\item  $L_1 = \{ 0^i1^j \st j<i \}$.
+\item   $L_2 = \{ 001^i0^j11 \st i,j\geq 1\}$.
+\item   $L_3 = \{ 010u \st u\in \{0,1\}^*, u \mbox{ no contiene la subcadena } 010\}$.
+\end{enumerate}
+
+
+
+\item Sea el alfabeto $A = \{ 0,1,+,=\}$, demostrar que el lenguaje 
+
+\[ ADD = \{ x=y+z \,|\, x,y,z \mbox{ son números en binario, y } x \mbox{ es la suma de } y \mbox{ y } z \}\]
+
+\noindent
+no es regular.
+
+
+\item Determinar si los siguientes lenguajes son regulares o no:
+\begin{enumerate}
+    \item $L = \{uvu^{-1} \text{ tal que } u,v \in \{0,1\}^* \}$.
+\item $L$ es el lenguaje sobre el alfabeto $\{0,1\}$ formado de las palabras de la forma $u0v$ donde $u^{-1}$ es un prefijo de $v$.
+\item $L$ es el lenguaje sobre el alfabeto $\{0,1\}$ formado por las palabras en las que el tercer símbolo empezando por el final es un 1.
+\end{enumerate}
+
+\item Obtener aut\'omatas finitos determin\'{\i}sticos para
+los siguientes lenguajes sobre el alfabeto $\{0,1\}$.
+
+\begin{itemize}
+
+ \item Palabras en las que el n\'umero de 1 es m\'ultiplo de 3 y el
+  n\'umero de 0 es par.
+
+ \item $\{ (01)^{2i} ~|~ i \geq 0\}$
+
+ \item $\{ (0^{2i}1^{2i}) ~|~ i \geq 0\}$
+
+\end{itemize}
+
+\item Dar una expresi\'on regular para la intersecci\'on de los lenguajes
+asociados a las expresiones regulares ${\bf (01+1)^*0}$ y ${\bf (10+0)^*}$.
+Se valorar\'a que se construya el aut\'omata que acepta la intersecci\'on
+de estos lenguajes, se minimice y, a partir del resultado, se construya la expresi\'on regular.
+
+\item Construir un Aut\'omata Finito Determinista Minimal
+que acepte el lenguaje sobre el alfabeto $\{a,b,c\}$ de todas
+aquellas palabras que verifiquen simultaneamente las siguientes
+condiciones
+
+\begin{enumerate}
+\item La palabra contiene un n\'umero par de $a$'s
+\item La longitud de la palabra es un m\'ultiplo de 3.
+\item La palabra no contiene la subcadena $abc$.
+\end{enumerate}
+
+
+   \item  Encontrar  un AFD minimal para el lenguaje
+\[  (a+b)^* (aa + bb) (a +b)^* \]
+
+
+
+   \item Para cada uno de los siguientes lenguajes regulares, encontrar el aut\'omata minimal asociado, y a partir de dicho aut\'omata minimal, determinar la gram\'atica regular que genera el lenguaje:
+\begin{itemize}
+\item $ a^{+} b^{ +} $
+\item $ a (a+b)^* b $
+\end{itemize}
+
+ \item Considera la gram\'atica  cuyas producciones se presentan a continuaci\'on y donde el s\'{\i}mbolo inicial es $S$:
+\[ S \rightarrow x N| x \]
+\[ N \rightarrow y M| y \]
+\[ M \rightarrow z N| z \]
+\begin{itemize}
+\item Escribe el diagrama  de transiciones para ab AFD que acepte el lenguaje $L(G)$ generado por $G$.
+\item Encuentra una gram\'atica regular por la izquierda que genere ese mismo lenguaje $L(G)$.
+\item Encuentra el AFD que acepte el complementario del lenguaje $L(G)$.
+\end{itemize}
+
+
+\item
+Determinar aut\'omatas minimales para los lenguajes $L(M_1) \cup L(M_2)$
+y $L(M_1) \cap \overline{L(M_2)}$ donde,
+
+\begin{itemize}
+\item  $M_1=(\{q_0,q_1,q_2,q_3\},\{a,b,c\},\delta_1,q_0,\{q_2\})$ donde
+
+\[
+\begin{array}{l|llll}
+\delta_1 &   q_0  &  q_1  &   q_2 &   q_3\\ \hline
+a  &   q_1  &  q_1 &    q_3  &   q_3\\
+b  &   q_2   & q_1  &   q_1  &   q_3\\
+c  &   q_3   & q_3  &   q_0   &  q_3\\
+\end{array}
+\]
+
+
+\item $M_2=(\{q_0,q_1,q_2,q_3\},\{a,b,c\},\delta_2,q_0,\{q_2\})$
+
+\[
+\begin{array}{l|llll}
+\delta_2  &  q_0 &   q_1 &    q_2 &   q_3\\ \hline
+a  &   q_1  &  q_1  &   q_3   &  q_3\\
+b   &  q_1   & q_2  &   q_2 &    q_3\\
+c &    q_3   & q_3  &   q_0&     q_3\\
+\end{array}
+\]
+
+
+\end{itemize}
+
+
+
+\item Dado el conjunto regular representado por la expresion regular
+$a^*b^*+b^*a^*$, construir un aut\'omata finito determin\'{\i}stico minimal
+que lo acepte.
+
+
+\item Sean los lenguajes:
+
+\begin{itemize}
+   \item[--] $L_1 = (01+1)^*00$
+   \item[--] $L_2 = 01(01+1)^*$
+\end{itemize}
+
+\noindent
+construir un aut\'omata finito determin\'{\i}stico minimal
+que acepte el lenguaje $L_1\setminus L_2$, a partir de aut\'omatas
+que acepten $L_1$ y $L_2$.
+
+
+
+
+\item Dados los alfabetos $A=\set{0,1,2,3}$ y $B=\set{0,1}$ y el
+homomorfismo $f$ de $A^*$ en $B^*$ dado por:
+
+
+\begin{itemize}
+
+\item $f(0) = 00, \quad f(1) = 01, \quad f(2) = 10, \quad f(3) = 11$
+\end{itemize}
+
+Sea $L$ el conjunto de las palabras de $B^*$ en las que el n\'umero
+de s\'{\i}mbolos 0 es par y el de s\'{\i}mbolos 1 no es m\'ultiplo
+de 3. Construir un aut\'omata finito determinista que
+acepte el lenguaje $f^{-1}(L)$.
+
+\item Determinar una aut\'omata finito
+determin\'{\i}stico minimal para el el lenguaje
+sobre el alfabeto $A=\{a,b,c\}$ dado por la
+expresi\'on regular $b(a+b)^*+cb^*$.
+
+
+
+
+\item Determinar si las expresiones regulares
+siguientes representan el mismo lenguaje:
+
+\begin{enumerate}
+   \item $(b + (c+a)a^*(b+c))^*(c+a)a^*$
+   \item $b^*(c+a)((b+c)b^*(c+a))^*a^*$
+   \item $b^*(c+a)(a^*(b+c)b^*(c+a))^*a^*$
+   \end{enumerate}
+
+   Justificar la respuesta.
+
+
+
+ \item Construir un aut\'omata finito determinista minimal que acepte el conjunto de palabras sobre
+ el alfabeto $A=\{0,1\}$ que representen n\'umeros no divisibles por dos ni por tres.
+
+
+
+\item Determinar una expresi\'on regular para los siguientes lenguajes sobre el alfabeto
+$\set{0,1}$:
+\begin{itemize}
+\item Palabras en las que el tercer sí­mbolo es un 0.
+\item Palabras en las que el antepen\'ultimo s\'{\i}­mbolo es un 1.
+
+\end{itemize}
+
+Construir un aut\'omata finito minimal que acepte la intersecci\'on de ambos lenguajes.
+
+
+\item Construir aut\'omatas finitos minimales para los siguientes lenguajes sobre el
+alfabeto $\{0,1\}$:
+
+\begin{enumerate}
+
+\item Palabras que contienen como subcadena una palabra del conjunto $\set{00,11}^2$.
+\item Palabras que contienen como subcadena una palabra del conjunto  $\set{0011,1100}$.
+
+\end{enumerate}
+
+
+
+\item
+\begin{itemize}
+\item Construye una gramática regular que genere el siguiente lenguaje:
+
+  \[ L_1 = \{ u\in \{0,1\}^* ~|~ \mbox{ el número de } 1\mbox{'s } \mbox{ y el número de } 0\mbox{'s en } u \mbox{ es par}\}\]
+
+ \item Construye un aut\'omata que reconozca el siguiente lenguaje:
+
+\[ L_2 = \{ 0^n1^m ~|~ n\geq 1, m\geq 0, n \mbox{ múltiplo de } 3, m \mbox{ par} \}\]
+
+\item Dise\~na el AFD m\'{\i}nimo que reconoce el lenguaje  $(L_1\cup L_2)$.
+\end{itemize}
+
+
+
+\item Sobre el alfabeto $\{0,1\}$:
+\begin{enumerate}
+\item Construye una gramática regular que genere el lenguaje $L_1$ de las palabras $u$ tales que:
+\begin{itemize}
+\item Si $|u|<5$ entonces el número de 1's es impar.
+\item  Si $|u|\geq 5$ entonces el número de 1's es par.
+\item  $u$ tiene al menos un s\'{\i}­mbolo 1.
+\end{itemize}
+\item  Construye un aut\'omata que reconozca el  lenguaje $L_2$ dado por:
+
+\[ L_2 = \set{ 0^n1^m \st n\geq 0, m\geq 1, m \mbox{ es múltiplo de }6}\]
+
+\item Dise\~na el AFD mí­nimo que reconozca el lenguaje $(L_1 \cup L_2 )$.
+\end{enumerate}
+
+\item Encuentra para cada uno de los siguientes lenguajes una gramática de tipo 3 que lo genere o un aut\'omata finito que lo reconozca:
+\begin{itemize}
+\item  $L_1 = \{ u \in \{0,1\}^* \st u \mbox{ no contiene la subcadena } 'abab'\}$
+\item  $L_2 = \{ 0^i1^j0^k \st i \geq1, k\geq 0,\, i \mbox{ impar}, k \mbox{ múltiplo de } 3 \mbox{ y  } j\geq 2\}$.
+\end{itemize}
+
+ Dise\~na el AFD mí­nimo que reconoce el lenguaje $(L_2 \cap L_1)$.
+
+
+
+
+\item Dado el alfabeto $A=\{a,b,c\}$, encuentra:
+
+\begin{enumerate}
+\item Un AFD que reconozca las palabras en las que cada $'c'$ va precedida de una $'a'$ o una $'b'$.
+
+
+\item Una expresi\'on regular que represente el lenguaje compuesto por las palabras de longitud impar en las que el sí­mbolo central es una $'c'$.
+
+\item Una gramática regular que genere las palabras de longitud impar.
+
+
+\end{enumerate}
+
+\item Construir aut\'omatas finitos  para los siguientes lenguajes sobre el alfabeto $\{a,b,c\}$:
+
+\begin{enumerate}
+\item $L_1$: palabras del lenguaje $\mathbf{(a+b)^*(b+c)^*}$.
+\item $L_2$: palabras en las que nunca hay una $'a'$ posterior a una $'c'$.
+\item $(L_1\setminus L_2)\cup (L_2\setminus L_1)$
+
+\end{enumerate}
+¿Qué podemos concluir sobre $L_1$ y $L_2$?
+
+
+
+
+\item Si $f : \{0,1\}^* \rightarrow \{a,b,c\}^*$ es un homomorfismo dado por $f(0) = aab, f(1) = bbc$,
+dar aut\'omatas finitos deterministas minimales para los lenguajes $L$ y $f^{-1}(L)$ donde $L\subseteq \{a,b,c\}^*$
+es el lenguaje en el que el número de sí­mbolos $a$ no es múltiplo de 4.
+
+
+
+\item Si $L_1$ es el lenguage asociado a la expresi\'on regular $01(01+1)^*$ y $L_2$ el lenguaje asociado a la expresi\'on
+$(1+10)^*01$, encontrar un aut\'omata minimal que acepte el lenguaje $L_1\setminus L_2$.
+
+
+
+
+
+\item Sean los alfabetos $A_1=\{a,b,c,d\}$ y  $A_2=\{0,1\}$ y el lenguaje $L \subseteq A_2^*$ dado
+por la expresi\'on regular $\mathbf{(0+1)^*0(0+1)}$, calcular una expresi\'on regular para el
+lenguaje $f^{-1}(L)$ donde $f$ es el homomorfismo entre $A_1^*$ y $A_2^*$ dado por
+
+\[ f(a) = 01, \quad\quad f(b) = 1, \quad\quad f(c) = 0,  \quad\quad f(d) = 00 \]
+
+
+\item Obtener un aut\'omata finito determinista para el lenguaje asociado a la expresi\'on regular: $\mathbf{(01)^+ + (010)^*}$.
+Minimizarlo.
+
+
+
+\item Dado el lenguaje $L$ asociado a la expresi\'on regular $(01+011)^*$ y el homomorfismo $f:\{0,1\}^* \rightarrow \{0,1\}^*$
+dado por $f(0) = 01, f(1) = 1$, construir una expresi\'on regular para el lenguaje $f^{-1}(L)$.
+
+
+
+\item Dar expresiones regulares para los siguientes lenguajes sobre el alfabeto $A_1 = \{0,1,2\}$:
+
+\begin{enumerate}
+ \item $L$ dado por el  conjunto de palabras en las que cada $0$ que no sea el último de la palabra va seguido por un $1$ y cada $1$ que no sea el último símbolo de la palabra va seguido por un $0$.
+\item  Considera el homomorfimos de $A_1$ en $A_2 = \{0,1\}$ dado por
+$f(0) = 001,\, f(1) = 100,\, f(2) = 0011$. Dar una expresión regular para
+$f(L)$.
+\item Dar una expresión regular para $LL^{-1}$.
+\end{enumerate}
+
+\item  Dados los lenguajes
+
+$$L_1 = \{ 0^i1^j ~|~ i\geq 1,\, j \mbox{ es par y } j\geq 2\}$$ y  $$L_2 = \{ 1^j0^k ~|~ k\geq 1,\, j \mbox{ es impar y } j \geq 1\}$$
+encuentra: 
+\begin{enumerate}
+\item Una gramática regular que genere el lenguaje $L_1$. 
+\item  Una expresión regular que represente al lenguaje $L_2$. 
+\item  Un autómata finito determinista que acepte las cadenas de la concatenación de 
+los lenguajes, $L_1L_2$. Aplica el algoritmo para minimizar este autómata. 
+\end{enumerate}
+
+
+\item  Determinar si los siguientes autómatas finitos aceptan el mismo lenguaje justificando la respuesta ($\rightarrow$ y $*$ indican el estado inicial y estado final respectivamente; los estados se indican con letras mayúsculas). Justificar la respuesta.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}\hline
+ & 0 & 1 \\\hline
+$\rightarrow$ A & B & F \\\hline
+B & G & C \\\hline
+*C & A & C \\\hline
+D  & C & G \\\hline
+E & H & F \\\hline
+F & C & G \\\hline
+G & G & E \\\hline
+H & G & C \\\hline
+\end{tabular}
+\hspace{2cm}
+\begin{tabular}{|c|c|c|}\hline
+ & 0 & 1 \\\hline
+$\rightarrow$ A & G & C \\\hline
+B& B & A \\\hline
+C  & D & B \\\hline
+*D & A & D \\\hline
+G & B & D \\\hline
+
+\end{tabular}
+\end{center}
+
+
+\item Comprobar si los siguientes autómatas son equivalentes:
+
+
+
+\pspicture(14,6)
+
+
+\psset{labelsep=1.5pt}
+\rput(2,3){\circlenode[doubleline=true]{q0}{$q_0$}}
+\rput(3.5,4.5){\circlenode{q1}{$q_1$}}
+\rput(3.5,1.5){\circlenode{q2}{$q_2$}}
+\rput(5,3){\circlenode{q3}{$q_3$}}
+\rput(6.5,4.5){\circlenode{q4}{$q_4$}}
+\rput(6.5,1.5){\circlenode{q5}{$q_5$}}
+\rput(8,3){\circlenode[doubleline=true]{q6}{$q_6$}}
+
+
+\rput(10,3){\circlenode[doubleline=true]{p0}{$p_0$}}
+\rput(11.5,3){\circlenode{p1}{$p_1$}}
+\rput(13,3){\circlenode{p2}{$p_2$}}
+
+
+
+
+
+\psset{fillstyle=none,arcangle=30}
+\ncline{->}{q0}{q1}\Aput{$a$}
+\ncline{->}{q0}{q3}\Aput{$b$}
+\ncline{->}{q1}{q3}\Aput{$a$}
+\ncline{->}{q1}{q4}\Aput{$b$}
+\ncline{->}{q2}{q0}\Aput{$a$}
+\ncline{->}{q2}{q3}\Aput{$b$}
+\ncline{->}{q4}{q6}\Aput{$a$}
+\ncline{->}{q4}{q3}\Aput{$b$}
+\ncline{->}{q5}{q3}\Aput{$a$}
+\ncline{->}{q5}{q2}\Aput{$b$}
+\ncline{->}{q6}{q3}\Aput{$b$}
+\ncline{->}{q6}{q5}\Aput{$a$}
+
+\ncline{->}{p0}{p1}\Aput{$a$}
+
+\ncline{->}{p1}{p2}\Aput{$b$}
+\ncarc{->}{p2}{p0}\Aput{$a$}
+
+
+\SpecialCoor
+\inicial{q0}\inicial{p0}
+\NormalCoor
+
+
+
+
+
+
+
+
+
+\endpspicture
+
+
+ \item Minimizar el autómata:
+ 
+ 
+\vspace{0.5cm}
+
+\pspicture(14,4)
+
+
+\psset{labelsep=1.5pt}
+\rput(1,3.5){\circlenode{q0}{$q_0$}}
+\rput(3.5,3.5){\circlenode{q1}{$q_1$}}
+\rput(6,3.5){\circlenode[doubleline=true]{q2}{$q_2$}}
+\rput(8.5,3.5){\circlenode{q3}{$q_3$}}
+\rput(3.5,1){\circlenode{q4}{$q_4$}}
+\rput(6,1){\circlenode[doubleline=true]{q5}{$q_5$}}
+\rput(8.5,1){\circlenode{q6}{$q_6$}}
+\rput(7.25,2.25){\circlenode{q7}{$q_7$}}
+
+
+
+
+
+
+\psset{fillstyle=none,arcangle=30}
+\ncline{->}{q0}{q1}\Aput{$a$}
+\ncline{->}{q1}{q2}\Aput{$b$}
+\ncarc{->}{q2}{q3}\Aput{$a$}
+\ncarc{->}{q3}{q2}\Bput{$a$}
+\ncline{->}{q0}{q4}\Aput{$b$}
+\ncline{->}{q1}{q5}\aput{:U}(0.25){$a$}
+\ncline{->}{q4}{q2}\aput{:U}(0.25){$b$}
+\ncline{->}{q4}{q5}\Aput{$a$}
+\ncline{->}{q2}{q7}\Bput{$b$}
+\ncline{->}{q3}{q7}\aput(0.25){$b$}
+\ncline{->}{q5}{q7}\Aput{$b$}
+
+\ncline{->}{q6}{q7}\bput(0.25){$b$}
+
+\ncarc{->}{q5}{q6}\Bput{$a$}
+\ncarc{->}{q6}{q5}\Aput{$a$}
+
+
+
+\SpecialCoor
+\inicial{q0}\rigloop{q7}{$a,b$}
+\NormalCoor
+
+
+
+
+
+
+
+
+
+\endpspicture
+
+
+
+\item Si $L_1,L_2$ son lenguajes sobre el alfabeto $A$, entonces la {\em mezcla perfecta} de estos lenguajes se define como
+el lenguaje
+
+\[ \{ w\,|\, w = a_1b_1\ldots a_kb_k \mbox{ donde } a_1\ldots a_k \in L_1, b_1\ldots b_k \in L_2, a_i,b_i\in A\}\] 
+ 
+ Demostrar que si $L_1$ y $L_2$ son regulares, entonces la mezcal perfecta de $L_1$ y $L_2$ es regular.
+
+\item Si $L$ es un lenguaje, sea $L_{1/2}$ el conjunto de palabras que son las mitades
+de palabras de $L$, es decir $L_{1/2} = \{ x \,:\, \exists y \in A^*, \mbox{ con } |x| =|y|, xy\in L\}$ y $L_{-1/3}$ el conjunto de palabras en las que se ha suprimido el tercio central de una palabra de $L$, es decir $L_{-1/3} = \{ xz \,:\, \exists y \in A^* \mbox{ con } |x| =|y| = |z|, xyz\in L\}$.
+
+Demostrar que si $L$ es regular, entonces  $L_{1/2}$ también lo es, pero que $L_{-1/3}$ no es necesariamente regular.
+
+
+\end{enumerate}
+ 
+ \end{document}
+
+
+

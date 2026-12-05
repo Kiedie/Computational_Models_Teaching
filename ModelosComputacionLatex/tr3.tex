@@ -1,0 +1,2509 @@
+% !LW recipe = pstricks
+% \documentclass[dvips,handout]{beamer}
+\documentclass[dvips]{beamer}
+
+
+% \usepackage{ucs}
+% \usepackage[utf8x]{inputenc}
+
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+
+\mode<presentation> {
+  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Warsaw}
+
+% \usecolortheme{seahorse}
+
+  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+
+
+\setbeamercolor{math text}{fg=green!50!black}
+\setbeamercolor{normal text in math text}{parent=math text}
+
+\usepackage{colordvi}
+
+% \documentclass[ps,ic-bn,accumulate]{prosper}
+
+\usepackage{pstricks,pst-node,pst-text,pst-3d,pst-tree}
+\usepackage{pstricks-add}
+%\usepackage{amsmath}
+\usepackage{mathptm}
+
+\usepackage{pifont}
+
+\usepackage{epsfig}
+\usepackage{fancybox}
+\usepackage{epic,eepic}
+
+% \usepackage[usenames]{color}
+\usepackage{multicol}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{colordvi}
+
+ \usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+% comandos
+
+\newcommand{\p}{^\prime}
+\newcommand{\tp}{\textbf{T}$^\prime$}
+
+
+\newcommand{\loopaut}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[bl]([angle=60,nodesep=10pt]#1){#2}}
+
+
+
+\newcommand{\loopautb}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[br]([angle=120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\lowloop}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tl]([angle=-60,nodesep=10pt]#1){#2}}
+
+\newcommand{\lowloopb}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tr]([angle=-120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\rigloop}[2]{
+\pscurve{->}([angle=30]#1)([angle=15,nodesep=15pt]#1)([angle=0,nodesep=18pt]#1)([angle=-15,nodesep=15pt]#1)([angle=-30]#1)
+\rput[tl]([angle=0,nodesep=20pt]#1){#2}}
+
+\newcommand{\pasabatras}[4]{
+\pscurve{->}([angle=225]#1)([angle=270,nodesep=15pt]#2)([angle=-45]#3)
+\rput[bl]([angle=270,nodesep=13pt]#2){#4}}
+
+\newcommand{\inicial}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=180,nodesep=5pt]#1)([angle=180]#1)}
+
+
+\newcommand{\iniciald}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=0,nodesep=5pt]#1)([angle=0]#1)}
+
+\newrgbcolor{lyellow}{1 1 0.7}\newrgbcolor{lgreen}{0.75 1 0.75}
+\newrgbcolor{verde}{0.1 0.5 0.0}
+\newrgbcolor{rojos}{0.7 0.2 0.2}
+\newrgbcolor{gris}{0.6 0.6 0.6}
+\newrgbcolor{naranja}{1.0 0.6 0.6}
+
+\newcommand{\pasaaltras}[4]{
+\pscurve{->}([angle=135]#1)([angle=90,nodesep=20pt]#2)([angle=45]#3)
+\rput[bl]([angle=90,nodesep=22pt]#2){#4}}
+
+
+\newcommand{\BF}[1]{{\bf  #1:}\hspace{1em}\ignorespaces}
+\newcommand{\SP}{\par\bigskip\noindent}
+\newcommand{\LINE}{\noindent\rule[0.0in]{3.7in}{0.5pt}\vspace{0.1cm}}
+
+
+\newrgbcolor{lred}{1 0.7 0.7}
+\newcommand{\heading}[1]{
+  \begin{center}
+    \large
+    \shadowbox{{\RoyalBlue{#1}}}
+  \end{center}
+  \vspace{1ex minus 1ex} }
+
+
+        % actually see the overlays.
+
+
+
+\input{macros.sty}
+
+
+\newenvironment{slide}[1]{\begin{frame}{#1}}{\end{frame}}
+
+\title{Tema 3: Propiedades de los Lenguajes Regulares}
+\author{Seraf\'{\i}n Moral}
+
+
+\institute{Universidad de Granada}
+
+\date{Octubre, 2026}
+
+
+\usepackage{macrostalf}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+\begin{document}
+\frame{\titlepage}
+
+
+
+
+\begin{slide}{Contenido}
+
+\begin{itemize}
+\item Lema de bombeo y aplicaciones:
+ \begin{itemize}
+\item Demostrar que un lenguaje no es regular.
+  \end{itemize}
+
+\item Operaciones con conjuntos regulares: complementario, intersección, diferencia, homomorfismos.
+
+\item Algoritmos para autómatas:
+\begin{itemize}
+\item Lenguaje vacío-no vacío
+\item Lenguaje finito-infinito
+\item Igualdad de lenguajes de dos autómatas
+
+\end{itemize}
+
+\item Minimización de autómatas: estados indistinguibles.
+\end{itemize}
+
+\end{slide}
+
+
+
+\begin{slide}{Lema de Bombeo}
+
+
+
+\begin{block}{\bf Lema de Bombeo} Sea {\verde $L$} un conjunto regular, entonces {\em existe} un {\verde $n \in
+\Nats$} tal que {\verde $\forall z \in L$},  {\em si}  {\verde $|z|\geq n$}, entonces {\verde $z$} {\em se puede} expresar de la
+forma {\verde $z = uvw$} donde
+
+\verde
+\begin{enumerate}
+\item\mbox{}\verde    $|uv|\leq n$
+\item\mbox{}\verde $|v|\geq 1$
+\item\mbox{}\verde $(\forall i\geq 0) \quad uv^i w  \in  L$
+\end{enumerate}
+
+
+\black
+\noindent
+adem\'as {\verde $n$} puede ser el n\'umero de estados de cualquier aut\'omata que acepte el
+lenguaje  {\verde $L$}.
+
+\end{block}
+
+\end{slide}
+
+{
+\begin{slide}{Comentarios}
+\begin{itemize}
+
+\item<+-| alert@+> Es un lema.
+
+\item<+-| alert@+> Es \'util para demostrar que un determinado lenguaje no es regular.
+
+\item<+-| alert@+> Es una condici\'on necesaria para los conjuntos regulares.
+
+\item<+-| alert@+> No es una buena gu\'{\i}a para descubrir si un lenguaje es o no regular.
+
+
+
+
+
+\end{itemize}
+
+
+
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{Demostraci\'on}
+\large
+Sea $M=(Q,A,\delta,q_0,F)$ un autómata finito determinista que acepta el lenguaje $L$ y $n$ su número de estados.
+
+
+Supongamos {\verde $z \in L, \quad z=a_1a_2\ldots a_m$} con {\verde $m\geq n$}.
+
+Como $M$ acepta el lenguaje $L$ y $z\in L$, tenemos que al leer $z$ en $M$ se llega desde el estado inicial a un estado final.
+
+\smallskip
+\only<2->{\gray Sea {\verde $z' = a_1a_2 \ldots a_n$} la palabra formada
+por los {\verde $n$} primeros símbolos de {\verde $z$}.}
+
+\smallskip
+\only<2->{\black Consideremos el vector de estados {\verde $(q_{i_0},q_{i_1},\ldots,q_{i_n})$}
+donde {\verde $q_{i_0}$} es el estado inicial, {\verde $q_0$}, y {\verde $q_{i_j} = \delta(q_{i_{j-1}},a_j)$}}
+
+
+\smallskip
+\only<3->{\gray Hay {\verde $n$} estados distintos y el vector es de longitud {\verde $n+1$}: alg\'un estado se debe de repetir.
+Supongamos que se repiten {\verde $q_{i_k} = q_{i_l}$}.}
+
+\smallskip
+\only<4->{\black La descomposici\'on es\\ {\verde $u=a_1\ldots a_k$}, {\verde $v=a_{k+1}\ldots a_l$}, {\verde $w=a_{l+1}\ldots a_m$}}
+
+\end{slide}
+}
+
+\begin{slide}{Demostración}
+\smallskip
+\[
+(q_{i_0}, q_{i_1}, \overset{u}{\ldots}, \rnode{A}{\alert{q_{i_k}}}, \overset{v}{\ldots}, \rnode{B}{\alert{q_{i_l}}}, \overset{w}{\ldots}, q_{i_n})
+\]
+\ncbar[nodesep=3pt, arm=0.35cm, angle=90, doubleline=true, doublesep=1.5pt]{A}{B}\Aput{Iguales}
+
+\Large
+{\gray Como al leer  {\verde $v$} pasamos por un ciclo (nos movemos de un estado a  \'el
+mismo), tenemos que $\delta^*(q_0,uv^iw) = \delta^*(q_0,uvw) = \delta^*(q_0,z) \in F$.   Y como $M$ acepta $L$, tenemos que $uv^iw \in L$.}
+
+
+
+
+\end{slide}
+
+
+
+{
+\begin{slide}{En el Diagrama de Transici\'on}
+
+\psset{fillstyle=solid,fillcolor=lyellow}
+
+\[
+\psmatrix[mnode=oval,colsep=2]
+q_0 & q_{i_k} = q_{i_l} & [doubleline=true] q_h
+\endpsmatrix
+\ncline{->}{1,1}{1,2}\Aput{u}
+\ncline{->}{1,2}{1,3}\Aput{w}
+\psset{fillstyle=none}
+\SpecialCoor
+\loopaut{1,2}{\red v}
+\NormalCoor
+\]
+
+\only<2->{
+\vspace{0.7cm}
+\[
+\psmatrix[mnode=oval,colsep=2]
+q_0 & q_{i_k} = q_{i_l} & [doubleline=true] q_h
+\endpsmatrix
+\ncline{->}{1,1}{1,2}\Aput{u}
+\ncline{->}{1,2}{1,3}\Aput{w}
+\psset{fillstyle=none}
+\SpecialCoor
+\loopaut{1,2}{\red v^i}
+\NormalCoor
+\]
+}
+
+\gray
+\only<3->{
+Pertenecen al lenguaje porque llega al mismo estado final que {\verde $z$}. \\[3mm]
+  {\verde $|uv|\leq n$} porque el ciclo se produce como m\'aximo al leer
+{\verde $n$} s\'{\i}mbolos.\\[3mm]
+{\verde $|v| = l-k \geq 1$} porque en el vector de estados siempre se
+le\'{\i}a un s\'{\i}mbolo para pasar al siguiente estado. }
+
+\end{slide}
+}
+
+
+\begin{slide}{Un lenguaje no es regular}
+
+
+
+{\verde $\forall n \in \Nats$}, existe una palabra {\verde $z \in L$}, con {\verde $|z|\geq n$} tal que
+para toda descomposici\'on
+
+{\verde \[ z = uvw\]}
+
+Si se verifica
+\begin{itemize}
+   {\verde
+   \item\mbox{}\verde $|uv|\leq n$
+   \item\mbox{}\verde  $|v| \geq 1$}
+   \end{itemize}
+
+\black
+   \noindent
+   entonces
+
+
+
+   \[  \exists i \in \Nats, \mbox{\black tal que } uv^iw \not\in L\]
+
+
+
+\end{slide}
+
+{
+\begin{slide}{$\White{\set{0^j1^j \st j\geq 0}}$ no es regular}
+
+
+
+{\verde $\forall n \in \Nats$}, existe una palabra {\verde $z \in L$}, con {\verde $|z|\geq n, \quad$}
+\only<2->{{ $\blue z= 0^n1^n$}}
+
+tal que
+para toda descomposici\'on
+{\verde $ z = uvw$}. Si se verifica
+\begin{itemize}
+   \verde \item\mbox{}\verde  $|uv|\leq n$
+   \item\mbox{}\verde  $|v|\geq 1$
+   \end{itemize}
+
+
+\black
+   \noindent
+   entonces
+\only<3->{
+
+\centering
+\begin{pspicture}(0,-1.4)(10,1.2)
+  % Bloques de símbolos (fondo de la cadena)
+  \psframe[fillstyle=solid,fillcolor=blue!10,linecolor=blue!50](0,0)(5,0.7)
+  \rput(2.5,0.35){\large $\alert{000 \dots 0}$}
+  \rput(0.7,0.35){\large $0 \dots 0$}
+    \rput(4.3,0.35){\large $0 \dots 0$}
+
+  
+  \psframe[fillstyle=solid,fillcolor=red!10,linecolor=red!50](5,0)(10,0.7)
+  \rput(7.5,0.35){\large $111 \dots 1$}
+    \rput(5.5,0.35){\large $1 \dots $}
+    \rput(9.5,0.35){\large $ \dots 1$}
+
+  % Llaves superiores: rot=-90 para que abracen hacia abajo y el pico apunte hacia arriba
+  \psbrace[rot=-90,nodesepB=-3pt](5,0.75)(0,0.75){$0^n$}
+  \psbrace[rot=-90,nodesepB=-3pt](10,0.75)(5,0.75){$1^n$}
+
+  % Subdivisión de uvw (confinada en los primeros ceros)
+  \psline[linewidth=1.2pt,linecolor=darkgray,linestyle=dashed](1.4,0)(1.4,0.7)
+  \psline[linewidth=1.2pt,linecolor=darkgray,linestyle=dashed](3.6,0)(3.6,0.7)
+
+  % Llaves inferiores: rot=90 para que abracen hacia arriba y el pico apunte hacia abajo
+  \psbrace[rot=90,nodesepB=5pt](0,-0.05)(1.4,-0.05){$u$}
+  \psbrace[rot=90,nodesepB=5pt,linecolor=red](1.4,-0.05)(3.6,-0.05){\textcolor{red}{$\alert{v}$}}
+  \psbrace[rot=90,nodesepB=5pt](3.6,-0.05)(10,-0.05){$w$}
+
+  % Cota |uv| <= n
+  \psline[linecolor=blue!70!black,linewidth=1pt]{|<->|}(0,-1)(5,-1)
+  \rput[t](2.5,-1.15){\footnotesize \textcolor{blue!70!black}{$|uv| \leq  n \implies \alert{v}$ solo contiene ceros}}
+\end{pspicture}
+\bigskip
+
+\raggedright
+
+
+{\gray tenemos que { $\blue u=0^k, \alert{v=0^l}, w=0^{n-k-l}1^n,$} \gray con { $\blue l\geq 1$}.}}
+{  \[  \exists i \in \Nats, \mbox{ tal que } uv^iw \not\in L\]}
+  \only<4->{{\gray Haciendo  $\blue i=2, uv^2w = 0^k0^{2l}0^{n-k-l}1^n = \red 0^{n+l}1^n
+   \not\in L$\blue .}}
+
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{$\White{\set{0^{j^2} \st j\geq 0}}$ no es regular}
+
+
+
+ {\verde $\forall n \in \Nats$}, existe una palabra {\verde $z \in L$}, con {\verde $|z|\geq n, \quad$}
+\only<2->{{ $\blue z= 0^{n^2}$}}
+
+tal que
+para toda descomposici\'on
+{\verde $ z = uvw$}. Si se verifica
+\begin{itemize}\verde
+   \item\mbox{}\verde  $|uv|\leq n$
+   \item\mbox{}\verde  $|v|\geq 1$
+   \end{itemize}
+
+\black
+
+   \noindent
+   entonces
+\only<3->{
+
+
+
+{\gray tenemos que {\blue $u=0^k, v=0^l, w=0^{n^2-l-k}$}, \gray con {\blue $l\geq 1, l\leq n$.}}}
+
+
+   {\verde $  \exists i \in \Nats, \mbox{ tal que } uv^iw \not\in L$}
+
+   \only<4->{\gray Haciendo $\blue i=2, uv^2w = 0^k0^{2l}0^{n^2-l-k} = 0^{{n^2}+l}$\\
+  \gray   Como { $\blue (n+1)^2-n^2 = n^2 +2n +1 -n^2 = 2n+1 > n \geq l$}, tenemos que
+    { $\blue n^2 < n^2+l < (n+1)^2$} y { $\red uv^2w = 0^{{n^2}+l} \not\in L$} }
+
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{$\White{\set{ u \in \set{0,1}^* \st u = u^{-1} }}$ no es regular}
+
+
+
+{\verde $\forall n \in \Nats$}, existe una palabra {\verde $z \in L$, con $|z|\geq n, \quad$}
+\only<2->{{ $\blue z= 0^n1^n0^n$}}
+
+tal que
+para toda descomposici\'on
+{\verde $ z = uvw$}. Si se verifica
+\begin{itemize}\verde
+   \item\mbox{}\verde  $|uv|\leq n$
+   \item\mbox{}\verde  $|v|\geq 1$
+   \end{itemize}
+
+\black
+
+   \noindent
+   entonces
+\only<3->{{\gray tenemos que { $\blue u=0^k, v=0^l, w=0^{n-k-l}1^n0^n$}, con { $\blue l\geq 1$}.}}
+
+
+ { \[  \exists i \in \Nats, \mbox{ tal que } uv^iw \not\in L\]}
+
+  \only<4->{\gray Haciendo  $\blue i=2, uv^2w = 0^k0^{2l}0^{n-k-l}1^n0^n = {\red 0^{n+l}1^n0^n \not\in L}$}
+
+
+\end{slide}
+}
+
+
+
+
+\begin{slide}{Contraejemplo}
+
+\begin{block}{La condición del lema de bombeo es necesaria, pero no suficiente}
+El lenguaje  {$L = \{ a^lb^jc^k ~:~ (l=0) \vee (j=k) \}$} no es regular, pero satisface la condición necesaria que aparece en el lema de bombeo
+\end{block}
+
+{\red Se verifica la condici\'on del lema
+de bombeo para {\verde $n=2$}.}
+
+
+Si {\verde $z \in L$} y {\verde $|z| \geq 2$} entonces {\verde $z = a^lb^jc^k$} con {\verde $l=0$} \'o
+{\verde $j=k$}.
+
+Una descomposici\'on de {\verde $z$} se puede
+obtener de la siguiente forma:
+
+\begin{itemize}
+\verde \item\mbox{}\verde $u=\epsilon$
+\item\mbox{}\verde $v$ {\black es el
+primer s\'{\i}mbolo de} $z$
+\item\mbox{}\verde $w$ {\black es} $z$
+{\black menos su primer s\'{\i}mbolo}
+
+\end{itemize}
+\end{slide}
+
+\begin{slide}{Contraej. Cont.}
+
+ Caben dos posibilidades:
+
+\begin{itemize}
+\verde
+\item[a)]\mbox{}\verde $l=0$. \black En este caso {\verde $z= b^jc^k$}
+\vspace{0.5cm}
+Se verifican las tres condiciones exigidas en el lema de
+bombeo.
+
+\begin{enumerate}
+\verde
+\item\mbox{}\verde  $|uv| = 1 \leq n = 2$
+\item\mbox{}\verde  $|v| = 1 \geq 1$
+\black  \item Si {\verde $i \geq 0$} entonces {\verde $uv^iw$} sigue siendo una sucesi\'on de
+{\verde $b$} seguida de una sucesi\'on de {\verde $c$} y por tanto una palabra de {\verde $L$}.
+\end{enumerate}
+
+\end{itemize}
+
+\end{slide}
+
+\begin{slide}{Contraej. Cont.}
+\begin{itemize}
+\verde \item[b)]\mbox{}\verde  $l \geq 1$. \black En ese caso {\verde $z = a^lb^jc^j (l \geq 1)$}, y tambi\'en aqu\'{\i} se verifican las
+tres condiciones:
+
+\verde
+\begin{enumerate}
+\item\mbox{}\verde  $|uv| = 1 \leq n = 2$
+\item\mbox{}\verde  $|v| = 1 \geq 1$
+\black
+\item Si {\verde $i \geq 0$} entonces {\verde $uv^iw$} sigue siendo una sucesi\'on de
+{\verde $a$} seguida de una sucesi\'on de {\verde $b$} y otra de {\verde $c$}, en la que la cantidad
+de {\verde $b$} es igual que la cantidad de {\verde $c$}, y por tanto, una palabra de {\verde $L$}.
+\end{enumerate}
+
+\end{itemize}
+
+\end{slide}
+
+\begin{slide}{Conjuntos Regulares: Operaciones}
+
+
+
+   Ya conocemos las siguientes propiedades:
+
+\begin{itemize}
+
+\blue
+    \item\mbox{}\blue {\em Uni\'on:}  \black Si {\verde $L_1$} y {\verde $L_2$} son conjuntos regulares, entonces {\verde $L_1\cup L_2$} es regular.
+
+\blue
+    \item\mbox{}\blue  {\em Concatenaci\'on:}  \black  Si {\verde $L_1$} y {\verde $L_2$} son regulares, entonces {\verde $L_1L_2$} es regular.
+
+\blue
+    \item\mbox{}\blue  {\em Clausura de Kleene:}  \black  Si {\verde $L$} es regular, entonces {\verde $L^*$} es regular.
+\end{itemize}
+
+
+{\gray La primera propiedad se obtiene considerando que si {\verde $L_1$} y {\verde $L_2$} son conjuntos regulares entonces tienen dos expresiones regulares, $\mathbf{r_1}$ y $\mathbf{r_2}$. Entonces $\mathbf{r_1 + r_2}$ es una expresión regular para $L_1\cup L_2$, y como la unión tiene una expresión regular, entonces es regular.
+
+Análogamente se demuestran las otras dos propiedades.}
+
+\end{slide}
+
+
+
+\begin{slide}{Complementario}
+\begin{block}{Propiedad}
+Si {\verde $L\subseteq A^*$} es un lenguaje regular entonces {\verde $\overline{L} = A^*\setminus L$} es regular.
+\end{block}
+
+\vspace{0.6cm}
+\gray
+
+Basta con considerar que si {\verde $M = (Q,A,\delta,q_0 ,F)$} es un aut\'omata finito determista que acepta
+ el lenguaje {\verde $L$}, entonces {\verde $M' = (Q,A,\delta,q_0 ,Q\setminus F)$} acepta el lenguaje complementario {\verde $A^*\setminus L$}.
+
+
+ \end{slide}
+
+ {
+ \begin{slide}{No-Determinismo}
+\only<1->{ {\red Esta operaci\'on no es v\'alida en
+aut\'omatas no deterministas}
+\vspace{-0.1cm}
+\psset{arrows=->,labelsep=2pt,fillstyle=solid,fillcolor=lyellow}
+\[
+\psmatrix[mnode=circle,colsep=2]
+  q_0 &  q_1 &        [doubleline=true]q_0 & [doubleline=true]q_1 \\
+q_2 & [doubleline=true] q_3  & [doubleline=true]q_2 &  q_3
+\endpsmatrix
+\ncline{1,1}{1,2}\Aput{0}
+\ncline{1,1}{2,1}\Aput{0}
+\ncline{1,1}{2,2}\Aput{1}
+\ncline{2,1}{2,2}\Aput{1}
+\ncline{1,3}{1,4}\Aput{0}
+\ncline{1,3}{2,3}\Aput{0}
+\ncline{1,3}{2,4}\Aput{1}
+\ncline{2,3}{2,4}\Aput{1}
+\SpecialCoor
+\psset{fillstyle=none}
+\inicial{1,1}\inicial{1,3}
+\lowloop{2,1}{1}\lowloop{2,2}{1}\lowloop{2,3}{1}\lowloop{2,4}{1}
+\NormalCoor
+\] }
+
+\vspace{4mm}
+
+\only<2->{\red {\verde 011} es aceptada en ambos aut\'omatas}
+
+\only<3->{\red {\verde 100} no es aceptada en ninguno de los aut\'omatas}
+
+ \end{slide}
+ }
+
+
+
+
+
+ \begin{slide}{Intersecci\'on}
+
+\begin{block}{Propiedad}
+Si {\verde $L_1$} y {\verde $L_2$} son dos lenguajes regulares sobre el alfabeto
+{\verde $A$}, entonces {\verde $L_1\cap L_2$} es regular.
+\end{block}
+
+
+\vspace{0.4cm}
+
+
+
+
+
+
+   Es inmediato ya que {\verde $L_1\cap L_2 = \overline{(\overline{L_1}\cup \overline{L_2})}$}.
+
+
+   Existe tambi\'en una demostraci\'on constructiva. Si {$\red M_1 = (Q_1,A,\delta_1,q_0^1 ,F_1)$} es un
+ aut\'omata finito determin\'{\i}stico que acepta { $\red L_1$}, y { $\blue M_2 = (Q_2,A,\delta_2,q_0^2 ,F_2)$} es un aut\'omata
+ que acepta { $\blue L_2$}, entonces
+
+
+
+         { $ M = ({\red Q_1} \times {\blue Q_2},A, \delta,({\red q_0^1},{\blue q_0^2}),{\red F_1} \times {\blue F_2}) $}
+
+
+\noindent
+donde {\verde $\delta(({\red q_i} ,{\blue q_j} ),a) = ({\red \delta_1(q_i ,a)},{\blue \delta_2(q_j ,a)})$},
+       acepta el lenguaje {\verde ${\red L_1} \cap {\blue L_2}$}.
+
+       A este autómata se le llama \alert{autómata producto}.
+
+
+\end{slide}
+
+{
+\begin{slide}{Ejemplo}
+
+{Construir el aut\'omata que acepta las palabras con un n\'umero de ceros que
+es m\'ultiplo de 2 y un n\'umero de unos que no sea m\'ultiplo de 3.}
+
+
+\[
+\setlength{\arraycolsep}{0.3cm}
+\psset{labelsep=1pt,fillstyle=solid,fillcolor=lyellow}
+\begin{array}{cccccc}
+\only<1->{\circlenode[doubleline=true]{1,1}{q_0}} & \only<1->{\circlenode{1,2}{q_1}} & \only<1->{\circlenode{1,3}{p_0}}   &
+& \only<2->{ \hspace{0.2cm}\ovalnode{1,4}{(q_0,p_0)}}    &
+\only<3->{ \ovalnode{1,5}{(q_1,p_0)}}    \\[0.5cm]
+    &     & \only<1->{\circlenode[doubleline=true]{2,3}{p_1}} & & \only<4->{ \hspace{0.2cm}\ovalnode[doubleline=true]{2,4}{(q_0,p_1)}}  &\only<6->{\ovalnode{2,5}{(q_1,p_1)}}  \\[0.5cm]
+                       &     &  \only<1->{\circlenode[doubleline=true]{3,3}{p_2}}&&  \only<8->{ \hspace{0.2cm}\ovalnode[doubleline=true]{3,4}{(q_0,p_2)}}
+     &\only<10->{ \ovalnode{3,5}{(q_1,p_2)}}                        \\
+  \end{array}
+  \psset{fillstyle=none}
+\only<1->{\ncarc{->}{1,1}{1,2}\Aput{0}
+\ncarc{->}{1,2}{1,1}\Aput{0}
+\ncline{->}{1,3}{2,3}\Aput{1}
+\ncline{->}{2,3}{3,3}\Aput{1}
+\ncarc[arcangle=45]{->}{3,3}{1,3}\Aput{1}}
+\only<3->{\ncarc{->}{1,4}{1,5}\Aput{0}}
+\only<4->{\ncline{->}{1,4}{2,4}\Aput{1}}
+\only<5->{\ncarc{->}{1,5}{1,4}\Aput{0}}
+\only<6->{\ncline{->}{1,5}{2,5}\Aput{1}}
+\only<7->{\ncarc{->}{2,4}{2,5}\Aput{0}}
+\only<8->{\ncline{->}{2,4}{3,4}\Aput{1}}
+\only<9->{\ncarc{->}{2,5}{2,4}\Aput{0}}
+\only<10->{\ncline{->}{2,5}{3,5}\Aput{1}}
+\only<11->{\ncarc{->}{3,4}{3,5}\Aput{0}}
+\only<12->{\ncarc[arcangle=70]{->}{3,4}{1,4}\Aput{1}}
+\only<13->{\ncarc{->}{3,5}{3,4}\Aput{0}}
+\only<14->{\ncarc[arcangle=-70]{->}{3,5}{1,5}\Bput{1}}
+\SpecialCoor
+\only<1->{\inicial{1,1}\inicial{1,3}
+\loopaut{1,1}{1}\loopaut{1,2}{1}
+\rigloop{1,3}{0}\rigloop{2,3}{0}\rigloop{3,3}{0}}
+\only<2->{\inicial{1,4}}
+\NormalCoor
+\]
+
+\end{slide}
+}
+
+
+% {
+% \begin{slide}{Autómata Producto para la Uni\'on}
+% \small
+% Para construir un autómata que acepte la unión de los lenguajes aceptados por dos autómatas con el autómata producto, basta con hacer finales las parejas de estados en las que, al menos, uno de ellos es final.
+
+% \begin{block}{Ejemplo}
+% Construir el aut\'omata que acepta las palabras con un n\'umero de ceros que
+% es m\'ultiplo de 2 o un n\'umero de unos que no sea m\'ultiplo de 3.
+
+
+% \[
+% \setlength{\arraycolsep}{0.3cm}
+% \psset{labelsep=1pt,fillstyle=solid,fillcolor=lyellow}
+% \begin{array}{cccccc}
+% \only<1->{\circlenode[doubleline=true]{1,1}{q_0}} & \circlenode{1,2}{q_1} & \circlenode{1,3}{p_0}    &         & \only<2->{ \hspace{0.2cm}\ovalnode[doubleline=true]{1,4}{(q_0,p_0)}}    &
+% \only<2->{ \ovalnode{1,5}{(q_1,p_0)}}    \\[0.5cm]
+%     &     & \circlenode[doubleline=true]{2,3}{p_1} & & \only<2->{ \hspace{0.2cm}\ovalnode[doubleline=true]{2,4}{(q_0,p_1)}}  &\only<2->{\ovalnode[doubleline=true]{2,5}{(q_1,p_1)}}  \\[0.5cm]
+%                        &     &  \circlenode[doubleline=true]{3,3}{p_2} &&  \only<2->{ \hspace{0.2cm}\ovalnode[doubleline=true]{3,4}{(q_0,p_2)}}
+%      &\only<2->{ \ovalnode[doubleline=true]{3,5}{(q_1,p_2)}}                        \\
+%   \end{array}
+%   \psset{fillstyle=none}
+% \only<1->{\ncarc{->}{1,1}{1,2}\Aput{0}
+% \ncarc{->}{1,2}{1,1}\Aput{0} \ncline{->}{1,3}{2,3}\Aput{1}
+% \ncline{->}{2,3}{3,3}\Aput{1}
+% \ncarc[arcangle=45]{->}{3,3}{1,3}\Aput{1}}
+% \only<2->{\ncarc{->}{1,4}{1,5}\Aput{0}}
+% \only<2->{\ncline{->}{1,4}{2,4}\Aput{1}}
+% \only<2->{\ncarc{->}{1,5}{1,4}\Aput{0}}
+% \only<2->{\ncline{->}{1,5}{2,5}\Aput{1}}
+% \only<2->{\ncarc{->}{2,4}{2,5}\Aput{0}}
+% \only<2->{\ncline{->}{2,4}{3,4}\Aput{1}}
+% \only<2->{\ncarc{->}{2,5}{2,4}\Aput{0}}
+% \only<2->{\ncline{->}{2,5}{3,5}\Aput{1}}
+% \only<2->{\ncarc{->}{3,4}{3,5}\Aput{0}}
+% \only<2->{\ncarc[arcangle=70]{->}{3,4}{1,4}\Aput{1}}
+% \only<2->{\ncarc{->}{3,5}{3,4}\Aput{0}}
+% \only<2->{\ncarc[arcangle=-70]{->}{3,5}{1,5}\Bput{1}}
+% \SpecialCoor \only<1->{\inicial{1,1}\inicial{1,3}
+% \loopaut{1,1}{1}\loopaut{1,2}{1}
+% \rigloop{1,3}{0}\rigloop{2,3}{0}\rigloop{3,3}{0}}
+% \only<2->{\inicial{1,4}} \NormalCoor
+% \]
+% \end{block}
+% \end{slide}
+% }
+
+
+
+
+
+\begin{slide}{Homomorfismo}
+\begin{block}{Propiedad}
+Si {\verde $A$} y {\verde $B$} son alfabetos y {\verde $f:A^*
+\longrightarrow B^*$} un {\blue homomorfismo} entre ellos, {\bf
+entonces} si {\verde $L\subseteq A^*$} es un lenguaje regular,
+{\verde $f(L) = \set{f(u) \in B^* \st u \in L}$} es tambi\'en un lenguaje regular.
+\end{block}
+
+
+\vspace{0.6cm}
+
+
+   Basta con comprobar que se puede conseguir una expresi\'on regular para {\verde
+   $f(L)$}
+partiendo de una expresi\'on regular para {\verde $L$}: Basta con
+substituir cada s\'{\i}mbolo, {\verde $a$}, de {\verde $L$}, por
+la correspondiente palabra {\verde $f(a)$}.
+
+
+
+
+\end{slide}
+
+\begin{slide}{Ejemplo}
+
+Si {\verde $A = \set{0,1,2,3,4,5,6,7,8,9}$} y {\verde $B =
+\set{0,1}$} y {\verde $f$} es el homomorfismo dado por
+
+{\verde
+\begin{math}
+\begin{array}{llll}
+      f(0) = 0000, &    f(1) = 0001,  &   f(2) = 0010,   &  f(3) = 0011\\
+      f(4) = 0100,  &   f(5) = 0101, &    f(6) = 0110, &    f(7) = 0111\\
+      f(8) = 1000, &    f(9) = 1001&&
+\end{array}
+\end{math}
+}
+
+
+  Si {\verde $L\subseteq A^*$} es el lenguaje regular dado por la expresi\'on regular
+  {\verde $(1+2)^*9$},
+
+  {\verde $f(L)$}  viene dado por
+  la expresi\'on regular  {\verde $(0001+0010)^*1001$}.
+
+
+\end{slide}
+
+\begin{slide}{Aplicaci\'on}
+
+Las propiedades que hemos visto nos pueden servir para demostrar que un lenguaje
+no es regular.
+
+Como ejemplo, lo vamos a  aplicar a demostrar que
+
+{\verde
+ $L = \set{ a^ib^jc^k \st (i=0) \vee (j=k)}$  \alert{no es regular}.}
+
+
+ La haremos por \alert{reducción al absurdo} al absurdo, considerando que {\verde $L$} es
+ regular y llegando a una contradicción.
+
+ Entonces {\verde $L' = L \cap L_1$} donde {\verde $L_1 = \set{a^ib^jc^k\st i>0,
+ j,k\geq 0}$} es  regular.
+
+ {\verde $L' = L\cap L_1 = \set{  a^ib^jc^k \st (i>0) \wedge
+ (j=k)}$}
+
+ \end{slide}
+
+ \begin{slide}{Aplicación: $\White{L}$ no es regular}
+
+ {\verde $L' = \set{  a^ib^jc^k \st (i>0) \wedge (j=k)}$} es
+ regular.
+
+ Si {\verde $L'$} es regular, y {\verde $f$} es el homomorfismo
+ entre {\verde $\{a,b,c\}^*$} y {\verde $\set{0,1}^*$} dado por
+ {\verde \[ f(a) = \epsilon, \quad f(b) = 0, \quad f(c) = 1 \]
+}
+
+ \noindent entonces {\verde $f(L')$} es regular.
+
+ Pero {\verde $f(L') = \set{0^k1^k\st k\geq 0}$}
+ y sabemos que este conjunto no es regular.
+
+ {\blue Por la tanto hemos encontrado
+ una contradicci\'on y la hip\'otesis de que $L$ es regular es falsa.
+}
+
+
+
+
+
+   \end{slide}
+
+
+\begin{slide}{Homomorfismo Inverso}
+\begin{block}{Propiedad}
+Si {\verde $A$} y {\verde $B$} son alfabetos y {\verde
+$f:A^*\longrightarrow B^*$} es un homomorfismo, entonces si
+{\verde $L\subseteq B^*$} es un conjunto regular, tambi\'en lo es
+{\verde $f^{-1}(L) = \set{u \in A^* \st f(u) \in L}$}.
+\end{block}
+
+
+
+
+   Supongamos que {\verde $M = (Q,B,\delta,q_0,F)$} que acepta el lenguaje {\verde
+   $L$}
+
+   Entonces
+ el aut\'omata {\verde $\overline{M} = (Q,A,\overline{\delta},q_0 ,F)$} donde
+
+
+
+ {\verde  \[   \overline{\delta}(q ,a) = \delta^*(q ,f(a)), \]}
+
+
+\noindent acepta el lenguaje {\verde $f^{-1}(L)$}.
+
+
+\end{slide}
+
+{
+\begin{slide}{Ejemplo}
+\scriptsize \linespread{0.9}
+
+ En el homomorfismo {\verde $f$} entre {\verde $A =
+\set{0,1,2,3,4,5,6,7,8,9}$} y {\verde $B = \set{0,1}$} dado por:
+
+{\verde
+\begin{math}
+\begin{array}{lllll}
+      f(0) = 0000, &    f(1) = 0001,  &   f(2) = 0010,   &  f(3) =
+      0011, &
+      f(4) = 0100,\\
+           f(5) = 0101, &    f(6) = 0110, &    f(7) = 0111, &
+      f(8) = 1000, &    f(9) = 1001\\
+\end{array}
+\end{math}
+}
+
+El conjunto $L$ de las palabras con un número par de ceros es:
+\vspace{3mm}
+
+\psset{labelsep=1pt,fillstyle=solid,fillcolor=lyellow}
+\[ {\circlenode[doubleline=true]{q0}{q_0}} \quad\quad \quad\quad
+\quad\quad\circlenode{q1}{q_1}\]
+
+\verde \psset{fillstyle=none} \ncarc{->}{q0}{q1}\Aput{0}
+\ncarc{->}{q1}{q0}\Aput{0}
+
+ \SpecialCoor
+\inicial{q0} \loopaut{q0}{1}\loopaut{q1}{1}
+
+\NormalCoor
+
+\black \only<2->{ y el conjunto de palabras {\verde $u\in
+A^*$} tales que {\verde $f(u)$}  tiene un número par de ceros (es decir $f^{-1}(L)$) es
+regular con autómata: }
+
+\vspace{3mm}
+
+\blue \only<3->{
+\psset{labelsep=1pt,fillstyle=solid,fillcolor=lyellow}
+\[ {\circlenode[doubleline=true]{q0}{q_0}} \quad\quad \quad\quad
+\quad\quad\circlenode{q1}{q_1}\] \psset{fillstyle=none}
+\ncarc{->}{q0}{q1}\Aput{1,2,4,7,8}
+\ncarc{->}{q1}{q0}\Aput{1,2,4,7,8} \SpecialCoor \inicial{q0}
+\loopaut{q0}{0,3,5,6,9}\loopaut{q1}{0,3,5,6,9} \NormalCoor }
+
+\end{slide}
+}
+\begin{frame}{Aplicación: Homomorfismo inverso}
+
+\begin{exampleblock}{Ejemplo: Ecuaciones en unario ($\white i + j = k$)}
+Consideremos el lenguaje sobre el alfabeto $\Sigma = \{a, b, c\}$:
+\[
+  L = \{a^i b^j c^k \mid i + j = k, \quad i, j, k \ge 0\}
+\]
+
+Se puede demostrar que no es regular por el lema de bombeo, pero también usando homomorfismo inverso.
+
+\medskip
+\textbf{\alert{Demostración por homomorfismo inverso:}}
+Definimos el homomorfismo $h: \{0, 1\}^* \to \{a, b, c\}^*$ dado por:
+\[
+  h(0) = a, \qquad h(1) = c
+\]
+
+Nótese que ninguna palabra en la imagen de $h$ contiene el símbolo $b$. Por tanto, una cadena $w \in \{0,1\}^*$ satisface $h(w) \in L$ si y solo si $j = 0$ y en consecuencia $i = k$.
+
+\end{exampleblock}
+
+\end{frame}
+
+
+\begin{frame}{Aplicación: Homomorfismo inverso}
+\vspace*{-1mm}
+\begin{exampleblock}{Ejemplo: Ecuaciones en unario ($\white i + j = k$)}
+Consideremos el lenguaje sobre el alfabeto $\Sigma = \{a, b, c\}$:
+\[
+  L = \{a^i b^j c^k \mid i + j = k, \quad i, j, k \ge 0\}
+\]
+\textbf{\alert{Demostración por homomorfismo inverso:}}
+Definimos el homomorfismo $h: \{0, 1\}^* \to \{a, b, c\}^*$ dado por:
+\[
+  h(0) = a, \qquad h(1) = c
+\]
+Por tanto, una cadena $w \in \{0,1\}^*$ satisface $h(w) \in L$ si y solo si $j = 0$ y en consecuencia $i = k$:
+\[
+  h^{-1}(L) = \{w \in \{0, 1\}^* \mid h(w) \in L\} = \{0^n 1^n \mid n \ge 0\}
+\]
+Si $L$ fuese regular, $h^{-1}(L)$ también lo sería por clausura. Como sabemos que $\{0^n 1^n \mid n\geq 0\}$ no es regular, se concluye por contradicción que $L$ no es regular.
+\end{exampleblock}
+
+\end{frame}
+
+
+{
+\begin{slide}{Cociente}
+
+\begin{block}{Teorema}
+{ Si {\verde $R$} es un conjunto regular y {\verde $L$} un
+lenguaje cualquiera, entonces el  cociente de lenguajes {\verde
+$R/L = \set{u \in A^* \st \exists v \in L \mbox{ verificando } uv \in R}$}
+es un conjunto regular.}
+\end{block}
+
+
+
+
+
+
+
+   Sea {\verde $M = (Q,A,\delta,q_0 ,F)$} un aut\'omata finito determin\'{\i}stico que acepta el lenguaje
+   {\verde $R$}.
+
+
+Entonces {\verde $R/L$} es aceptado por el aut\'omata
+
+
+    {\verde \[       M' = (Q,A,\delta,q_0 ,F') \]}
+
+
+\noindent donde {\verde $F' = \set{q \in Q \st \exists v \in L
+\mbox{ tal que } \delta^*(q,v) \in F}$}
+
+\end{slide}
+
+\begin{slide}{Cociente (Continuación)}
+
+\begin{pspicture}(-0.5,-1)(9.5,4.5)
+  % Configuración general de nodos y líneas
+  \psset{arrowsize=5pt, arrowlength=1.4,labelsep=8pt}
+
+  % 1. Región global del autómata Q
+  \psframe[linecolor=gray!50, linestyle=dashed, framearc=0.15, fillstyle=solid, fillcolor=gray!5](-0.2,-1.0)(9.2,4.2)
+  \rput[tl](0.1, 4.0){\small \textcolor{gray!80}{$M = (Q, A, \delta, q_0, F)$}}
+
+  % 2. Subconjunto F (Estados finales originales de M)
+  \psccurve[linecolor=blue!70, fillstyle=solid, fillcolor=blue!10](7.2,0.2)(8.8,1.2)(8.2,3.2)(6.8,2.0)
+  \rput(7.8, 3.4){\textcolor{blue}{\bf $F$}}
+
+  % 3. Subconjunto F' (Nuevos estados finales para R/L)
+  \psccurve[linecolor=green!60!black, fillstyle=solid, fillcolor=green!10](0.8,0.2)(2.8,1.0)(2.4,3.2)(0.6,2.2)
+  \rput(1.6, 3.4){\textcolor{green!60!black}{\bf $F'$}}
+
+  % 4. Nodos representativos
+  % Estado inicial q0
+  \cnode*(0.2,1.2){2pt}{q0}
+  \pnode(-0.8,1.2){start}
+  \ncline{->}{start}{q0}
+  \uput[d](q0){\footnotesize $q_0$}
+
+  % Estado q perteneciente a F' (corregido: doublesep en lugar de doublenodesep)
+  \only<2>{\cnode[doubleline=true, doublesep=1.8pt, fillstyle=solid, fillcolor=white](1.6,1.8){6pt}{q}
+  \uput[l](q){\small $q \in F'$}}
+
+   \only<1>{\cnode[doublesep=1.8pt, fillstyle=solid, fillcolor=white](1.6,1.8){6pt}{q}
+  \uput[l](q){\small $q \in F'$}}
+
+  % Camino u desde q0 hasta q
+  \nccurve[angleA=30, angleB=210, linestyle=dashed, linecolor=black!70]{->}{q0}{q}
+  
+
+  % Estados dentro de F (corregido: doublesep en lugar de doublenodesep)
+  \only<1>{\cnode[doubleline=true, doublesep=1.8pt, fillstyle=solid, fillcolor=white](7.5,1.5){6pt}{f1}
+  \uput[r](f1){\small $f \in F$}}
+
+    \only<2>{\cnode[doublesep=1.8pt, fillstyle=solid, fillcolor=white](7.5,1.5){6pt}{f1}
+  \uput[r](f1){\small $f \in F$}}
+
+ \only<1>{ \cnode[doubleline=true, doublesep=1.8pt, fillstyle=solid, fillcolor=white](7.8,2.5){6pt}{f2}}
+
+ \only<2>{ \cnode[doublesep=1.8pt, fillstyle=solid, fillcolor=white](7.8,2.5){6pt}{f2}}
+
+  % 5. Transición delta*(q, y) con palabra y en L
+  \nccurve[angleA=25, angleB=155, linecolor=red!80!black, linewidth=1.2pt]{->}{q}{f1}
+  \naput{\textcolor{red!80!black}{\bf $\exists v \in L \quad (\delta^*(q,v) \in F)$}}
+
+  % Estado q' que NO pertenece a F' (simple círculo)
+  \cnode[fillstyle=solid, fillcolor=white](4.2,0.2){6pt}{qbad}
+  \uput[d](qbad){\small $q' \notin F'$}
+  \pnode(5.8,-0.2){dead}
+  \ncline[linestyle=dotted, linecolor=gray]{->}{qbad}{dead}
+  \nbput{\footnotesize $\forall v \in L, \, \delta^*(q',v) \notin F$}
+
+  % 6. Leyenda inferior
+  \rput[b](4.5, -1.7){\footnotesize \it Un estado $q$ es final en $M'$ si al leer alguna palabra $y \in L$ cae en $F$.}
+
+\end{pspicture}
+
+\vspace{1.5cm}
+
+\only<3->{
+   \centerline{\bf \red ¡¡Esta demostraci\'on no es constructiva!!}
+}
+
+ \end{slide}
+}
+
+
+\begin{frame}{Estados inaccesibles}
+En una autómata finito determinista un estado \alert{inaccesible} es un estado al que no se puede llegar desde el estado inicial.
+\begin{itemize}
+    \item Los estados inaccesibles se pueden (y se deben) eliminar de un autómata y el autómata sigue aceptando el mismo lenguaje.
+    \item Para reconocer los estados inaccesibles en un autómata de forma algorítmica podemos hacer lo siguiente:
+    \begin{itemize}
+        \item Determinar el grafo asociado al autómata: es el grafo del diagrama de transición sin etiquetas en los enlaces.
+        \item Mediante un algoritmo de recorrido de grafos determinar los estados alcanzables desde el estado inicial.
+        \item Todos los estados que no son alcanzables son inaccesibles y se pueden eliminar.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+{
+ \begin{slide}{Algoritmos}
+
+\begin{block}{Algoritmo}
+ Existe un algoritmo para determinar si el lenguaje aceptado por un aut\'omata es vac\'{\i}o
+ \end{block}
+
+\only<2->{Basta eliminar estados inaccesibles (\Peach{mediante
+un recorrido por el grafo a partir del estado inicial}) y
+comprobar si quedan estados finales. }
+
+\end{slide}
+}
+
+
+\begin{slide}{Finito o Infinito}
+\begin{block}{Algoritmo}
+El lenguaje aceptado por un aut\'omata es
+finito o infinito
+\end{block}
+
+\only<2->{ Se suponen eliminados los estados inaccesibles y se
+eliminan los estados de error o estados desde los que no se pueden
+llegar a estado finales. }
+
+\only<3->{ \Peach{Se puede hacer recorriendo el grafo en
+sentido contrario a los arcos y empezando en los estados
+finales.}}
+
+\only<4->{Se comprueba si en el grafo resultante quedan
+ciclos: si hay ciclos es infinito y si no hay finito}
+
+
+
+
+ \end{slide}
+
+
+
+
+{
+ \begin{slide}{Algoritmos: Igualdad}
+\small
+\begin{block}{Algoritmo}
+Existe un algoritmo para el problema: \BF{Dados dos aut\'omatas finitos $M_1$ y $M_2$ comprobar si aceptan el mismo lenguaje}
+\end{block}
+\only<2->{ Basta con construir el aut\'omata que acepta el lenguaje {\verde $(L(M_1)\setminus L(M_2)) \cup (L(M_2)\setminus L(M_1)) =
+ (L(M_1) \cap \overline{L(M_2)}) \rnode{punto}{\cup} (L(M_2) \cap
+ \overline{L(M_1)})$}}
+
+\only<2->{Despu\'es se comprueba si el lenguaje aceptado por
+este aut\'omata es vac\'{\i}o.}
+
+\only<2->{ \pspicture(3,4)
+\psellipse[fillstyle=solid,fillcolor=lgreen](0.75,1.6)(1.2,1.6)
+\psellipse[fillstyle=solid,fillcolor=lgreen](1.8,1.6)(1.2,1.6)
+\psclip{%
+\psellipse(0.75,1.6)(1.2,1.6)
+\psellipse(1.8,1.6)(1.2,1.6)}
+\psframe[fillstyle=solid,fillcolor=lyellow](0,0)(3,3)
+\endpsclip
+\psellipse(0.75,1.6)(1.2,1.6)
+\psellipse(1.8,1.6)(1.2,1.6)
+\rput{L}(0.3,1.5){\footnotesize
+\bf $L(M_1)\setminus L(M_2)$}\rput{L}(2.25,1.5){\footnotesize \bf $L(M_2)\setminus L(M_1)$}
+\rput{L}(1.275,1.5){\footnotesize \bf $L(M_1)\cap L(M_2)$}
+\rput(0,3.4){$L(M_1)$} \rput(2.4,3.4){$L(M_2)$}
+\endpspicture
+}
+\only<3->{
+\rput(4,1.7){\ovalnode[linecolor=red]{nota}{
+\begin{minipage}{5.5cm}
+\blue \small La mejor forma de hacer este aut\'omata
+es con el aut\'omata producto, haciendo finales
+las parejas de estados en las que un estado
+es final y el otro no.
+\end{minipage}
+}}
+\psset{nodesep=2pt,linecolor=red,linewidth=1.2pt}
+\ncdiag[linearc=.3,angleA=90,angleB=-90]{->}{nota}{punto}
+}
+ \end{slide}
+ }
+
+ \begin{slide}{Autómata Minimal}
+
+Un autómata finito determinista {\verde $M$} se dice \alert{minimal} si no exite otro autómata con menos estados que él y que
+acepte el mismo lenguaje.
+
+\begin{itemize}
+\item La primera condición para que un autómata sea minimal es que
+no tenga estados inaccesibles.
+
+\item Vamos a ver primero una condición para que un autómata sin
+estados inaccesibles sea minimal: que no tenga estados
+indistinguibles.
+
+\item A continuación veremos un algoritmo que, dado un autómata
+{\verde $M$} calcula un autómata minimal que acepta el mismo
+lenguaje.
+
+
+
+\end{itemize}
+
+ \end{slide}
+
+
+\begin{slide}{Minimización de Autómatas}
+
+{\gray Un concepto básico para minimizar autómatas es el de
+estados indistinguibles.}
+
+\vspace{3mm} Si {\verde $M=(Q,A,\delta,q_0,F)$} es un autómata
+finito determinista y {\verde $p,q$} son dos estados de {\verde
+$Q$}, decimos que {\verde $p$} y {\verde $q$} son \alert{indistinguibles} si y solo si se cumple que {\verde \[ \forall u
+\in A^*, \quad (\delta^*(p,u) \in F \Leftrightarrow \delta^*(q,u)\in
+F)\]}
+
+\pspicture(10,3)
+\psset{labelsep=1pt,fillstyle=solid,fillcolor=lyellow}
+
+\rput(1,2.5){\circlenode{p1}{p}}
+\rput(1,1){\circlenode{q1}{q}}
+
+\rput(2.5,2.5){\circlenode{pp1}{p'}}
+\rput(2.5,1){\circlenode{qp1}{q'}}
+
+\psset{fillstyle=none}
+
+\ncarc{->}{p1}{pp1}\Aput{\scriptsize u}
+
+\ncarc{->}{q1}{qp1}\Aput{\scriptsize u}
+
+\psset{fillstyle=solid}
+
+\rput(4.5,2.5){\circlenode{p2}{p}}
+\rput(4.5,1){\circlenode{q2}{q}}
+
+\rput(6,2.5){\circlenode[doubleline=true]{pp2}{p'}}
+\rput(6,1){\circlenode[doubleline=true]{qp2}{q'}}
+
+\psset{fillstyle=none}
+
+\ncarc{->}{p2}{pp2}\Aput{\scriptsize u}
+
+\ncarc{->}{q2}{qp2}\Aput{\scriptsize u}
+
+\psset{fillstyle=solid}
+
+\rput(8,2.5){\circlenode{p3}{p}} \rput(8,1){\circlenode{q3}{q}}
+
+\rput(9.5,2.5){\circlenode{pp3}{p'}}
+\rput(9.5,1){\circlenode[doubleline=true]{qp3}{q'}}
+
+\psset{fillstyle=none}
+
+\ncarc{->}{p3}{pp3}\Aput{\scriptsize u}
+
+\ncarc{->}{q3}{qp3}\Aput{\scriptsize u}
+
+\rput(1.75,0.2){\large \bf \blue SI}
+
+\rput(5.25,0.2){\large \bf \blue SI}
+
+\rput(8.75,0.2){\large \bf \red NO}
+
+\psdot[dotstyle=+,dotangle=45,dotsize=1.4,linecolor=gris](8.75,1.75)
+\endpspicture
+
+
+
+\end{slide}
+
+\begin{frame}{Parejas de Estados Distinguibles}
+
+\begin{itemize}
+
+\item Si $p,q$ son dos estados, entonces si no son indistinguibles diremos que son \alert{distinguibles}
+
+
+
+\pspicture(10,3)
+\psset{labelsep=1pt,fillstyle=solid,fillcolor=lyellow}
+
+
+
+\psset{fillstyle=solid}
+
+\rput(6,2.5){\circlenode{p3}{p}} \rput(6,1){\circlenode{q3}{q}}
+
+\rput(7.5,2.5){\circlenode{pp3}{p'}}
+\rput(7.5,1){\circlenode[doubleline=true]{qp3}{q'}}
+
+\psset{fillstyle=none}
+
+\ncarc{->}{p3}{pp3}\Aput{\scriptsize u}
+
+\ncarc{->}{q3}{qp3}\Aput{\scriptsize u}
+
+
+
+\rput(6.75,0.2){\large \bf \red SI}
+
+\endpspicture
+
+\item Para que $p,q$ sean distinguibles debe de existir $u\in A^*$ tal que en el conjuntos $\{\delta^*(p,u), \delta^*(q,u)\}$ haya un estado final y otro no final.
+
+
+\end{itemize}
+
+
+\end{frame}
+
+
+\begin{slide}{Relación de indistinguibilidad}
+ \small
+ \begin{block}{Propiedades}
+  La relación ser indistinguible de es una relación de equivalencia en el conjunto $Q$ de estados: es reflexiva, simétrica y transitiva.
+ \end{block}
+ 
+\begin{itemize}
+
+\item Es reflexiva, porque para $u\in A^* $, $\delta^*(p,u) \in F  \Leftrightarrow  \delta^*(p,u) \in F$.
+\item Es simétrica: si $p$ y $q$ son indistinguibles $\forall u\in A^* $, $\delta^*(p,u) \in F \Leftrightarrow \delta^*(q,u) \in F$, entonces 
+$\forall u\in A^* $, $\delta^*(q,u) \in F \Leftrightarrow \delta^*(p,u) \in F$ y $q,p$ son indistinguibles.
+\item Es transitiva, porque si $p,q$ y $q,r$ son indistinguibles, entonces $\forall u\in A^*, \, \delta^*(p,u) \in F \Leftrightarrow \delta^*(q,u) \in F$
+y $\delta^*(q,u) \in F \Leftrightarrow \delta^*(r,u) \in F$, por lo tanto $\forall u\in A^*, \, \delta^*(p,u) \in F \Leftrightarrow \delta^*(r,u) \in F$, 
+y tenemos que $p,r$ son indistinguibles.
+
+\end{itemize}
+
+Por tanto el conjunto de estados $Q$ se puede particionar en clases de equivalencia: Sea $[q]$ la clase de equivalencia que contienes a $q$ (y a todos los estados que son indistinguibles de $q$.
+
+Si $p,q$ son indistinguibles, entonces $[p]=[q]$.
+
+\end{slide}
+
+\begin{slide}{Propiedades}
+
+ \begin{block}{Propiedad}
+ Un estado final y un no final son siempre distinguibles: al leer la palabra vacía en un caso se llega a un estado final y en otro a un no final.
+ 
+ \end{block}
+ 
+ \end{slide}
+ 
+ \begin{slide}{Propiedades}
+ 
+ 
+ \begin{block}{Propiedad}
+Si $a\in A$, y los estados $\delta(p,a)$ y $\delta(q,a)$ son distinguibles, entonces $p$ y $q$ son distinguibles. 
+ \end{block} 
+ 
+ 
+ \begin{block}{Propiedad}
+Si $p$ y $q$ son dos estados indistinguibles, entonces para todo $a\in A$, los estados $\delta(p,a)$ y $\delta(q,a)$ son también indistinguibles. 
+ \end{block}
+ 
+ \pspicture(10,4)
+\psset{labelsep=1pt,fillstyle=solid,fillcolor=lyellow}
+
+\rput(1,2.5){\circlenode{p1}{$p$}}
+\rput(1,1){\circlenode{q1}{$q$}}
+
+\rput(3.5,2.5){\ovalnode{pp1}{$\delta(p,a)$}}
+\rput(3.5,1){\ovalnode{qp1}{$\delta(q,a)$}}
+
+
+\only<2>{
+\rput(6,2.5){\circlenode[doubleline=true]{e}{$p'$}}
+\rput(6,1){\circlenode{f}{$q'$}}
+}
+
+\psset{fillstyle=none}
+
+
+\only<2>{
+\ncarc{->}{pp1}{e}\Aput{\scriptsize v}
+\ncarc{->}{qp1}{f}\Aput{\scriptsize v}
+\textbf{}
+}
+
+
+\ncarc{->}{p1}{pp1}\Aput{\scriptsize a}
+
+\ncarc{->}{q1}{qp1}\Aput{\scriptsize a}
+
+\rput(1,3.1){\rnode{a}{\small distinguibles}}
+\rput(3.5,3.1){\rnode{b}{\small distinguibles}}
+
+\rput(1,0.1){\rnode{c}{\small indistinguibles}}
+\rput(3.5,0.1){\rnode{d}{\small indistinguibles}}
+
+\ncline[linecolor = red,linewidth=2pt]{->}{b}{a} 
+\ncline[linecolor = blue,linewidth=2pt]{->}{c}{d} 
+
+
+\endpspicture
+ 
+
+\end{slide}
+
+\begin{frame}{Propiedad}
+
+
+ \begin{block}{Propiedad}
+Si $u\in A^*$, y los estados $\delta^*(p,u)$ y $\delta^*(q,u)$ son distinguibles, entonces $p$ y $q$ son distinguibles. 
+ \end{block} 
+
+
+ \begin{block}{Propiedad}
+Si $p$ y $q$ son dos estados indistinguibles, entonces para todo $u\in A^*$, los estados $\delta^*(p,u)$ y $\delta^*(q,u)$ son también indistinguibles. 
+ \end{block}
+ 
+ 
+  \pspicture(10,4)
+\psset{labelsep=1pt,fillstyle=solid,fillcolor=lyellow}
+
+\rput(1,2.5){\circlenode{p1}{$p$}}
+\rput(1,1){\circlenode{q1}{$q$}}
+
+\rput(3.5,2.5){\ovalnode{pp1}{$\delta^*(p,u)$}}
+\rput(3.5,1){\ovalnode{qp1}{$\delta^*(q,u)$}}
+
+\only<2>{
+\rput(6,2.5){\circlenode[doubleline=true]{e}{$p'$}}
+\rput(6,1){\circlenode{f}{$q'$}}
+}
+\psset{fillstyle=none}
+
+\ncarc{->}{p1}{pp1}\Aput{\scriptsize u}
+
+\ncarc{->}{q1}{qp1}\Aput{\scriptsize u}
+
+\rput(1,3.1){\rnode{a}{\small distinguibles}}
+\rput(3.5,3.1){\rnode{b}{\small distinguibles}}
+
+\rput(1,0.1){\rnode{c}{\small indistinguibles}}
+\rput(3.5,0.1){\rnode{d}{\small indistinguibles}}
+
+\ncline[linecolor = red,linewidth=2pt]{->}{b}{a} 
+\ncline[linecolor = blue,linewidth=2pt]{->}{c}{d} 
+
+
+\only<2>{
+\ncarc{->}{pp1}{e}\Aput{\scriptsize v}
+\ncarc{->}{qp1}{f}\Aput{\scriptsize v}
+\textbf{}
+}
+\endpspicture
+ 
+ 
+ \end{frame}
+
+\begin{slide}{Autómata que agrupa estados indistinguibles}
+
+
+Si partimos de un autómata,  {\verde $M = (Q,A,\delta,q_0 ,F)$},
+sea {\verde $R$} es la relaci\'on de equivalencia de
+indistinguibilidad entre estados
+
+{$[q]$} la clase de equivalencia asociada al estado {
+$q$},
+
+El nuevo aut\'omata que agrupa los estados indistinguibles es: {$M_m =  (Q_m,A,\delta_m,q_0^m ,F_m)$}
+tiene los siguientes elementos,
+
+\verde
+\begin{itemize}
+
+\item       $Q_m = \set{[q] \st q
+\mbox{ es accesible desde } q_0 }$
+
+
+
+\item          $F_m = \set{[q] \st q
+\in F}$
+
+
+
+\item          $\delta_m([q],a) =
+[\delta(q,a)]$
+
+
+\item         $q_0^m = [q_0]$
+\end{itemize}
+
+
+
+
+\gray
+El autómata está bien definido, ya que si $[p] = [q]$, entonces $p$ y $q$ son indistinguibles, y por lo tanto, $\delta(p,a)$ y $\delta(q,a)$ también lo serán y $[\delta(p,a)] = [\delta(q,a)]$ y, por lo tanto, la definición de la función $\delta_m$ no depende del estado al que se le aplique $\delta$.
+
+Por otra parte, un estado final y otro no final son siempre distinguibles, no pueden estar en la misma clase, y $F_m$ también está bien definido.
+
+\end{slide}
+
+
+\begin{frame}{Ejemplo}
+ \begin{pspicture}(15,4)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(1.8,3){\circlenode{q0}{\blue $q_0$}}
+\rput(4.6,3){\circlenode[doubleline=true]{q1}{\blue $q_1$}}
+\rput(4.6,0.8){\circlenode{q2}{\blue $q_2$}}
+
+
+\psset{fillstyle=none,arcangle=20}
+\ncline{->}{q0}{q1}\Aput{$a$}
+\ncarc{->}{q0}{q2}\Aput{$b$}
+\ncarc{->}{q2}{q0}\Aput{$b$}
+\ncarc{->}{q1}{q2}\Aput{$b$}
+\ncarc{->}{q2}{q1}\Aput{$a$}
+
+\SpecialCoor
+\inicial{q0}\loopaut{q1}{$a$}
+\NormalCoor
+
+\end{pspicture}
+
+$q_0$ y $q_2$ son indistinguibles. Autómata $M_m$:
+
+\pause
+ \begin{pspicture}(15,5)
+
+
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.5pt}
+\rput(1.4,3){\ovalnode{q0}{\blue $\{q_0,q_2\}$}}
+\rput(4.6,3){\circlenode[doubleline=true]{q1}{\blue $q_1$}}
+
+
+\psset{fillstyle=none,arcangle=20}
+
+\ncarc{->}{q1}{q0}\Aput{$b$}
+\ncarc{->}{q0}{q1}\Aput{$a$}
+
+\SpecialCoor
+\inicial{q0}\loopaut{q0}{$b$} \loopaut{q1}{$a$}
+\NormalCoor
+
+\end{pspicture}
+\end{frame}
+
+\begin{frame}{Propiedad del Autómata que Agrupa los Estados Indistinguiles}
+
+\begin{itemize}
+    \item Como $\delta_m([q],a) = [\delta(q,a)]$ tenemos que  $\delta^*_m([q],u) = [\delta^*(q,u)]$
+\end{itemize}
+
+
+\begin{block}{Ya no hay estados indistinguibles distintos}
+En el autómata $M_m$, si $[p]$ y $[q]$ son indistinguiles, tenemos que $[p] = [q]$.
+\end{block}
+\scriptsize
+La demostración es inmediata, si $[p]$ y $[q]$ son indistinguibles, entonces para toda palabra $u\in A^*$,
+\[\delta_m^*([p],u) \in F_m \Leftrightarrow \delta_m^*([q],u) \in F_m \]
+Esto es equivalente a que para toda palabra $u\in A^*$,
+\[ [\delta^*(p,u)] \in F_m \Leftrightarrow [\delta^*(q,u)] \in F_m  \]
+  A su vez, esto es equivalente a que para toda palabra $u\in A^*$,
+  \[ \delta^*(p,u) \in F \Leftrightarrow \delta^*(q,u) \in F  \]
+Es decir, $p$ y $q$ son indistinguibles y $[p] = [q]$.
+\end{frame}
+
+\begin{frame}{Propiedad del Autómata $\White{M_m}$}
+
+\begin{block}{Identidad de lenguajes}
+$M = (Q,A,\delta,q_0 ,F)$ y $M_m$ es el autómata que agrupa los estados indistinguibles, entonces ambos aceptan el mismo lenguaje: $L(M) = L(M_n)$
+
+\end{block}
+
+La demostración es inmediata, ya que como $\delta_m([q],a) = [\delta(q,a)]$, entonces $\delta_m^*([q],u) = [\delta^*(q,u)]$.
+
+Después de leer $u$ desde $q_0$, $M$ llegará a $\delta^*(q_0,u)$ y $M_m$ si lee la misma palabra desde $[q_0]$ a $\delta_m^*([q_0],u) = [\delta^*(q_0,u)]$
+
+Como $[\delta^*(q_0,u)]\in F_m$ si y solo si $\delta^*(q_0,u)\in F$, entonces $u\in L(M)$ si y solo si $u\in L(M_m)$.
+
+\end{frame}
+
+\begin{frame}{Minimización de Autómatas: Indistinguibilidad}
+ \begin{block}{Teorema}
+  Si $M=(Q,A,\delta,q_0,F)$ y $M'=(Q',A,\delta',q'_0,F')$ aceptan el mismo lenguaje y $u,v\in A^*$ son tales que $\delta^*(q_0,u) = \delta^*(q_0,v)$, entonces
+  $q_i' = \delta'^*(q'_0,u)$ y $q_j'= \delta'^*(q'_0,v)$ son indistinguibles en $M'$.
+ \end{block}
+ 
+  
+  \pspicture(10,4)
+\psset{labelsep=1pt,fillstyle=solid,fillcolor=lyellow}
+
+\rput(1,0.5){$q'_i$ y $q'_j$ indistinguibles}
+\rput(2,1.2){$M$}
+\rput(6,1.2){$M'$}
+
+
+\rput(0,2.5){\circlenode{q0}{$q_0$}}
+
+
+\rput(2.5,2.5){\ovalnode{q}{$q$}}
+\ncarc[arcangle=20,fillstyle=none]{->}{q0}{q}\Aput{\scriptsize u}
+
+\ncarc[arcangle=-20,fillstyle=none]{->}{q0}{q}\Bput{\scriptsize v}
+
+
+\rput(5,2.5){\circlenode{q0p}{$q'_0$}}
+
+
+\rput(7.5,3.5){\ovalnode{qpi}{$q'_i$}}
+\rput(7.5,1.5){\ovalnode{qpj}{$q'_j$}}
+
+\ncarc[arcangle=20,fillstyle=none]{->}{q0p}{qpi}\Aput{\scriptsize u}
+
+\ncarc[arcangle=-20,fillstyle=none]{->}{q0p}{qpj}\Bput{\scriptsize v}
+
+\SpecialCoor
+\inicial{q0} \inicial{q0p}
+\NormalCoor
+\only<2->{
+\rput(4,2.5){\circlenode{r}{$r$}}
+\ncline{->}{q}{r}\Aput{$\scriptsize z$}
+}
+\only<2>{
+\rput(4,-0.5){$\delta^*(q_0,uz)\in F\Leftrightarrow \delta^*(q_0,vz)\in F $}
+}
+
+
+
+
+
+\only<3->{
+\rput(9.5,3.5){\circlenode{rpi}{$r'_i$}}
+\rput(9.5,1.5){\circlenode{rpj}{$r'_j$}}
+}
+
+\only<3>{
+\ncline{->}{qpi}{rpi}\Aput{$\scriptsize z$}
+\ncline{->}{qpj}{rpj}\Aput{$\scriptsize z$}
+
+\rput(4,-0.5){$\delta'^*(q'_0,uz)\in F\Leftrightarrow \delta'^*(q'_0,vz)\in F $}
+}
+
+
+
+\only<4>{
+
+
+\ncline[linecolor=red]{->}{qpi}{rpi}\Aput{$\scriptsize z$}
+\ncline[linecolor=red]{->}{qpj}{rpj}\Aput{$\scriptsize z$}
+
+\rput(4,-0.5){$\delta'^*(q'_i,z)\in F\Leftrightarrow \delta'^*(q'_j,z)\in F \,\,\,$ \alert{indistinguibles}}
+}
+\endpspicture
+\end{frame}
+ 
+\begin{frame}{Minimización de Autómatas: Indistinguibilidad}
+ \begin{block}{Teorema}
+  Si $M=(Q,A,\delta,q_0,F)$ y $M'=(Q',A,\delta',q'_0,F')$ aceptan el mismo lenguaje y $u,v\in A^*$ son tales que $\delta^*(q_0,u) = \delta^*(q_0,v)$, entonces
+  $q_i' = \delta'^*(q'_0,u)$ y $q_j'= \delta'^*(q'_0,v)$ son indistinguibles en $M'$.
+ \end{block}
+ \small
+ 
+Supongamos $z\in A^*$, entonces $\delta^*(q_0,uz) = \delta^*(\delta^*(q_0,u),z) = \delta^*(\delta^*(q_0,v),z) = \delta^*(q_0,vz)$.
+ 
+ 
+ Así, $uz\in L(M) \Leftrightarrow vz \in L(M)$. 
+ 
+ 
+ 
+ Como $L(M) = L(M')$, entonces $uz\in L(M') \Leftrightarrow vz \in L(M')$.
+ 
+ 
+\end{frame}
+
+
+
+\begin{frame}{Minimización de Autómatas: Indistinguibilidad}
+ \begin{block}{Teorema}
+  Si $M=(Q,A,\delta,q_0,F)$ y $M'=(Q',A,\delta',q'_0,F')$ aceptan el mismo lenguaje y $u,v\in A^*$ son tales que $\delta^*(q_0,u) = \delta^*(q_0,v)$, entonces
+  $q_i' = \delta'^*(q'_0,u)$ y $q_j'= \delta'^*(q'_0,v)$ son indistinguibles en $M'$.
+ \end{block}
+ 
+ 
+ 
+ \small
+ 
+ $uz\in L(M') \Leftrightarrow vz \in L(M')$.
+ 
+ 
+
+ 
+ Esto es equivalente a:
+ \[ \delta'^*(q_0',uz) \in F' \Leftrightarrow \delta'^*(q_0',uz) \in F'\]
+ \pause
+ Como $\delta'^*(q_0',uz) = \delta'^*(\delta'^*(q_0',u),z) = \delta'^*(q'_i,z)$ y $\delta'^*(q_0',vz) = \delta'^*(\delta'^*(q_0',v),z) = \delta'^*(q'_j,z)$, tenemos 
+ \[ \delta'^*(q_i',z) \in F' \Leftrightarrow \delta'^*(q_j',z) \in F'\]
+\noindent y $q'_i$ y $q'_j$ son indistinguibles en $M'$.
+\end{frame}
+
+
+\begin{slide}{Minimizaci\'on de Aut\'omatas}
+
+
+\begin{block}{Propiedad}
+{Un aut\'omata sin estados inaccesibles es {\bf minimal}
+si y solo si no tiene una pareja de estados distintos indistinguibles.}
+\end{block}
+
+
+
+
+Demostraremos que un aut\'omata no es minimal
+  $\Leftrightarrow$ tiene estados indistinguibles.
+
+\begin{itemize}
+   \item[\Red{$\Leftarrow$}] \gray Si {\verde $q_1$} y {\verde $q_2$} son estados indistinguibles distintos de
+   {\verde $M$}, entonces
+   el aut\'omata $M_m$ que agrupa los estados indistinguibles acepta el mismo lenguaje y tiene menos estados, ya que ahora, al menos,  $q_1$ y $q_2$ se han juntado en un solo estado.
+   
+  
+
+   Por tanto, {\verde $M$}
+   no ser\'{\i}a minimal.
+
+\end{itemize}
+\end{slide}
+
+\begin{slide}{Minimizaci\'on de Aut\'omatas}
+
+
+
+\begin{block}{Propiedad}
+{Un aut\'omata sin estados inaccesibles es {\bf minimal}
+si y solo si no tiene estados indistinguibles.}
+\end{block}
+
+\pause
+
+
+Demostraremos que un aut\'omata no es minimal
+  $\Leftrightarrow$ tiene estados indistinguibles.
+\begin{itemize}
+   \item[\Red{$\Rightarrow$}] \gray Si {\verde $M$} no es minimal existe otro aut\'omata
+   {\verde $M'$} con menos estados que acepta el mismo lenguaje.
+
+   Es f\'acil comprobar que exiten dos palabras {\verde $u,v\in A^*$}
+   tales que al leerlas en {\verde $M$} se llega a dos estados distintos
+   {\verde $p$} y {\verde $q$}; y al leerlas en {\verde $M'$} se llega al mismo estado
+   {\verde $p'$}.
+
+   Se puede comprobar que {\verde $p$} y {\verde $q$} tienen que ser indistinguibles,
+   ya que {\verde $M$} y {\verde $M'$} aceptan el mismo lenguaje.
+
+
+\end{itemize}
+
+\end{slide}
+
+\begin{frame}{Unicidad del Autómata Minimal}
+ \begin{block}{Teorema de Unicidad}
+  Si $M=(Q,A,\delta,q_0,F)$ y $M'= (Q',A,\delta',q_0',F')$ son dos autómatas minimales que aceptan el mismo lenguaje, entonces
+  son isomorfos, es decir existe una aplicación biyectiva $f: Q \rightarrow Q'$, tal que
+  \begin{itemize}
+   \item $f(q_0) = q_0'$
+   \item Si $\delta(q,a) = p$, entonces $\delta'(f(q),a) = f(p)$.
+   \item $f(F) = F'$
+  \end{itemize}
+
+ \end{block}
+
+\end{frame}
+
+\begin{frame}{Unicidad del Autómata Minimal (Demostración)}
+ 
+ \scriptsize
+ La demostración se basa en lo siguiente:  para cualquier estado $q\in Q$, este
+ estado es accesible. Por lo tanto existe una palabra $u_q\in A^*$ tal que $\delta^*(q_0,u_q) = q$. Entonces
+ hacemos $f(q) = \delta'^*(q_0',u_q)$. 
+ 
+ Esta aplicación no depende de la palabra $u_q\in A^*$ tal que $\delta^*(q_0,u_q) = q$, ya que no puede ser que $\delta^*(q_0,u_q) = q = \delta^*(q_0,v_q)$
+ y que $\delta'^*(q_0',u_q)   \neq \delta'^*(q_0',v_q)$, ya que entonces por un resultado anterior $\delta'^*(q_0',u_q)$ y $\delta'^*(q_0',v_q)$ serían indistiguibles, lo que contradice que sea minimal.
+ 
+\end{frame}
+
+\begin{frame}{Demostración (Cont.)} 
+ 
+ La aplicación es inyectiva, ya que si $f(q) = \delta'^*(q_0',u_q)=\delta'^*(q_0',u_p) = f(p)$, entonces como $M$ y $M'$ aceptan el mismo lenguaje, $p$ y $q$ son indistinguibles y como $M$ es minimal, son iguales.
+ 
+ La aplicación es biyectiva, ya que el número de estados es el mismo y la aplicación es inyectiva (el número de estados es también finito).
+ 
+\end{frame}
+
+
+
+\begin{frame}{Unicidad del Autómata Minimal (Cont.)}
+ 
+
+
+
+\begin{itemize}
+ \item Como podemos elegir $u_{q_0} = \epsilon$, tenemos que $f(q_0) = \delta'^*(q_0',\epsilon) = q_0'$.
+ 
+ \item Supongamos que $\delta(q,a) = p$, y sea $u_q$ la palabra tal que $\delta^*(q_0,u_q) = q$, está claro que $\delta^*(q_0,u_qa) = \delta(q,a) = p$. Luego, $f(q) = \delta'^*(q_0',u_q)$
+ y $f(p) = \delta'^*(q_0',u_qa) = \delta'(\delta'^*(q_0',u_q),a) = \delta'(f(q),a)$, 
+  
+  \item $f(F) = F'$ ya que ambos autómatas aceptan el mismo lenguaje. Si por ejemplo $q\in F$ y $f(q)\not\in F$, entonces $u_q$ es aceptada por $M$ y no por $M'$. 
+
+\end{itemize}
+
+
+\end{frame}
+
+
+{
+\begin{slide}{Identificaci\'on de Estados Indistinguibles}
+
+\vspace{-3mm}
+
+   Dos estados {\verde $p,q$} son {\blue distinguibles de nivel $n$} si y solo si
+   existe una palabra {\verde $u \in A^*$} de longitud menor o igual que
+   {\verde $n$}
+   tal que en el conjunto {\verde $\set{\delta^*(p,u),\delta^*(q,u)}$} hay un
+   estado final y otro no final.
+
+
+  \only<2->{ \gray Una pareja de estados es {\blue distinguible} si y solo si  es {\blue distinguible a nivel
+   $n$ para alg\'un $n \in \Nats$}.}
+
+   \only<3->{ \black
+   Las parejas {\blue distinguibles a nivel 0} son las formadas
+   por {\verde un estado final y otro no final.}}
+
+  \only<4->{\gray  Las parejas  {\verde $\set{p,q}$} {\blue distinguibles a nivel $n+1$}
+   son las que son distinguibles a nivel {\verde $n$} m\'as aquellas tales
+   que existe un {\verde $a \in A$} tal que {\verde $\set{\delta(p,a), \delta(q,a)}$}
+   es distinguible a  nivel {\verde $n$}.}
+
+
+ \pspicture(10,3)
+\psset{labelsep=1pt,fillstyle=solid,fillcolor=lyellow}
+
+\only<4->{\rput(0,2.5){\circlenode{p1}{p}}
+\rput(0,1){\circlenode{q1}{q}}}
+
+
+
+\only<4->{\rput(3,2.5){\circlenode[doubleline=true]{pp1}{p'}}
+\rput(3,1){\circlenode{qp1}{q'}}}
+
+
+\only<5>{\rput(1.5,2.5){\circlenode{p2}{p''}}
+\rput(1.5,1){\circlenode{q2}{q''}}
+}
+
+\psset{fillstyle=none}
+
+\only<4>{\ncarc{->}{p1}{pp1}\Aput{\scriptsize v}
+
+\ncarc{->}{q1}{qp1}\Aput{\scriptsize v}}
+
+
+
+
+\only<5>{
+\ncarc{->}{p1}{p2}\Aput{\scriptsize a}
+
+\ncarc{->}{q1}{q2}\Aput{\scriptsize a}
+
+\ncarc{->}{p2}{pp1}\Aput{\scriptsize u}
+
+\ncarc{->}{q2}{qp1}\Aput{\scriptsize u}
+}
+
+
+\rput(7,1.5){\begin{minipage}{6cm}
+\only<4->{Si $|v| = n+1$, entonces $v=au$ con $a\in A$ y $|u|=n$}
+
+\only<5>{
+Y podemos afirmar que existe $a\in A$ tal que  $\{\delta(q,a),\delta(q,a)\}$ son una pareja de estados distinguibles de nivel $n$.
+
+}
+\end{minipage}}
+
+
+\endpspicture
+   \end{slide}
+   }
+
+   \begin{frame}{Cálculo de Parejas de Estados Indistinguible}
+   \begin{block}{Procedimiento básico}
+   El conjunto de  parejas de estados distinguibles, $\cal D$ se pueden calcular, introduciendo las parejas de estados distinguibles a nivel 0, y después ejecutando un algoritmo que cada vez que garantice:
+   \begin{itemize}
+   \item Si $p,q$ son dos estados y la pareja $\{\delta(p,a),\delta(q,a)\}$ está en $\cal D$, entonce la pareja  $\{p,q\}$ también se introduce en
+    ${\cal D}$
+   \item Aparte de las iniciales, solo se introducen parejas en  $\cal D$ si ocurre lo anterior.
+   \end{itemize}
+  
+ \end{block}
+ 
+ \pspicture(10,3)
+\psset{labelsep=1pt,fillstyle=solid,fillcolor=lyellow}
+
+\rput(1,2.5){\circlenode{p1}{p}}
+\rput(1,1){\circlenode{q1}{q}}
+
+\rput(2.5,2.5){\circlenode{pp1}{p'}}
+\rput(2.5,1){\circlenode{qp1}{q'}}
+
+\psset{fillstyle=none}
+
+\ncarc{->}{p1}{pp1}\Aput{\scriptsize a}
+
+\ncarc{->}{q1}{qp1}\Aput{\scriptsize a}
+\rput(7,1.5){\begin{minipage}{7cm}\small Si $p',q'$ son distinguibles ($p',q'\in {\cal D}$) hay que hacer distinguibles a $p,q$  ($p,q\in {\cal D}$)
+\end{minipage}}
+
+
+\endpspicture
+
+
+ 
+ \end{frame}
+ 
+ 
+
+
+   \begin{frame}{Método efectivo}
+   
+  Primero calcular  las parejas distinguible de de nivel 0 y para toda pareja $\set{p,q}$ no etiquetada como distinguible, 
+ y todo  $a \in A$, se calcula $\set{\delta(p,a), \delta(q,a)}$. Si esta es una pareja distinguible se pone $\set{p,q}$
+ como distinguible, y si no lo es se añade $\set{p,q}$ a una lista de parejas asociados a la pareja  $\set{\delta(p,a), \delta(q,a)}$, para
+ poner $\set{p,q}$ como distinguible, si alguna vez $\set{\delta(p,a), \delta(q,a)}$ resulta ser una pareja distinguible.
+ 
+   \end{frame}
+   
+   
+   
+   
+{
+\begin{slide}{Identificaci\'on de Estados Indistinguibles}
+
+
+\vspace{-3mm}
+ {\em \blue Pareja de estados $\rightarrow$ variable
+booleana (distinguile ó marcada) inicialmente \alert{false} + lista de parejas de estados. Hacer la variable booleana true se especificará como marcarla}
+
+\only<2->{
+\begin{tabbing}
+\Red{1.} Eliminar estados inaccesibles.\\
+\Red{2.} \= Para  cada pareja de estados accesibles {\verde $\set{q_i ,q_j }$}\\
+    \>\Red{3.} \= Si uno de ellos es final y el otro no, marcar la pareja\\
+\Red{4.} \= Para cada pareja de estados accesibles {\verde $\set{q_i ,q_j}$} \\
+  \> \Red{5.} Para cada s\a'{\i}mbolo {\verde $a$} del alfabeto de entrada\\
+   \> \>    \Red{6.} \=Calcular los estados {\verde $q_k$}  y {\verde $q_l$}  a los que evoluciona el\\
+   \> \>  \>     aut\a'omata desde {\verde $q_i$}  y {\verde $q_j$} leyendo {\verde $a$}\\
+\>  \>  \Red{7.} \= Si {\verde $q_k \neq q_l$}  entonces\\
+    \>  \> \>     \Red{8.} \= Si la  {\verde $\set{q_k ,q_l }$} est\a'a marcada entonces
+    se       marca la pareja {\verde $\set{q_i ,q_j }$}
+    \\  \> \>  \> \>
+    y recursivamente todas     las parejas en la lista asociada.\\
+  \> \>   \Red{9.} Si la pareja {\verde $\set{q_k ,q_l }$} no est\a'a  marcada, se a\~nade la pareja \\
+\> \> \> {\verde $\set{q_i ,q_j }$} a la lista asociada a la
+pareja {\verde $\set{q_k ,q_l }$}
+\end{tabbing}
+
+
+{\em Es inmediato demostrar por inducción que este procedimiento encuentra todas las parejas de estados indistiguibles.
+}}
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{Ejemplo}
+
+\hspace*{-1cm}
+\begin{pspicture}(15,8)
+
+\rput(3.9,3.6){
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.0pt,arrows=->}
+\rput(1.8,3){\circlenode{a}{\blue \small $a$}}
+\rput(3.6,3){\circlenode{b}{\blue \small $b$}}
+\rput(5.4,3){\circlenode[doubleline=true]{c}{\blue \small $c$}}
+\only<1>{\rput(7.2,3){\circlenode{d}{\blue \small $d$}}}
+\only<2>{\rput(7.2,3){\circlenode[fillcolor=lgreen]{d}{\blue \small $d$}}}
+\rput(1.8,1.3){\circlenode{e}{\blue \small $e$}}
+\rput(3.6,1.3){\circlenode{f}{\blue \small $f$}}
+\rput(5.4,1.3){\circlenode{g}{\blue \small $g$}}
+\rput(7.2,1.3){\circlenode{h}{\blue \small $h$}}
+\ncline{a}{b}\Aput{\scriptsize $0$}
+\ncline{a}{f}\Aput{\scriptsize $1$}
+\ncline{b}{g}\aput(0.25){\scriptsize $0$}
+\ncline{b}{c}\Aput{\scriptsize $1$}
+\only<-2>{\ncline{d}{c}\Bput{\scriptsize $0$}
+\ncline{d}{g}\bput(0.25){\scriptsize $1$}}
+\ncline{h}{g}\Aput{\scriptsize $0$}
+\ncline{h}{c}\bput(0.25){\scriptsize $1$}
+\ncline{f}{c}\aput(0.25){\scriptsize $0$}
+\ncline{f}{g}\Bput{\scriptsize $1$}
+\ncline{e}{f}\Aput{\scriptsize $1$}
+\psset{fillstyle=none}
+\SpecialCoor
+\pscurve{->}([angle=225]g)([angle=270,nodesep=10pt]f)([angle=-35]e)
+\rput[bl]([angle=267,nodesep=8pt]f){\scriptsize 1}
+\pscurve{->}([angle=135]c)([angle=90,nodesep=13pt]b)([angle=45]a)
+\rput[bl]([angle=90,nodesep=14.5pt]b){\scriptsize $0$}
+\pscurve{->}([angle=-65]e)([angle=-90,nodesep=16pt]f)([angle=-90,nodesep=11pt]g)([angle=-135]h)
+\rput[bl]([angle=-90,nodesep=9pt]g){\scriptsize $0$}
+\inicial{a}\loopaut{c}{\scriptsize $1$}
+\pscurve{->}([angle=60]g)([angle=75,nodesep=13pt]g)([angle=90,nodesep=17pt]g)([angle=105,nodesep=13pt]g)([angle=120]g)
+\rput[bl]([angle=93,nodesep=18.5pt]g){\scriptsize $0$}
+\NormalCoor
+}
+
+\only<2->{\rput(5,2){\red El estado \verde $d$ \red es inaccesible}}
+\only<3->{\rput(5,1){\red y se elimina}}
+\end{pspicture}
+
+\end{slide}
+}
+
+{
+\begin{slide}{Ejemplo}
+
+\hspace*{-1cm}
+\begin{pspicture}(15,8)
+
+\rput(4.9,4.2){
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.0pt,arrows=->}
+\rput(1.8,3){\circlenode{a}{\blue  $a$}}
+\rput(3.6,3){\circlenode{b}{\blue  $b$}}
+\rput(5.4,3){\circlenode[doubleline=true]{c}{\blue $c$}}
+\rput(1.8,1.3){\circlenode{e}{\blue  $e$}}
+\rput(3.6,1.3){\circlenode{f}{\blue  $f$}}
+\rput(5.4,1.3){\circlenode{g}{\blue  $g$}}
+\rput(7.2,1.3){\circlenode{h}{\blue  $h$}}
+\ncline{a}{b}\Aput{\small $0$}
+\ncline{a}{f}\Aput{\small $1$}
+\ncline{b}{g}\aput(0.25){\small $0$}
+\ncline{b}{c}\Aput{\small $1$}
+\ncline{h}{g}\Aput{\small $0$}
+\ncline{h}{c}\bput(0.25){\small $1$}
+\ncline{f}{c}\aput(0.25){\small $0$}
+\ncline{f}{g}\Bput{\small $1$}
+\ncline{e}{f}\Aput{\small $1$}
+\psset{fillstyle=none}
+\SpecialCoor
+\pscurve{->}([angle=225]g)([angle=270,nodesep=10pt]f)([angle=-35]e)
+\rput[bl]([angle=267,nodesep=8pt]f){\small 1}
+\pscurve{->}([angle=135]c)([angle=90,nodesep=13pt]b)([angle=45]a)
+\rput[bl]([angle=90,nodesep=14.5pt]b){\small $0$}
+\pscurve{->}([angle=-65]e)([angle=-90,nodesep=16pt]f)([angle=-90,nodesep=11pt]g)([angle=-135]h)
+\rput[bl]([angle=-90,nodesep=9pt]g){\small $0$}
+\inicial{a}\loopaut{c}{\small $1$}
+\pscurve{->}([angle=60]g)([angle=75,nodesep=13pt]g)([angle=90,nodesep=17pt]g)([angle=105,nodesep=13pt]g)([angle=120]g)
+\rput[bl]([angle=93,nodesep=18.5pt]g){\small $0$}
+\NormalCoor
+}%
+
+\only<1->{%
+\rput(1.6,0.6){a}%
+ \rput(2.8,0.6){b}%
+\rput(4.0,0.6){c}%
+\rput(5.2,0.6){e}%
+\rput(6.4,0.6){f}%
+\rput(7.6,0.6){g}%
+}%
+
+\only<2->{%
+\rput(0.6,1.6){h}%
+ \rput(0.6,2.8){g}%
+\rput(0.6,4.0){f}%
+\rput(0.6,5.2){e}%
+\rput(0.6,6.4){c}%
+\rput(0.6,7.6){b}%
+}%
+\only<3->{%
+ \psline(1,1)(8.2,1)%
+  \psline(1,2.2)(8.2,2.2)%
+\psline(1,3.4)(7,3.4)%
+\psline(1,4.6)(5.8,4.6)%
+\psline(1,5.8)(4.6,5.8)%
+\psline(1,7)(3.4,7)%
+\psline(1,8.2)(2.2,8.2)%
+\psline(1,1)(1,8.2)%
+  \psline(2.2,1)(2.2,8.2)%
+\psline(3.4,1)(3.4,7)%
+\psline(4.6,1)(4.6,5.8)%
+\psline(5.8,1)(5.8,4.6)%
+\psline(7,1)(7,3.4)%
+\psline(8.2,1)(8.2,2.2)%
+}%
+
+\only<4->{%
+\psframe[fillstyle=solid,fillcolor=lgreen](1,5.8)(2.2,7)%
+\psframe[fillstyle=solid,fillcolor=lgreen](2.2,5.8)(3.4,7)%
+\psframe[fillstyle=solid,fillcolor=lgreen](3.4,4.6)(4.6,5.8)%
+\psframe[fillstyle=solid,fillcolor=lgreen](3.4,3.4)(4.6,4.6)%
+\psframe[fillstyle=solid,fillcolor=lgreen](3.4,2.2)(4.6,3.4)%
+\psframe[fillstyle=solid,fillcolor=lgreen](3.4,1)(4.6,2.2)%
+\psdots[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](1.6,6.4)(2.8,6.4)(4,5.2)(4,4)(4,2.8)(4,1.6)%
+}%
+
+
+
+\only<6|handout:0>{ \rput(10.5,2.5){g}\rput(10.5,1.5){b}%
+{\psdot[dotsize=0.3,linecolor=blue](2.8,2.8)}%
+}%
+
+\only<6->{ \psline(10,1)(10,3.5) \psline(9.5,3)(12,3)%
+\rput(10.5,3.3){0}\rput(11.5,3.3){1}%
+\only<-7|handout:0>{\rput(9.7,1.5){a}\rput(9.7,2.5){h}}%
+\only<-7>{\psframe[fillstyle=solid,fillcolor=lyellow](1,1)(2.2,2.2)%
+}}%
+
+
+
+
+\only<7->{ \rput(2.8,3.1){(h,a)}%
+\only<7|handout:0>{\rput(11.5,2.5){c}\rput(11.5,1.5){f}%
+\psdot[dotsize=0.3,linecolor=blue](4,4)}%
+}%
+
+\only<8->{%
+\psframe[fillstyle=solid,fillcolor=lgreen](1,1)(2.2,2.2)%
+\psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](1.6,1.6)%
+% \psframe[fillstyle=solid,fillcolor=lgreen](3.4,3.4)(4.6,4.6)
+% \psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](4,4)
+\psframe[fillstyle=solid,fillcolor=lyellow](2.2,1)(3.4,2.2)%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](9.5,1)(9.9,2.8)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](11.1,1)(12,2.8)
+\only<-9|handout:0>{\rput(9.7,1.5){b}\rput(9.7,2.5){h}}%
+\only<8|handout:0>{\rput(10.5,2.5){g}\rput(10.5,1.5){g}}%
+}%
+
+\only<9->{%
+\psframe[fillstyle=solid,fillcolor=white,linecolor=white](10.1,1)(11,2.8)%
+\only<9|handout:0>{\rput(11.5,2.5){c}\rput(11.5,1.5){c}}%
+}%
+
+\only<10->{%
+\psframe[fillstyle=solid,fillcolor=lgreen](2.2,1)(3.4,2.2)%
+\psframe[fillstyle=solid,fillcolor=lyellow](4.6,1)(5.8,2.2)%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](9.5,1)(9.9,2.8)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](11.1,1)(12,2.8)
+\only<-11|handout:0>{\rput(9.7,1.5){e}\rput(9.7,2.5){h}}%
+\only<10|handout:0>{\rput(10.5,1.5){h}\rput(10.5,2.5){g}}%
+\only<10>{\psdot[dotsize=0.3,linecolor=blue](7.6,1.6)}%
+}%
+
+\only<11->{%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](10.1,1)(11,2.8)
+\only<11|handout:0>{\rput(11.5,1.5){f}\rput(11.5,2.5){c}}%
+\only<11>{\psdot[dotsize=0.3,linecolor=blue](4,4)}%
+\rput(7.6,1.9){(h,e)}%
+}%
+
+
+\only<12->{%
+\psframe[fillstyle=solid,fillcolor=lgreen](4.6,1)(5.8,2.2)%
+\psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](5.2,1.6)%
+% \psframe[fillstyle=solid,fillcolor=lgreen](3.4,3.4)(4.6,4.6)
+% \psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](4,4)
+\psframe[fillstyle=solid,fillcolor=lyellow](5.8,1)(7,2.2)%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](9.5,1)(9.9,2.8)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](11.1,1)(12,2.8)
+\only<12|handout:0>{\rput(9.7,1.5){f}\rput(9.7,2.5){h}}%
+\only<12|handout:0>{\rput(10.5,1.5){c}\rput(10.5,2.5){g}}%
+\only<12>{\psdot[dotsize=0.3,linecolor=blue](4,2.8)}%
+}%
+
+
+
+\only<13->{%
+\psframe[fillstyle=solid,fillcolor=lgreen](5.8,1)(7,2.2)%
+\psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](6.4,1.6)%
+% \psframe[fillstyle=solid,fillcolor=lgreen](3.4,2.2)(4.6,3.4)
+% \psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](4,2.8)
+\psframe[fillstyle=solid,fillcolor=lyellow](7,1)(8.2,2.2)%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](9.5,1)(9.9,2.8)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](11.1,1)(12,2.8)
+\only<-14|handout:0>{\rput(9.7,1.5){g}\rput(9.7,2.5){h}}%
+\only<13|handout:0>{\rput(10.5,1.5){g}\rput(10.5,2.5){g}}%
+\rput(7.6,1.9){(h,e)}%
+}%
+
+\only<14->{%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](10.1,1)(11,2.8)
+\only<14|handout:0>{\rput(11.5,1.5){e}\rput(11.5,2.5){c}}%
+\only<14>{\psdot[dotsize=0.3,linecolor=blue](4,5.2)}%
+}%
+
+
+
+\only<15->{%
+\psframe[fillstyle=solid,fillcolor=lgreen](7,1)(8.2,2.2)%
+\psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](7.6,1.6)%
+% \psframe[fillstyle=solid,fillcolor=lgreen](3.4,4.6)(4.6,5.8)
+% \psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](4,5.2)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](9.5,1)(9.9,2.8)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](11.1,1)(12,2.8)
+ \only<15|handout:0>{\rput(7,4){\bf \large \blue (h,e)}}%
+}%
+
+\only<16->{%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](6.6,3.8)(8,4.2)
+\psframe[fillstyle=solid,fillcolor=lyellow](1,2.2)(2.2,3.4)%
+\only<-17|handout:0>{\rput(9.7,1.5){a}\rput(9.7,2.5){g}}%
+\only<16|handout:0>{\rput(10.5,1.5){b}\rput(10.5,2.5){g}}%
+\only<16>{\psdot[dotsize=0.3,linecolor=blue](2.8,2.8)}%
+}%
+
+
+
+\only<17->{%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](10.1,1)(11,2.8)
+\only<17|handout:0>{\rput(11.5,1.5){f}\rput(11.5,2.5){e}}%
+\rput(2.8,2.7){(g,a)}%
+\only<17>{\psdot[dotsize=0.3,linecolor=blue](5.2,4)}%
+}%
+
+\only<18->{%
+% \psdot[dotsize=0.3,linecolor=white](5.2,4)
+\psframe[fillstyle=solid,fillcolor=lyellow](2.2,2.2)(3.4,3.4)%
+\psframe[fillstyle=solid,fillcolor=lgreen](1,2.2)(2.2,3.4)%
+\rput(2.8,2.7){(g,a)} \rput(2.8,3.1){(h,a)}%
+\psframe[fillstyle=solid,fillcolor=white,linecolor=white](9.5,1)(9.9,2.8)%
+\psframe[fillstyle=solid,fillcolor=white,linecolor=white](11.1,1)(12,2.8)%
+\only<-19|handout:0>{\rput(9.7,1.5){b}\rput(9.7,2.5){g}}%
+\only<18|handout:0>{\rput(10.5,1.5){g}\rput(10.5,2.5){g}}%
+\rput(5.2,4.3){(g,a)}%
+}%
+
+\only<19->{%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](10.1,1)(11,2.8)
+\only<19|handout:0>{\rput(11.5,1.5){c}\rput(11.5,2.5){e}}%
+\only<19>{\psdot[dotsize=0.3,linecolor=blue](4,5.2)}%
+}%
+
+\only<20->{%
+\psframe[fillstyle=solid,fillcolor=lgreen](2.2,2.2)(3.4,3.4)%
+\psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](2.8,2.8)%
+% \psframe[fillstyle=solid,fillcolor=lgreen](3.4,4.6)(4.6,5.8)
+% \psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](4,5.2)
+}%
+
+\only<20|handout:0>{\rput(7,4){\bf \large {\blue (h,a)} (g,a)}}%
+
+
+\only<21|handout:0>{ \rput(7,4){\bf \large \blue  (g,a)}%
+}%
+
+\only<22->{%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](6.2,3.8)(8,4.2)
+\psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](1.6,2.8)%
+\psframe[fillstyle=solid,fillcolor=lyellow](4.6,2.2)(5.8,3.4)%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](9.5,1)(9.9,2.8)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](11.1,1)(12,2.8)
+\only<22|handout:0>{\rput(9.7,1.5){e}\rput(9.7,2.5){g}}%
+\only<22|handout:0>{\rput(10.5,1.5){h}\rput(10.5,2.5){g}}%
+\only<22>{\psdot[dotsize=0.3,linecolor=blue](7.6,1.6)}%
+}%
+
+\only<23->{%
+\psframe[fillstyle=solid,fillcolor=lgreen](4.6,2.2)(5.8,3.4)%
+\psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](5.2,2.8)%
+% \psframe[fillstyle=solid,fillcolor=lgreen](7,1)(8.2,2.2)
+% \psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](7.6,1.6)
+\psframe[fillstyle=solid,fillcolor=lyellow](5.8,2.2)(7,3.4)%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](9.5,1)(9.9,2.8)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](10.1,1)(11,2.8)
+\only<23|handout:0>{\rput(9.7,1.5){f}\rput(9.7,2.5){g}}%
+\only<23|handout:0>{\rput(10.5,1.5){c}\rput(10.5,2.5){g}}%
+\only<23>{\psdot[dotsize=0.3,linecolor=blue](4,2.8)}%
+}%
+
+\only<24->{%
+\psframe[fillstyle=solid,fillcolor=lgreen](5.8,2.2)(7,3.4)%
+\psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](6.4,2.8)%
+% \psframe[fillstyle=solid,fillcolor=lgreen](3.4,2.2)(4.6,3.4)
+% \psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](4,2.8)
+\psframe[fillstyle=solid,fillcolor=lyellow](1,3.4)(2.2,4.6)%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](9.5,1)(9.9,2.8)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](10.1,1)(11,2.8)
+\only<24|handout:0>{\rput(9.7,1.5){a}\rput(9.7,2.5){f}}%
+\only<24|handout:0>{\rput(10.5,1.5){b}\rput(10.5,2.5){c}}%
+\only<24>{\psdot[dotsize=0.3,linecolor=blue](2.8,6.4)}%
+}%
+
+
+\only<25->{%
+\psframe[fillstyle=solid,fillcolor=lgreen](1,3.4)(2.2,4.6)%
+\psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](1.6,4)%
+% \psframe[fillstyle=solid,fillcolor=lgreen](2.2,5.8)(3.4,7)
+% \psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](2.8,6.4)
+\psframe[fillstyle=solid,fillcolor=lyellow](2.2,3.4)(3.4,4.6)%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](9.5,1)(9.9,2.8)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](10.1,1)(11,2.8)
+\only<25|handout:0>{\rput(9.7,1.5){b}\rput(9.7,2.5){f}}%
+\only<25|handout:0>{\rput(10.5,1.5){g}\rput(10.5,2.5){c}}%
+\only<25>{\psdot[dotsize=0.3,linecolor=blue](4,2.8)}%
+}%
+
+\only<26->{%
+\psframe[fillstyle=solid,fillcolor=lgreen](2.2,3.4)(3.4,4.6)%
+\psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](2.8,4)%
+% \psframe[fillstyle=solid,fillcolor=lgreen](3.4,2.2)(4.6,3.4)
+% \psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](4,2.8)
+\psframe[fillstyle=solid,fillcolor=lyellow](4.6,3.4)(5.8,4.6)%
+\rput(5.2,4.3){(g,a)}%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](9.5,1)(9.9,2.8)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](10.1,1)(11,2.8)
+\only<26|handout:0>{\rput(9.7,1.5){e}\rput(9.7,2.5){f}}%
+\only<26|handout:0>{\rput(10.5,1.5){h}\rput(10.5,2.5){c}}%
+\only<26>{\psdot[dotsize=0.3,linecolor=blue](4,1.6)}%
+}%
+
+\only<27->{ \only<27|handout:0>{\rput(7,4){\bf \large \blue (g,a)}}%
+\psframe[fillstyle=solid,fillcolor=lgreen](4.6,3.4)(5.8,4.6)%
+\psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](5.2,4)%
+% \psframe[fillstyle=solid,fillcolor=lgreen](3.4,1)(4.6,2.2)
+% \psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](4,1.6)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](9.5,1)(9.9,2.8)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](10.1,1)(11,2.8)
+}%
+
+
+\only<28->{%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](6.2,3.8)(8,4.2)
+\psframe[fillstyle=solid,fillcolor=lyellow](1,4.6)(2.2,5.8)%
+\only<-29|handout:0>{\rput(9.7,1.5){a}\rput(9.7,2.5){e}}%
+\only<28|handout:0>{\rput(10.5,1.5){b}\rput(10.5,2.5){h}}%
+\only<28>{\psdot[dotsize=0.3,linecolor=blue](2.8,1.6)}%
+}%
+
+\only<29->{%
+% \psdot[dotsize=0.3,linecolor=lgreen](2.8,1.6)
+\rput(2.8,1.9){(e,a)}%
+\psframe[fillstyle=solid,fillcolor=white,linecolor=white](10.1,1)(11,2.8)%
+\only<29|handout:0>{\rput(11.5,2.5){f}\rput(11.5,1.5){f}}%
+}%
+
+\only<30->{%
+\psframe[fillstyle=solid,fillcolor=lgreen](1,4.6)(2.2,5.8)%
+\psframe[fillstyle=solid,fillcolor=lyellow](2.2,4.6)(3.4,5.8)%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](9.5,1)(9.9,2.8)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](11.1,1)(12,2.8)
+\only<30|handout:0>{\rput(9.7,1.5){b}\rput(9.7,2.5){e}%
+\rput(10.5,1.5){g}\rput(10.5,2.5){h}}%
+\only<30>{\psdot[dotsize=0.3,linecolor=blue](7.6,1.6)}%
+}%
+
+\only<31->{
+\psframe[fillstyle=solid,fillcolor=lgreen](2.2,4.6)(3.4,5.8)%
+\psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](2.8,5.2)%
+% \psframe[fillstyle=solid,fillcolor=lgreen](7,1)(8.2,2.2)
+% \psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](7.6,1.6)
+\psframe[fillstyle=solid,fillcolor=lyellow](1,7)(2.2,8.2)%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](9.5,1)(9.9,2.8)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](10.1,1)(11,2.8)
+\only<31|handout:0>{\rput(9.7,1.5){a}\rput(9.7,2.5){b}%
+\rput(10.5,1.5){b}\rput(10.5,2.5){g}}%
+\only<31>{\psdot[dotsize=0.3,linecolor=blue](2.8,2.8)}%
+}%
+
+
+\only<32->{%
+\psframe[fillstyle=solid,fillcolor=lgreen](1,7)(2.2,8.2)%
+\psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](1.6,7.6)%
+% \psframe[fillstyle=solid,fillcolor=lgreen](2.2,2.2)(3.4,3.4)
+% \psdot[dotstyle=+,dotangle=45,dotsize=.7,linecolor=red](2.8,2.8)
+\rput(8.8,4){\bf \huge \blue  b $\equiv$ h, $\quad$ a   $\equiv$ e}%
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](9.5,1)(9.9,2.8)
+% \psframe[fillstyle=solid,fillcolor=white,linecolor=white](10.1,1)(11,2.8)
+}%
+
+\end{pspicture}
+
+\end{slide}
+}
+
+
+\begin{slide}{Construcci\'on del Aut\'omata Minimal}
+
+El aut\'omata minimal se construye identificando los estados
+indistinguibles.
+
+Si el aut\'omata original es {\verde $M = (Q,A,\delta,q_0 ,F)$},
+
+{\verde $R$} es la relaci\'on de equivalencia de
+indistinguibilidad entre estados
+
+{\verde $[q]$} la clase de equivalencia asociada al estado {\verde
+$q$},
+
+El nuevo aut\'omata, {\verde $M_m =  (Q_m,A,\delta_m,q_0^m ,F_m)$}
+tiene los siguientes elementos,
+
+\verde
+\begin{itemize}
+
+\item  \mbox{}\hspace{-1mm}\verde      $Q_m = \set{[q] \st q
+\mbox{ es accesible desde } q_0 }$
+
+
+
+\item      \mbox{}\hspace{-1mm}\verde     $F_m = \set{[q] \st q
+\in F}$
+
+
+
+\item      \mbox{}\hspace{-1mm}\verde     $\delta_m([q],a) =
+[\delta(q,a)]$
+
+
+\item      \mbox{}\hspace{-1mm}\verde   $q_0^m = [q_0]$
+\end{itemize}
+
+\gray
+
+Este autómata es minimal ya que no tiene parejas de estados indistinguibles: Si $[p]$ y $[q]$ son indistinguibles como $\delta_m^*([p],u)= [\delta^*(p,u)]$ y $\delta_m^*([q],u)= [\delta^*(q,u)]$, entonces $p$ y $q$ son indistinguibles en $M$ y $[p] = [q]$, por lo que $M_m$ no tiene parejas de estados indistiguibles distintos.
+
+\end{slide}
+
+
+{
+\begin{slide}{Ejemplo: Autómata Minimal}
+
+
+\begin{pspicture}(15,8)
+
+\rput(0,4.3){
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.0pt,arrows=->}
+\only<1>{\rput(1.8,3){\circlenode{a}{\blue \small $a$}}}
+\only<2->{\rput(1.8,3){\circlenode[fillcolor=lred]{a}{\blue \small $a$}}}
+\only<1>{\rput(3.6,3){\circlenode{b}{\blue \small $b$}}}
+\only<2->{\rput(3.6,3){\circlenode[fillcolor=lgreen]{b}{\blue \small $b$}}}
+\rput(5.4,3){\circlenode[doubleline=true]{c}{\blue \small $c$}}
+\only<1>{\rput(1.8,1.3){\circlenode{e}{\blue \small $e$}}}
+\only<2->{\rput(1.8,1.3){\circlenode[fillcolor=lred]{e}{\blue \small $e$}}}
+\rput(3.6,1.3){\circlenode{f}{\blue \small $f$}}
+\rput(5.4,1.3){\circlenode{g}{\blue \small $g$}}
+\only<1>{\rput(7.2,1.3){\circlenode{h}{\blue \small $h$}}}
+\only<2->{\rput(7.2,1.3){\circlenode[fillcolor=lgreen]{h}{\blue \small $h$}}}
+\ncline{a}{b}\Aput{\scriptsize $0$}
+\ncline{a}{f}\Aput{\scriptsize $1$}
+\ncline{b}{g}\aput(0.25){\scriptsize $0$}
+\ncline{b}{c}\Aput{\scriptsize $1$}
+\ncline{h}{g}\Aput{\scriptsize $0$}
+\ncline{h}{c}\bput(0.25){\scriptsize $1$}
+\ncline{f}{c}\aput(0.25){\scriptsize $0$}
+\ncline{f}{g}\Bput{\scriptsize $1$}
+\ncline{e}{f}\Aput{\scriptsize $1$}
+\psset{fillstyle=none}
+\SpecialCoor
+\pscurve{->}([angle=225]g)([angle=270,nodesep=10pt]f)([angle=-35]e)
+\rput[bl]([angle=267,nodesep=8pt]f){\scriptsize 1}
+\pscurve{->}([angle=135]c)([angle=90,nodesep=13pt]b)([angle=45]a)
+\rput[bl]([angle=90,nodesep=14.5pt]b){\scriptsize $0$}
+\pscurve{->}([angle=-65]e)([angle=-90,nodesep=16pt]f)([angle=-90,nodesep=11pt]g)([angle=-135]h)
+\rput[bl]([angle=-90,nodesep=9pt]g){\scriptsize $0$}
+\inicial{a}\loopaut{c}{\scriptsize $1$}
+\pscurve{->}([angle=60]g)([angle=75,nodesep=13pt]g)([angle=90,nodesep=17pt]g)([angle=105,nodesep=13pt]g)([angle=120]g)
+\rput[bl]([angle=93,nodesep=18.5pt]g){\scriptsize $0$}
+\NormalCoor
+}
+
+ \only<2->{\rput(10.5,7){
+ \hspace{0.6cm}\bf \Huge \blue \begin{minipage}[b]{3cm} b $\equiv$ h, \\ a   $\equiv$ e \end{minipage}}}
+
+\only<3->{
+\rput(0,-0.3){
+\psset{fillstyle=solid,fillcolor=lyellow,labelsep=1.0pt,arrows=->}
+{\rput(1.8,3){\ovalnode{a}{\blue \small $\{a,e\}$}}}
+{\rput(4.2,3){\ovalnode{b}{\blue \small $\{b,h\}$}}}
+\rput(6.4,3){\circlenode[doubleline=true]{c}{\blue \small $c$}}
+\rput(4.2,1.2){\circlenode{f}{\blue \small $f$}}
+\rput(6.4,1.2){\circlenode{g}{\blue \small $g$}}
+\ncline{a}{b}\Aput{\scriptsize $0$}
+\ncline{a}{f}\Aput{\scriptsize $1$}
+\ncline{b}{g}\aput(0.25){\scriptsize $0$}
+\ncline{b}{c}\Aput{\scriptsize $1$}
+\ncline{f}{c}\aput(0.25){\scriptsize $0$}
+\ncline{f}{g}\Bput{\scriptsize $1$}
+\psset{fillstyle=none}
+\SpecialCoor
+\pscurve{->}([angle=135]c)([angle=90,nodesep=13pt]b)([angle=45]a)
+\rput[bl]([angle=90,nodesep=14.5pt]b){\scriptsize $0$}
+\nccurve[angleA=-110,angleB=-90]{g}{a}\Bput{\scriptsize $1$}
+
+\inicial{a}\loopaut{c}{\scriptsize $1$}
+\loopaut{g}{\scriptsize $0$}
+\NormalCoor
+}
+}
+
+
+\end{pspicture}
+
+\end{slide}
+}
+
+
+
+\end{document}

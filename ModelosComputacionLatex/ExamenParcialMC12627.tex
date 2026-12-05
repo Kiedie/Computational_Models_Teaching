@@ -1,0 +1,119 @@
+\documentclass[a4paper,12pts]{report}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{anysize}
+\usepackage{graphicx}
+\usepackage{latexsym}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{color}
+\usepackage{tikz}
+\usetikzlibrary{automata,positioning,arrows.meta}
+
+\setlength{\parindent}{0pt}
+\marginsize{3cm}{3cm}{1cm}{3cm}
+
+\newcommand {\Real}{I\hspace{-1mm}R}
+\pagestyle{empty}
+
+\begin{document}
+\begin{minipage}{.25\textwidth}
+$$\includegraphics[width=2\textwidth]{ugr}$$
+\end{minipage}%
+\begin{minipage}{.75\textwidth} 
+
+\flushright
+
+\vspace{0.4cm}
+
+{\Large \textbf{Modelos de Computación}}
+
+{\large \textbf{DGIIM (Curso 26/27)}}
+
+\end{minipage}
+\vspace{1cm}
+
+\centerline{{\Large \textbf{Segundo Examencillo}}}
+
+\vspace{1.5cm}
+
+\begin{enumerate}
+
+    \item
+    (\textbf{5 puntos}) Utilizando el lema de bombeo, demuestre que los siguientes lenguajes \textbf{no son regulares}:
+
+    \begin{enumerate}
+        \item
+        (\textbf{1,25 puntos}) $L_1 = \{a^{n^2} : n \in \mathbb{N}\}$
+
+        \item
+        (\textbf{1,25 puntos}) $L_2 =\{a^n b^m : n \neq m\}$
+
+        \item
+        (\textbf{1,25 puntos}) $L_3 =\{w \in \{a,b\}^* : w = w^{-1}\}$
+
+        \item
+        (\textbf{1,25 puntos}) $L_4 =\{0^i b^j : i=2j \; \text{ó} \;  2i=j \}$
+    \end{enumerate}
+
+    \vspace{0.2cm}
+
+    \item
+    (\textbf{5 puntos}) Compruebe si los siguientes autómatas son equivalentes. Justifique el procedimiento seguido.
+
+    \vspace{0.5cm}
+
+    \begin{center}
+    \begin{tikzpicture}[->,>=Stealth,shorten >=1pt,auto,
+        node distance=1.4cm,semithick,
+        every state/.style={minimum size=0.75cm,inner sep=1pt,font=\small}]
+
+      % Autómata de la izquierda
+      \node[state,initial,accepting,initial text=] (q0) at (0,0)     {$q_0$};
+      \node[state] (q1) at (1.4,1.2)  {$q_1$};
+      \node[state] (q2) at (1.4,-1.2) {$q_2$};
+      \node[state] (q3) at (2.8,0)    {$q_3$};
+      \node[state] (q4) at (4.2,1.2)  {$q_4$};
+      \node[state] (q5) at (4.2,-1.2) {$q_5$};
+      \node[state,accepting] (q6) at (5.6,0) {$q_6$};
+
+      \path (q0) edge node {$a$} (q1)
+            (q0) edge node[pos=0.4,above] {$b$} (q3)
+            (q1) edge node[pos=0.4,right] {$a$} (q3)
+            (q1) edge node {$b$} (q4)
+            (q2) edge node[pos=0.4,left] {$a$} (q0)
+            (q2) edge node[pos=0.4,right] {$b$} (q3)
+            (q4) edge node {$a$} (q6)
+            (q4) edge node[pos=0.4,left] {$b$} (q3)
+            (q5) edge node[pos=0.4,right] {$a$} (q3)
+            (q5) edge node[above] {$b$} (q2)
+            (q6) edge node[pos=0.4,above] {$b$} (q3)
+            (q6) edge node[pos=0.4,left] {$a$} (q5);
+
+      % Autómata de la derecha
+      \node[state,initial,accepting,initial text=] (p0) at (7.6,0)  {$p_0$};
+      \node[state] (p1) at (9.1,0)  {$p_1$};
+      \node[state] (p2) at (10.6,0) {$p_2$};
+      \node[state,accepting] (p3) at (9.1,-1.6) {$p_3$};
+
+      \path (p0) edge node {$a$} (p1)
+            (p1) edge node {$b$} (p2)
+            (p2) edge[bend right=50] node[above] {$a$} (p0)
+            (p3) edge node[pos=0.4,left] {$a$} (p1)
+            (p3) edge node[pos=0.4,below] {$b$} (p2);
+    \end{tikzpicture}
+    \end{center}
+
+
+    
+
+\newpage
+
+    \item
+    \input{flex_agenda}
+
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,2235 @@
+% !LW recipe = pstricks
+% \documentclass[dvips,handout]{beamer}
+ \documentclass[dvips]{beamer}
+
+% \usepackage{ucs}
+% \usepackage[utf8x]{inputenc}
+
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+
+\mode<presentation> {
+  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Warsaw}
+
+% \usecolortheme{seahorse}
+
+  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+
+
+\setbeamercolor{math text}{fg=green!50!black}
+\setbeamercolor{normal text in math text}{parent=math text}
+
+\usepackage{colordvi}
+
+% \documentclass[ps,ic-bn,accumulate]{prosper}
+
+\usepackage{pstricks,pst-node,pst-text,pst-3d,pst-tree}
+%\usepackage{amsmath}
+\usepackage{mathptm}
+
+\usepackage{pifont}
+
+\usepackage{epsfig}
+\usepackage{fancybox}
+\usepackage{epic,eepic}
+
+\usepackage{pifont}
+% \usepackage[usenames]{color}
+\usepackage{multicol}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{colordvi}
+
+ \usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+% comandos
+
+\newcommand{\p}{^\prime}
+\newcommand{\tp}{\textbf{T}$^\prime$}
+
+
+\newcommand{\loopaut}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[bl]([angle=60,nodesep=10pt]#1){#2}}
+
+
+
+\newcommand{\loopautb}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[br]([angle=120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\lowloop}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tl]([angle=-60,nodesep=10pt]#1){#2}}
+
+\newcommand{\lowloopb}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tr]([angle=-120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\rigloop}[2]{
+\pscurve{->}([angle=30]#1)([angle=15,nodesep=15pt]#1)([angle=0,nodesep=18pt]#1)([angle=-15,nodesep=15pt]#1)([angle=-30]#1)
+\rput[tl]([angle=0,nodesep=20pt]#1){#2}}
+
+\newcommand{\pasabatras}[4]{
+\pscurve{->}([angle=225]#1)([angle=270,nodesep=15pt]#2)([angle=-45]#3)
+\rput[bl]([angle=270,nodesep=13pt]#2){#4}}
+
+\newcommand{\inicial}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=180,nodesep=5pt]#1)([angle=180]#1)}
+
+
+\newcommand{\iniciald}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=0,nodesep=5pt]#1)([angle=0]#1)}
+
+\newrgbcolor{lyellow}{1 1 0.7}\newrgbcolor{lgreen}{0.75 1 0.75}
+\newrgbcolor{verde}{0.1 0.5 0.0}
+\newrgbcolor{rojos}{0.7 0.2 0.2}
+\newrgbcolor{gris}{0.6 0.6 0.6}
+\newrgbcolor{naranja}{1.0 0.6 0.6}
+
+
+\newrgbcolor{grisclaro}{0.6 0.6 0.6}
+
+
+\newcommand{\pasaaltras}[4]{
+\pscurve{->}([angle=135]#1)([angle=90,nodesep=20pt]#2)([angle=45]#3)
+\rput[bl]([angle=90,nodesep=22pt]#2){#4}}
+
+
+\newcommand{\BF}[1]{{\bf  #1:}\hspace{1em}\ignorespaces}
+\newcommand{\SP}{\par\bigskip\noindent}
+\newcommand{\LINE}{\noindent\rule[0.0in]{3.7in}{0.5pt}\vspace{0.1cm}}
+
+
+\newrgbcolor{lred}{1 0.7 0.7}
+\newcommand{\heading}[1]{
+  \begin{center}
+    \large
+    \shadowbox{{\RoyalBlue{#1}}}
+  \end{center}
+  \vspace{1ex minus 1ex} }
+
+
+        % actually see the overlays.
+
+
+
+\input{macros.sty}
+
+
+\newenvironment{slide}[1]{\begin{frame}{#1}}{\end{frame}}
+
+\title{Tema 4: Gramáticas Independientes del Contexto}
+\author{Seraf\'{\i}n Moral}
+
+
+\institute{Universidad de Granada}
+
+\date{Octubre, 2026}
+
+
+\usepackage{macrostalf}
+
+
+\begin{document}
+\frame{\titlepage}
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{slide}{Contenido}
+
+\begin{itemize}
+
+\item Árbol de derivación.
+
+\item Ambigüedad.
+
+\item Algoritmos de Simplificación de Gramáticas:
+
+\begin{itemize}
+\item Eliminación de Símbolos y Producciones Inútiles.
+
+\item Eliminación de Producciones Nulas.
+
+\item Eliminación de Producciones Unitarias.
+
+\end{itemize}
+
+\item Formas Normales:
+
+\begin{itemize}
+
+\item Forma Normal de Chomsky.
+
+\item Forma Normal de Greibach.
+
+\end{itemize}
+
+\end{itemize}
+\end{slide}
+
+\begin{slide}{Gramática Independiente del Contexto}
+
+Una gramática {\verde $G=(V,T,P,S)$} se dice que es {\blue
+independiente del contexto} o {\blue de tipo 2} si y solo si todas
+las producciones tienen la forma:
+
+\verde
+
+\[ A \rightarrow \alpha \]
+
+\black donde {\verde $A\in V$} y {\verde $\alpha \in (V \cup
+T)^*$}.
+
+\vspace{5mm}
+
+Los lenguajes generados por estas gramáticas se llaman también
+{\blue independiente del contexto} o {\blue de tipo 2}.
+
+\end{slide}
+
+
+
+
+
+\begin{slide}{Arbol de Derivaci\'on}
+
+ {\verde
+\begin{math}
+\begin{array}{l}
+        S \rightarrow a|b|c \\
+        S \rightarrow (S+S) \\
+        S \rightarrow (S*S)
+\end{array}
+\end{math}
+}
+
+Esta es una gram\'atica independiente del contexto: En la parte izquierda de las producciones
+solo aparece una variable.
+
+Al lenguage  generado  por  esta  gram\'atica  pertenece  la
+palabra {\verde $((a+b)*c)$}. Solo hay que aplicar la siguiente cadena de producciones
+
+ {\verde
+\[    \begin{array}{l} S     \Rightarrow (S*S)   \Rightarrow ((S+S)*S)
+\Rightarrow ((a+S)*S)  \Rightarrow \\
+((a+b)*S)   \Rightarrow ((a+b)*c)
+\end{array} \]
+}
+
+
+
+
+
+
+
+
+   \end{slide}
+
+
+
+\begin{slide}{Arbol de Derivaci\'on}
+
+\Peach{Derivación:}
+
+ {\verde
+\[    \begin{array}{l} S     \Rightarrow (S*S)   \Rightarrow ((S+S)*S)
+\Rightarrow ((a+S)*S)  \Rightarrow \\
+((a+b)*S)   \Rightarrow ((a+b)*c)
+\end{array} \]
+}
+
+\Peach{Árbol:}
+
+  \pstree[nodesep=2pt,levelsep=1.2cm]{\TR{\verde $S$}}
+   {\TR{\blue $($}
+    \pstree{\TR{\verde $S$}}{%
+         \TR{\blue $($}
+         \pstree{\TR{\verde $S$}}{%
+             \TR{\blue $a$}
+         }
+          \TR{\blue $+$}
+          \pstree{\TR{\verde $S$}}{%
+           \TR{\blue $b$}
+          }
+           \TR{\blue $)$}
+    }
+
+   \TR{\blue $*$}
+   \pstree{\TR{\verde $S$}}{%
+      \TR{\blue $c$}
+    }
+   \TR{\blue $)$}
+   }
+
+
+
+
+
+
+\end{slide}
+
+{
+\begin{slide}{Construcci\'on}
+
+   Cada nodo  del
+\'arbol va a contener un s\'{\i}mbolo.
+
+\only<2->{\gray En el  nodo  ra\'{\i}z  se  pone  el  s\'{\i}mbolo  inicial  $S$.}
+
+\only<3->{\black Se efect\'ua una ramificaci\'on del \'arbol por cada producci\'on que se
+ aplique: Si a la variable de un  nodo, {\verde $A$}, se le aplica una
+ determinada regla  {\verde $A \rightarrow \alpha$} , entonces  para
+cada s\'{\i}mbolo que aparezca en {\verde $\alpha$}  se a\~nade  un  hijo  con  el  s\'{\i}mbolo
+correspondiente,  situados en el orden de izquierda a derecha.}
+
+\only<4->{\gray Este proceso se repite para todo paso de
+la derivaci\'on.}
+
+
+\only<5->{\black Si la parte derecha es una cadena vac\'{\i}a, entonces se a\~nade un solo
+hijo,  etiquetado con {\verde $\epsilon$}.}
+
+\only<6->{\gray En cada momento, leyendo los nodos de izquierda a derecha se lee la
+palabra generada.}
+
+
+
+
+   \end{slide}
+   }
+
+   \begin{slide}{Ejemplo}
+
+
+
+{\verde   \[    S \rightarrow aAS,~~~   S \rightarrow a,~~~   A \rightarrow SbA,~~~
+  A \rightarrow SS,~~~ A \rightarrow ba\]}
+
+
+La palabra {\verde $aabbaa$}  tiene asociado el \'arbol:
+
+\vspace{3mm}
+
+\begin{center}
+  \pstree[nodesep=2pt,levelsep=1.2cm]{\TR{\verde $S$}}
+   {\TR{\blue $a$}
+    \pstree{\TR{\verde $A$}}
+       {
+        \pstree{\TR{\verde $S$}}
+          {
+           \TR{\blue $a$}
+          }
+          \TR{\blue $b$}
+         \pstree{\TR{\verde $A$}}
+          {
+             \TR{\blue $b$}
+              \TR{\blue $a$}
+          }
+       }
+  \pstree{\TR{\verde $S$}}
+       {
+         \TR{\blue $a$}
+       }
+   }
+\end{center}
+
+
+
+      \end{slide}
+
+      \begin{slide}{\'Arboles y Derivaciones}
+   
+     {\gray Un  \'arbol de derivaci\'on puede proceder de dos cadenas
+     de derivaci\'on distintas.}
+
+\begin{itemize}
+ \item   Se llama derivaci\'on {\bf \blue por la izquierda} asociada a un \'arbol a
+     aquella en la que siempre se deriva primero la primera variable (m\'as a
+     la izquierda) que aparece en la palabra.
+
+
+\item     Se llama derivaci\'on {\bf \blue por la derecha} asociada a un \'arbol a
+     aquella en la que siempre se deriva primero la \'ultima variable
+     (m\'as a la derecha)
+     que aparece en la palabra.
+
+\end{itemize}
+\end{slide}
+
+\begin{slide}{Ejemplo}
+
+Dado el \'arbol de la palabra {\verde $aabbaa$}
+
+\vspace{3mm}
+\begin{center}
+  \pstree[nodesep=2pt,levelsep=1.2cm]{\TR{\verde $S$}}
+   {\TR{\blue $a$}
+    \pstree{\TR{\verde $A$}}
+       {
+        \pstree{\TR{\verde $S$}}
+          {
+           \TR{\blue $a$}
+          }
+          \TR{\blue $b$}
+         \pstree{\TR{\verde $A$}}
+          {
+             \TR{\blue $b$}
+              \TR{\blue $a$}
+          }
+       }
+  \pstree{\TR{\verde $S$}}
+       {
+         \TR{\blue $a$}
+       }
+   }
+\end{center}
+
+\vspace{2mm}
+
+  \noindent
+  Derivaci\'on por la izquierda:
+  {\verde $S \Rightarrow aAS  \Rightarrow aSbAS \Rightarrow aabAS  \Rightarrow
+   aabbaS \Rightarrow  aabbaa$}
+
+
+  \noindent
+  Derivaci\'on por la derecha:
+   {\verde $S \Rightarrow aAS  \Rightarrow aAa  \Rightarrow aSbAa
+\Rightarrow aSbbaa  \Rightarrow  aabbaa $}
+
+
+
+     \end{slide}
+
+
+{
+\begin{slide}{Gram\'atica Ambigua}
+
+\begin{block}{Definición}
+   Una gram\'atica se dice \alert{\bf ambigua} si existe una palabra con dos \'arboles
+   de derivaci\'on distintos.
+   \end{block}
+
+ \only<2->{  \BF{Ejemplo} La gram\'atica:
+   {\verde $S \rightarrow AA, \quad A \rightarrow aSa, \quad A \rightarrow a $}
+   es ambigua,}
+\only<3->{ ya que la palabra {\verde $a^5$} tiene los dos \'arboles siguientes:}
+
+ \only<3->{\hspace{1.7cm}
+    \pstree[nodesep=2pt,levelsep=1.1cm]{\TR{\verde $S$}}{%
+         \pstree{\TR{\verde $A$}}{%
+             \TR{\blue $a$}}%
+         \pstree{\TR{\verde $A$}}{%
+               \TR{\blue $a$}%
+          \pstree{\TR{\verde $S$}}{%
+             \pstree{\TR{\verde $A$}}{%
+                \TR{\blue $a$}
+             }
+             \pstree{\TR{\verde $A$}}{%
+                \TR{\blue $a$}
+             }
+             }
+              \TR{\blue $a$}
+         }}%
+         \hspace{2cm}
+     \pstree[nodesep=2pt,levelsep=1.1cm]{\TR{\verde $S$}}{%
+         \pstree{\TR{\verde $A$}}{%
+          \TR{\blue $a$}%
+          \pstree{\TR{\verde $S$}}{%
+             \pstree{\TR{\verde $A$}}{%
+                \TR{\blue $a$}
+             }
+             \pstree{\TR{\verde $A$}}{%
+                \TR{\blue $a$}
+             }
+             }
+              \TR{\blue $a$}
+           }%
+         \pstree{\TR{\verde $A$}}{%
+  \TR{\blue $a$}
+         }}%
+         }
+ %\centerline{\epsfig{figure=ambi.eps, width=7cm}} }
+   \end{slide}
+}
+
+{
+\begin{slide}{Lenguaje inherentemente ambiguo}
+\small\linespread{0.95} \vspace*{-3mm}
+ \begin{block}{Definición}
+ Un lenguaje de tipo 2 es \alert{\bf inherentemente
+ambiguo} si toda gram\'atica que lo genera es ambigua.
+\end{block}
+
+\BF{Ejemplo}\gray El lenguaje generado por la gram\'atica anterior,
+   no es inherentemente ambiguo.
+
+   \only<2->{Este lenguaje es {\verde $\set{a^{2+3i} \st i\ge
+0}$}} \only<3->{ y puede ser generado por la gram\'atica:
+{\verde $ S \rightarrow aa, \quad S \rightarrow aaU,  \quad U
+\rightarrow aaaU,
+ \quad U \rightarrow aaa$}, que no es ambigua.}
+
+\only<4->{
+ \'Unico \'arbol para {\verde $a^5$:}}
+
+ \only<4->{
+ \hspace{3cm}
+   \pstree[nodesep=2pt,levelsep=1.2cm]{\TR{\verde $S$}}{%
+          \TR{\blue $a$}%
+           \TR{\blue $a$}%
+          \pstree{\TR{\verde $U$}}{%
+                \TR{\blue $a$}
+                 \TR{\blue $a$}
+                  \TR{\blue $a$}
+                  }
+                  }
+          }
+
+\end{slide}
+}
+
+{
+\begin{slide}{Ejemplo}
+\vspace*{-3mm}
+{\verde $ E \rightarrow I, \quad E \rightarrow I-E,  \quad E \rightarrow E-I,  \quad
+   I \rightarrow a|b|c|d$}
+      \vspace{3mm}
+
+   es ambigua, ya que la palabra {\verde $a-b-c$} admite dos \'arboles de derivaci\'on
+   distintos:
+
+
+      \hspace{1.5cm}
+ \pstree[nodesep=3pt,levelsep=1cm]{\TR{\verde $E$}}{%
+            \pstree{\TR{\verde $I$}}{%
+              \TR{\blue $a$}
+            }
+            \TR{\blue $-$}
+            \pstree{\TR{\verde $E$}}{%
+                \pstree{\TR{\verde $I$}}{%
+                    \TR{\blue $b$}
+                 }
+                \TR{\blue $-$}
+                 \pstree{\TR{\verde $E$}}{%
+             \pstree{\TR{\verde $I$}}{%
+                    \TR{\blue $c$}
+                    }
+                 }
+            }
+         }
+         \hspace{2cm}
+    \pstree[nodesep=3pt,levelsep=1cm]{\TR{\verde $E$}}{%
+             \pstree{\TR{\verde $E$}}{%
+                \pstree{\TR{\verde $E$}}{%
+                     \pstree{\TR{\verde $I$}}{%
+                    \TR{\blue $a$}
+                    }
+                 }
+                \TR{\blue $-$}
+                 \pstree{\TR{\verde $I$}}{%
+                    \TR{\blue $b$}
+                 }
+            }
+             \TR{\blue $-$}
+              \pstree{\TR{\verde $I$}}{%
+              \TR{\blue $c$}
+            }
+         }
+
+
+\only<2->{\psdot[dotstyle=+,dotangle=45,dotsize=2,linecolor=gris](3.0,3)}
+    \vspace{3mm}
+
+\only<2->{\small    Eliminando la producci\'on {\verde $E \rightarrow I-E$} la gram\'atica deja de ser
+    ambigua.}
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{Lenguaje inherentemente ambiguo}
+\small
+\vspace*{-3mm}
+\BF{Lenguaje} {\verde $L = \set{a^n b^n c^m d^m \st n\geq 1,m\geq
+1} \cup \set{a^n b^m c^m d^n \st n\geq 1,m\geq 1} $}
+
+
+\only<2->{ \BF{Gram\'atica}} \vspace*{-7mm}
+
+ \only<2->{\hspace{-0.3cm} \verde
+\[\begin{array}{llllll}
+S \rightarrow AB, &    A \rightarrow ab,&     A \rightarrow aAb, &
+    B \rightarrow cd,  &  B \rightarrow cBd, & \\
+     S \rightarrow aCd, &  C \rightarrow aCd, &  C \rightarrow bDc, &
+   C \rightarrow bc,  &  D \rightarrow bDc, & D \rightarrow bc
+\end{array}
+\]}
+
+\black \only<3->{ \vspace{-0.2cm} La palabra {\verde
+$aabbccdd$} tiene dos \'arboles de derivaci\'on distintos:
+}
+
+\only<3->{
+  \pstree[nodesep=3pt,levelsep=1cm]{\TR{\verde $S$}}{%
+             \pstree{\TR{\verde $A$}}{%
+                   \TR{\blue $a$}
+                     \pstree{\TR{\verde $A$}}{%
+                        \TR{\blue $a$}
+                         \TR{\blue $b$}
+                   }
+                      \TR{\blue $b$}}
+  \pstree{\TR{\verde $B$}}{%
+                   \TR{\blue $c$}
+                     \pstree{\TR{\verde $B$}}{%
+                        \TR{\blue $c$}
+                         \TR{\blue $d$}
+                   }
+                      \TR{\blue $d$}
+  }
+}
+\hspace{1.5cm}
+ \pstree[nodesep=3pt,levelsep=1cm]{\TR{\verde $S$}}{%
+     \TR{\blue $a$}
+         \pstree{\TR{\verde $C$}}{%
+            \TR{\blue $a$}
+              \pstree{\TR{\verde $C$}}{%
+                  \TR{\blue $b$}
+                         \pstree{\TR{\verde $D$}}{%
+                             \TR{\blue $b$}
+                             \TR{\blue $c$}
+                         }
+                   \TR{\blue $c$}
+              }
+            \TR{\blue $d$}
+         }
+      \TR{\blue $d$}
+ }
+}
+
+
+\end{slide}
+}
+
+\begin{slide}{Lenguaje inherentemente ambiguo}
+
+\BF{Lenguaje} {\verde $L = \set{a^n b^n c^m d^m \st n\geq 1,m\geq
+1} \cup \set{a^n b^m c^m d^n \st n\geq 1,m\geq 1} $}
+
+\vspace{4mm}
+
+{\gray
+Lo visto anteriormente no demuestra que el lenguaje es ambiguo.
+
+Sólo se prueba
+que una gramática que lo genera es ambigua.
+
+Habría que probar que toda gramática que
+genera este lenguaje es ambigua.
+
+No lo vamos a probar aquí, pero es cierto que la ambigüedad no se puede evitar en
+cualquier gramática que genere este lenguaje.
+
+}
+\end{slide}
+
+{
+\begin{slide}{S\'{\i}mbolos y Producciones In\'utiles}
+\small
+\begin{block}{Definición}
+   Un s\'{\i}mbolo {\verde $X \in  (V\cup T)$} se dice \alert{\bf \'util} si y solo si existe
+   una cadena de  derivaciones en {\verde $G$} tal que
+
+{\verde
+ \[     S  \stackrel{*}{ \Rightarrow} \alpha \Blue{X}\verde\beta    \stackrel{*}{\Rightarrow} w \in  T^* \]
+}
+\end{block}
+
+\only<2->{
+\begin{block}{Definición}
+ Una producci\'on se dice \alert{\bf \'util} si y solo si todos sus s\'{\i}mbolos son
+ \'utiles.  Esto es equivalente a que pueda  usarse  en  la  derivaci\'on  de
+ alguna  palabra  del  lenguaje asociado a la gram\'atica.
+ \end{block}}
+
+\only<3->{
+\begin{block}{Propiedad}
+ Eliminando  todos  los  s\'{\i}mbolos  y  producciones in\'utiles (no útiles) el lenguaje
+ generado por la gram\'atica no cambia.
+ \end{block}}
+
+\end{slide}
+}
+
+\begin{slide}{Algoritmo}
+
+   El algoritmo para eliminar los s\'{\i}mbolos y  producciones  in\'utiles  consta  de  dos
+pasos:
+
+\begin{enumerate}
+  \item Eliminar las variables desde las que no se puede llegar a una palabra de
+  {\verde $T^*$} y  las producciones en las que aparezcan.
+    \item Eliminar aquellos s\'{\i}mbolos que no sean alcanzables desde el
+    s\'{\i}mbolo inicial, {\verde $S$},  y las producciones en las que estos aparezcan.
+\end{enumerate}
+
+
+\end{slide}
+
+
+{
+\begin{slide}{Orden de los algoritmos}
+\small
+\linespread{0.9}
+\vspace*{-3mm}
+   Es importante aplicar los algoritmos anteriores en  el  orden  especificado.
+{\verde \[  S \rightarrow AB,~~~   S\rightarrow a,~~~   A
+\rightarrow a
+\]}
+
+\vspace*{-3mm}
+ \only<2->{En el primer paso se elimina {\verde $B$} y la
+producci\'on {\verde $S \rightarrow AB$}.}
+
+
+\only<3->{ Entonces en el segundo se elimina la variable
+{\verde $A$} y la producci\'on {\verde $A \rightarrow a$}. }
+
+\only<4->{\gray Si aplicamos primero el segundo algoritmo, entonces no se elimina nada. }
+
+\only<5->{Al aplicar despues el primero de los algoritmos se
+elimina {\verde $B$} y la producci\'on {\verde $S \rightarrow
+AB$}. En definitiva, nos queda la gram\'atica
+    {\verde \[  S \rightarrow a, \quad  A \rightarrow a \]}
+\noindent \vspace*{-3mm} donde todav\'{\i}a nos queda la variable in\'util
+{\verde $A$}. }
+
+\end{slide}
+
+}
+
+
+\begin{slide}{Orden de los Algoritmos}
+
+Es posible que una variable $X$ no haya sido detectada como inútil en la primera parte aunque haya usado en la derivación de una palabra formada sólo por símbolos terminales una variable $Y$ que no es accesible desde la variable inicial $S$:
+
+\[ \Red{X} \stackrel{*}{\Rightarrow} \alpha \Red{Y} \beta \stackrel{*}{\Rightarrow} u \in T ^*\]
+
+\pause
+
+En ese caso, como $Y$ no es accesible desde $S$, tenemos que $X$ tampoco lo será (ya que $Y$ es accesible desde $X$) y $X$ será eliminada también por la segunda parte del algoritmo.
+
+
+\end{slide}
+
+
+{
+\begin{slide}{Primera Parte}
+
+\vspace*{-3mm} \linespread{0.8}
+ Se dise\~na un
+algoritmo calculando {$V_t$}, conjunto de variables que se
+pueden subtituir por s\'{\i}mbolos terminales.
+
+\begin{itemize}\addtolength{\itemsep}{-1mm}
+\item<2-> {{\bf \mbox{}\hspace{-1mm} \blue Condici\'on
+B\'asica:} Si $A \rightarrow u, \quad u \in T^*$},
+entonces  {\verde $A\in V_t$}
+
+\item<3-> {\bf \mbox{}\hspace{-1mm} \blue Condici\'on Recursiva:} Si {\verde $A \rightarrow
+\beta_1\ldots\beta_k$} y  cada { $\beta_j$} est\'a en
+{$T \cup V_t$}, entonces { $A\in V_t$}.
+\end{itemize}
+
+
+\only<4->{
+\begin{tabbing}
+    {\red 1.} {\verde $V_t = \emptyset$} \\[-0.5mm]
+     {\red 2.} Para cada producci\a'on de la forma {\verde $A \rightarrow w$},
+     {\verde $A$} se introduce en {\verde $V_t$}. \\[-0.5mm]
+     {\red 3.} \= Mientras {\verde $V_t$} cambie \\[-0.5mm]
+     \>   {\red 4.} \= Para cada producci\a'on {\verde $B \rightarrow \alpha $} \\[-0.5mm]
+     \> \>    {\red   5.} \=Si todas las variables de {\verde $\alpha$}  pertenecen a {\verde $V_t$}, \\[-0.5mm]
+\>\>\> {\verde $B$} se introduce en {\verde $V_t$}\\[-0.5mm]
+     {\red 6.} Eliminar las variables que esten en {\verde $V$} y no en {\verde $\large V_t$}\\[-0.5mm]
+     {\red 7.} Eliminar todas las producciones donde aparezca una\\[-0.5mm]
+\> variable de las eliminadas
+        en el paso anterior \\[-1mm]
+\end{tabbing}
+}
+
+\end{slide}
+}
+
+{
+\begin{slide}{Ejemplo}
+
+
+\[ \begin{array}{llll}
+\only<-10>{\rnode{r1}{S \rightarrow gAe,}}
+\only<11|handout:0>{{\Blue{S \rightarrow \Red{g}A\Red{e},}}}
+\only<-22|handout:0>{\only<12->{\rnode{r1}{S \rightarrow gAe,}}}
+\only<23|handout:0>{ {\Blue{S \rightarrow \Red{gAe},}}}
+\only<24-|handout:0>{{\grisclaro {{S} \rightarrow {gAe},}}}
+&
+\only<-11>{\rnode{r2}{S\rightarrow aYB,}}
+\only<12|handout:0>{{\Blue{S \rightarrow \Red{a}Y\Red{B},}}}
+\only<-23|handout:0>{\only<13->{\rnode{r2}{S\rightarrow aYB,}}}
+\only<24-|handout:0>{\grisclaro S\rightarrow aYB,}
+ &
+\only<-12>{\rnode{r3}{S \rightarrow cY,}}
+\only<13|handout:0>{{\Blue{S\rightarrow\Red{c}Y,}}}
+\only<-23|handout:0>{\only<14->{\rnode{r3}{S \rightarrow cY,}}}
+\only<24-|handout:0>{\grisclaro {S} \rightarrow {cY},}
+&
+\only<-13>{\rnode{r4}{A\rightarrow bBY,}}
+\only<14|handout:0>{{\Blue{A \rightarrow \Red{bB}Y,}}}
+\only<15|handout:0>{\rnode{r4}{A\rightarrow bBY,}}
+\only<16-|handout:0>{\grisclaro {{{A} \rightarrow {bBY},}}}
+\\
+\only<-14>{\rnode{r5}{A \rightarrow ooC,}}
+\only<15|handout:0>{{\Blue{\Red{A} \rightarrow \Red{ooC},}}}
+\only<16-|handout:0>{\grisclaro {{{A} \rightarrow {ooC},}}}
+ & \only<-2>{\rnode{r6}{B \rightarrow dd,}}
+\only<3|handout:0>{ {\Blue{\Red{B} \rightarrow \Red{dd},}}}
+\only<4-|handout:0>{\grisclaro {{B \rightarrow dd},}}
+  &
+\only<-3>{\rnode{r7}{B \rightarrow D,}}
+ \only<4-|handout:0>{\grisclaro {B} \rightarrow D,}
+ &      \only<-5>{\rnode{r8}{C \rightarrow jVB,}}
+\only<6-|handout:0>{\grisclaro {C} \rightarrow jVB,}
+ \\
+ \only<-4>{\rnode{r9}{C \rightarrow gi,}}
+ \only<5|handout:0>{ {\Blue{\Red{C} \rightarrow \Red{gi},}}}
+\only<6-|handout:0>{\grisclaro {{{C} \rightarrow {gi},}}}
+  &
+ \only<-6>{ \rnode{r10}{D \rightarrow n,}}
+\only<7|handout:0>{\Blue{\Red{D} \rightarrow \Red{n},}}
+\only<8-|handout:0>{\grisclaro {{{D} \rightarrow {n},}}}
+   &
+  \only<-16>{\rnode{r11}{U \rightarrow kW,}}
+\only<17|handout:0>{ {\Blue{\Red{U} \rightarrow \Red{kW},}}}
+\only<18-|handout:0>{\grisclaro {{{U} \rightarrow {kW},}}}
+  &   \rnode{r12}{V \rightarrow baXXX,}\\
+\rnode{r13}{V \rightarrow oV,} &
+\only<-8>{\rnode{r14}{W\rightarrow c,}}
+\only<9|handout:0>{{\Blue{\Red{W} \rightarrow \Red{c},}}}
+\only<10-|handout:0>{\grisclaro {{{W} \rightarrow {c},}}}
+ &
+  \rnode{r15}{X \rightarrow fV,} & \rnode{r16}{Y \rightarrow Yhm}
+ \end{array} \]
+
+
+
+\SpecialCoor
+
+\only<19|handout:0>{ $\rput(r12){\Blue{V \rightarrow \Red{ba}XXX,}}$}%
+\only<20|handout:0>{ $\rput(r13){\Blue{V \rightarrow \Red{o}V,}}$}%
+\only<21|handout:0>{ $\rput(r15){\Blue{X \rightarrow \Red{f}V,}}$}%
+\only<22|handout:0>{ $\rput(r16){\Blue{Y \rightarrow Y\Red{hm}}}$}%
+
+
+\only<25|handout:0>{ $\rput(r12){\Blue{V \rightarrow \Red{ba}XXX,}}$}%
+\only<26|handout:0>{ $\rput(r13){\Blue{V \rightarrow \Red{o}V,}}$}%
+\only<27|handout:0>{ $\rput(r15){\Blue{X \rightarrow \Red{f}V,}}$}%
+\only<28|handout:0>{ $\rput(r16){\Blue{Y \rightarrow Y\Red{hm}}}$}%
+\only<29|handout:0>{ $\rput(r12){\Blue{V \rightarrow \Red{ba}XXX,}}$}%
+\only<30|handout:0>{ $\rput(r13){\Blue{V \rightarrow \Red{o}V,}}$}%
+\only<31|handout:0>{ $\rput(r15){\Blue{X \rightarrow \Red{f}V,}}$}%
+\only<32|handout:0>{ $\rput(r16){\Blue{Y \rightarrow Y\Red{hm}}}$}%
+\NormalCoor
+ \red
+
+$
+\only<2->{ {V_t = \{}}%
+\only<4->{B}%
+\only<6->{, C}%
+\only<8->{, D}%
+\only<10->{, W}%
+\only<16->{, A}%
+\only<18->{, U}%
+\only<24->{, S}%
+$
+\only<33->{$\}, \quad V\setminus V_t=\set{V,X,Y}$
+}
+
+\blue
+\only<34->{
+\[\begin{array}{llll}
+{S \rightarrow gAe,} &   &
+  &\\
+ {A \rightarrow ooC,} & {B \rightarrow dd,} &
+{B \rightarrow D,} &     \\
+ {C \rightarrow gi,} & {D \rightarrow n,} &
+ {U \rightarrow kW,} &   \\
+ & {W \rightarrow c,} &
+   &
+ \end{array} \]}
+
+\end{slide}
+}
+
+
+
+
+{
+\begin{slide}{Segunda Parte}
+
+Realizamos una b\'usqueda recursiva a partir del s\'{\i}mbolo inicial {\verde $S$}
+de todos los s\'{\i}mbolos que se pueden alcanzar a partir de el.
+
+\only<2->{
+\verde \[ S \rightarrow aAd, \quad S\rightarrow fX, \quad A\rightarrow b, \quad A \rightarrow CEd, \ldots
+\]
+$ \blue
+\pstree[nodesep=2pt]{\TR{S}}{%
+    \TR{a}
+        \pstree{\TR{A}}{%
+           \blue\TR{b}
+            \TR{\Red{C}}
+            \TR{\Red{E}}
+           \blue  \TR{d}}
+         \blue\TR{d}
+        \blue \TR{f}
+         \TR{\Red{X}}
+         }$\hspace{3mm}
+\begin{minipage}[b]{5cm}
+\begin{tabular}{ll}
+\Blue{$V_S$} & variables obtenidas\\
+\Blue{$T_S$} & s\'{\i}mbolos terminales obtenidos\\
+\Red{$J$} & variables por analizar \\
+\end{tabular}
+\end{minipage}
+}
+
+
+
+
+\end{slide}
+}
+
+\begin{slide}{Segunda Parte}
+
+\vspace*{-2mm}
+\begin{itemize}
+   \item \mbox{}\hspace{-1mm} {\verde $V_S$} y {\verde $J$} son conjuntos de variables.
+    \item \mbox{}\hspace{-1mm}  {\verde $T_S$} es un conjunto de s\'{\i}mbolos terminales
+\end{itemize}
+
+\begin{tabbing}
+     {\red 1.} \=  {\verde $J = \set{S}$,  $V_S = \set{S}$,   $T_S = \emptyset$} \\
+     {\red 2.} \= Mientras {\verde $J \neq  \emptyset$}\\
+        \> {\red 3.} Extraer un elemento de {\verde $J: A $, ($J = J \setminus \set{A}$)}.\\
+        \> {\red 4.} \= Para cada produccion de la forma {\verde $A \rightarrow \alpha $}\\
+           \> \> {\red 5.}\= Para cada variable {\verde $B$} en {\verde $\alpha$} \\
+             \>\>\> {\red 6.} \= Si {\verde $B$} no está  en {\verde $V_S$} a\mbox{\~n}adir {\verde $B$} a
+             {\verde $J$} y a {\verde $V_S$}\\
+         \>\>  {\red 7.} Poner todos los simbolos terminales de {\verde $\alpha$}  en {\verde $T_S$}\\
+{\red 8.} Eliminar todas las variables que no est\a'en en {\verde $ V_S$} \\
+\> y todos los simbolos
+        terminales que no esten en {\verde $T_S$}.\\
+     {\red 9.} Eliminar todas las producciones donde aparezca \\
+\> un simbolo o variable de los
+        eliminados en el paso anterior.\\
+\end{tabbing}
+\end{slide}
+
+{
+\begin{slide}{Ejemplo: Segunda parte}
+
+\verde
+\[%
+\begin{array}{lll}%
+  \rnode{r1}{S \rightarrow gAe,} & \rnode{r2}{A \rightarrow ooC,} &  \\%
+ \rnode{r3}{B \rightarrow dd,} &  \rnode{r4}{B \rightarrow D,} &  \rnode{r5}{C \rightarrow gi,}  \\%
+ \rnode{r6}{D \rightarrow n,} &  \rnode{r7}{U \rightarrow kW,} &   \rnode{r8}{W \rightarrow c}%
+\end{array}%
+\]%
+\SpecialCoor%
+\only<3|handout:0>{$\rput(r1){\Blue{S \rightarrow \Red{gAe},}}$}%
+\only<5|handout:0>{$\rput(r2){\Blue{A \rightarrow \Red{ooC},}}$}%
+\only<7|handout:0>{$\rput(r5){\Blue{C \rightarrow g\Red{i},}}$}%
+
+\only<9-|handout:0>{\psdot[dotstyle=+,dotangle=45,dotsize=10pt,linewidth=2pt,linecolor=red](r3)%
+\psdot[dotstyle=+,dotangle=45,dotsize=10pt,linewidth=2pt,linecolor=red](r4)%
+\psdot[dotstyle=+,dotangle=45,dotsize=10pt,linewidth=2pt,linecolor=red](r6)%
+\psdot[dotstyle=+,dotangle=45,dotsize=10pt,linewidth=2pt,linecolor=red](r7)%
+\psdot[dotstyle=+,dotangle=45,dotsize=10pt,linewidth=2pt,linecolor=red](r8)%
+}%
+\NormalCoor%
+\large%
+\only<2->{\red%
+\[\begin{array}{l}%
+  V_S=\{S\only<4->{, A}\only<6->{, C}\only<8->{\}}              \\%
+  J = \{\only<-2>{S}\only<4>{A}\only<6>{C}\only<8->{\}}          \\%
+  T_S = \{\only<4->{g,e}\only<6->{, o}\only<8->{, i}\only<8->{\}}  %
+\end{array}%
+\]%
+\black
+\only<-9|handout:0>{Variable analizada: \red \only<3|handout:0>{$S$}\only<5>{$A$}\only<7>{$C$}}%
+}%
+\black \normalsize
+\only<10->{\hspace*{-4mm}\'Unica derivaci\'on posible:
+{ \verde $S \Rightarrow gAe \Rightarrow gooCe \Rightarrow googie$}}
+
+\only<10->{ \vspace*{-1mm} Lenguaje generado: \blue $\set{googie}$. }
+
+
+
+\end{slide}
+}
+
+
+
+{
+\begin{slide}{Lenguaje Vac\'{\i}o}
+
+
+   Si el lenguaje generado por una gram\'atica es {\blue vac\'{\i}o}, esto  se  detecta  en  que  la
+variable {\verde $S$} resulta in\'util en el primer algoritmo. En  ese  caso  se  pueden  eliminar
+directamente todas las producciones, pero no el s\'{\i}mbolo {\verde $S$}.
+
+
+\vspace{0.8cm}
+
+\only<2->{
+\BF{Ejemplo}
+\verde
+\[   S \rightarrow aSb,   \quad   S \rightarrow bcD,  \quad S \rightarrow cSE, \]
+\[ E \rightarrow aDb, \quad      F \rightarrow abc,  \quad    E \rightarrow abF \]
+\Red{$V_t=\set{F,E}, \quad\quad L(G) = \emptyset$} }
+\end{slide}
+}
+
+
+\begin{slide}{Formas Normales}
+
+   {\blue Definen unas caracter\'{\i}sticas que deben de verificar
+   todas las producciones de una gram\'atica.}
+
+   \begin{itemize}
+      \item Producciones nulas
+      \item Producciones unitarias
+      \item Forma normal de Chomsky
+      \item Forma normal de Greibach
+           \end{itemize}
+
+
+
+
+   \end{slide}
+
+
+{
+\begin{slide}{Motivaci\'on: el problema de la pertenencia}
+ \BF{Problema}
+ Dada una gram\'atica independiente del contexto {\verde $G$} y una palabra
+ {\verde $u$}, ¿pertenece {\verde $u$} a {\verde $L(G)$}?
+
+ \only<2->{
+   \psset{doubleline=true,nodesep=2pt}
+   \begin{center}
+   \pstree[arrows=->]{\TR{\Blue{$S$}}}{
+   \pstree{\TR{\Blue{$\alpha_1$}}}{
+   \TR{\Blue{$\beta_1$}}  \TR{\Blue{$\beta_2$}}
+   }
+    \pstree{\TR{\Blue{$\alpha_2$}}}{
+    \TR{\Blue{$\beta_3$}}  \TR{\Blue{$\beta_4$}}}
+    \pstree{\TR{\Blue{$\alpha_3$}}}{
+    \TR{\Blue{$\beta_5$}}  } }
+ \end{center}
+   }
+
+   \only<3->{Si la palabra es generada, nos
+   sale en esta b\'usqueda.}
+
+     \only<3->{Si la palabra \Blue{no es generada},
+   \Peach{¿hasta {\bf qu\'e profundidad} tenemos que
+   generar para convencernos de que no se puede?}
+   }
+
+
+
+   \end{slide}
+}
+
+{
+\begin{slide}{Producciones Nulas}
+
+Son las que tienen la forma:
+
+ \Blue{$A \rightarrow \epsilon$}.
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+\begin{block}{Algoritmo} 
+Es posible construir un algoritmo que dada  una  gram\'atica
+{\verde $G$}, construye una gram\'atica {\verde $G_n$}  sin producciones nulas y  tal
+que {\verde $L(G_n) = L(G) \setminus \set{\epsilon}$}.
+\end{block}
+
+\only<2->{
+Si tenemos, {\verde $ A \rightarrow \epsilon,\quad D \rightarrow aABc$}
+\verde
+\[ D \Rightarrow aABc \Rightarrow aBc \]
+} 
+
+\only<3->{\black
+A\~nadimos \verde $D \rightarrow aBc$}
+
+\only<4->{\black
+Si también {\verde $B \rightarrow \epsilon$}, entonce habr\'{\i}a que a\~nadir
+\verde
+\[ D \rightarrow aBc,\quad D\rightarrow  aAc, \quad  D\rightarrow  ac
+\]
+}
+
+\end{slide}
+}
+
+{
+\begin{slide}{Variables Anulables}
+
+Si tenemos {\verde $C \rightarrow AB, \quad    A \rightarrow \epsilon,   \quad   B \rightarrow
+\epsilon$}, habr\'{\i}a que a\~nadir, al quitar las producciones nulas
+
+\verde
+\[  C \rightarrow A,\quad   C \rightarrow B,\quad   C \rightarrow \epsilon \]
+
+\black
+Y despu\'es habr\'{\i}a que eliminar {\verde $C \rightarrow \epsilon$}
+
+\vspace{5mm}
+\only<2->{
+\blue Nosotros vamos a calcular desde el principio el conjunto de todas las variables, {\verde $E$}, tales que
+en alg\'un momento aparece  {\verde $E  \rightarrow\epsilon $}. Estas variables se
+dicen \Maroon{{\bf anulables}}.
+\black Son variables tales que {\verde $E \stackrel{*}{\Rightarrow} \epsilon$
+}}
+
+\vspace{5mm}
+\only<3->{Despu\'es vamos a {\blue eliminar} todas las producciones nulas y a
+{\blue a\~nadir} las producciones que compensen esta eliminaci\'on.}
+
+\end{slide}
+}
+
+
+
+
+
+\begin{slide}{Algoritmo (I)}
+
+{\verde $H$}
+ es el conjunto de las variables anulables
+
+\BF{\blue C\'alculo de Variables Anulables}
+
+ \begin{tabbing}
+\quad\=\quad\=\quad\=\quad\=\kill
+
+        \Red{1.} \mbox{}\hspace*{-1mm} {\verde $H = \emptyset$}\\
+        \Red{2.} Para cada produccion {\verde $A \rightarrow \epsilon$}, se hace {\verde $H = H \cup  \set{A}$}\\
+        \Red{3.} Mientras {\verde $H$} cambie\\
+       \>    \Red{4.} Para cada produccion {\verde $B \rightarrow A_1A_2\ldots A_n$}, \\
+\>\> donde {\verde $A_i \in H$} para todo {\verde $i=1,\ldots,n$}, se hace
+                                                            {\verde $H = H \cup  \set{B}$} \\
+\end{tabbing}
+\end{slide}
+
+\begin{slide}{Algoritmo (II)}
+
+\small
+
+\BF{\blue Eliminar y A\~nadir}
+
+
+\begin{tabbing}
+\quad\=\quad\=\quad\=\quad\=\kill
+\Red{1.} Se eliminan todas las producciones nulas de la gramática\\
+\Red{2.} Para cada produccion de la gramática de la forma \\
+\>\> {\verde $A \rightarrow \alpha_1\ldots\alpha_n,$ donde $\alpha_i \in V\cup T$}.\\
+
+ \>           \Red{3.} Se añaden todas las producciones de la forma\\
+ \>\>\> {\verde $A \rightarrow
+\beta_1\ldots\beta_n$}
+                          donde {\verde $\beta_i   = \alpha_i$   si $\alpha_i
+\not\in H$} y    \\
+            \>\>\>   {\verde $(\beta_i   = \alpha_i  ) \vee (\beta_i   = \epsilon)$
+si $\alpha  \in H$}\\       \>\>\>
+          y no todos los {\verde $\beta_i$}  puedan ser nulos al mismo
+tiempo\\ \end{tabbing}
+
+
+\end{slide}
+
+{
+\begin{slide}{Palabra Vac\'{\i}a}
+
+
+\begin{itemize}[<+- | alert@+>]
+  \item Si {\verde $G$} generaba inicialmente la palabra nula, entonces la nueva gram\'atica no la genera.
+
+\item Se puede saber si se pierde la palabra vac\'{\i}a comprobando si {\verde $S \in H$}.
+
+\item Si tenemos una gram\'atica {\verde $G$},  podemos  construir una gram\'atica {\verde $G_v$} con una sola
+producci\'on  nula  y  que  genera  el  mismo  lenguaje que $G$ m\'as la palabra
+vac\'{\i}a. Para ello se
+a\~nade una nueva variable, {\verde $S_v$}, que pasa a ser el  s\'{\i}mbolo  inicial de la nueva gram\'atica,
+{\verde $G_v$}. Tambi\'en se a\~naden dos producciones:
+
+\verde
+  \[       S_v \rightarrow S,~~~~    S_v \rightarrow \epsilon \]
+
+
+\end{itemize}
+\end{slide}
+}
+
+
+
+{
+\begin{slide}{Ejemplo}
+
+Eliminar las producciones nulas de la siguiente gram\'atica:
+
+\verde
+\[
+\begin{array}{lll}
+ \rnode{r1}{S \rightarrow ABb,} &  \rnode{r2}{S \rightarrow ABC,} & \rnode{r3}{C \rightarrow abC,}
+\\     \rnode{r4}{B \rightarrow bB,}   &  \rnode{r5}{B \rightarrow \epsilon,}  &   \rnode{r6}{A
+\rightarrow aA,}  \\         \rnode{r7}{A \rightarrow \epsilon,}    &   \rnode{r8}{C \rightarrow
+AB}  &  \end{array} \]
+
+
+\SpecialCoor
+$
+\only<2>{\rput(r5){\Red{B \rightarrow \epsilon,}}%
+        \rput(r7){\Red{A \rightarrow \epsilon,}}}%
+\only<3>{\rput(r8){\Red{C \rightarrow AB}}}%
+\only<4>{\rput(r2){\Red{S \rightarrow ABC,}}}%
+\only<5->{\psdot[dotstyle=+,dotangle=45,dotsize=10pt,linewidth=2pt,linecolor=red](r5)
+\psdot[dotstyle=+,dotangle=45,dotsize=10pt,linewidth=2pt,linecolor=red](r7)}%
+$
+\NormalCoor
+
+\black
+C\'alculo de  {\red $H  =$
+\{\only<2->{$A,B$}\only<3->{$,C$}\only<4->{$,S$}\only<5->{$\}.$}}
+
+
+\vspace{0.5cm}
+
+\only<6->{Al  ser  $S$  anulable  {\blue la  palabra  vac\'{\i}a  puede  generarse}  mediante
+esta  gram\'atica.}
+
+\end{slide}
+}
+
+{
+\begin{slide}{Ejemplo: Segunda Parte}
+
+\verde
+\[
+\begin{array}{llll}
+ \rnode{r1}{S \rightarrow ABb,} &  \rnode{r2}{S \rightarrow ABC,} & \rnode{r3}{C \rightarrow abC,} &
+     \rnode{r4}{B \rightarrow bB,}     \\
+   \rnode{r5}{A \rightarrow aA,}  &   \rnode{r6}{C \rightarrow AB,}
+&  \only<2|handout:0>{\Red{S\rightarrow Ab,}} \only<3->{\Blue{S\rightarrow Ab,}}
+&     \only<2|handout:0>{\Red{S \rightarrow Bb,}} \only<3->{\Blue{S \rightarrow Bb,}}\\%
+     \only<2|handout:0>{\Red{S \rightarrow b,}} \only<3->{\Blue{S \rightarrow b,}}%
+&\only<3|handout:0>{\Red{S \rightarrow AB,}} \only<4->{\Blue{S \rightarrow AB,}}%
+&\only<3|handout:0>{\Red{S \rightarrow AC,}} \only<4->{\Blue{S \rightarrow AC,}}%
+&\only<3|handout:0>{\Red{S \rightarrow BC,}} \only<4->{\Blue{S \rightarrow BC,}}\\%
+\only<3|handout:0>{\Red{S \rightarrow A,}} \only<4->{\Blue{S \rightarrow A,}}%
+&\only<3|handout:0>{\Red{S \rightarrow B,}} \only<4->{\Blue{S \rightarrow B,}}%
+&\only<3|handout:0>{\Red{S \rightarrow C,}} \only<4->{\Blue{S \rightarrow C,}}%
+&\only<4|handout:0>{\Red{C \rightarrow ab,}} \only<5->{\Blue{C \rightarrow ab,}}\\%
+\only<5|handout:0>{\Red{B \rightarrow b,}} \only<6->{\Blue{B \rightarrow b,}}%
+&\only<6|handout:0>{\Red{A \rightarrow a,}} \only<7->{\Blue{A \rightarrow a,}}%
+&\only<7|handout:0>{\Red{C \rightarrow B,}} \only<8->{\Blue{C \rightarrow B,}}%
+&\only<7|handout:0>{\Red{C \rightarrow A,}} \only<8->{\Blue{C \rightarrow A,}}%
+\end{array} \]
+
+
+
+
+\SpecialCoor
+$
+\only<2|handout:0>{\rput(r1){\Red{S \rightarrow ABb,}}}%
+\only<3|handout:0>{\rput(r2){\Red{S \rightarrow ABC,}}}%
+\only<4|handout:0>{\rput(r3){\Red{C \rightarrow abC,}}}%
+\only<5|handout:0>{\rput(r4){\Red{B \rightarrow bB,}}}%
+\only<6|handout:0>{\rput(r5){\Red{A \rightarrow aA,}}}%
+\only<7|handout:0>{\rput(r6){\Red{C \rightarrow AB,}}}%
+$
+\NormalCoor
+
+
+\large
+\blue
+\[ H = \set{A,B,C,S} \]
+\end{slide}
+}
+
+
+
+
+{
+\begin{slide}{Producciones Unitarias}
+
+\small
+Son las que tienen la forma: $A \rightarrow B, \quad A,B  \in   V$
+
+\begin{block}{Algoritmo}
+Dada una gramática sin producciones nulas $G$, es posible construir una gramática sin producciones
+nulas ni unitarias $G'$ que genera el mismo lenguaje.
+\end{block}
+
+
+\only<2->{
+Si queremos eliminar {\verde $A\rightarrow B$}, perdemos la posibilidad de
+{\verde \[ A \Rightarrow B \Rightarrow \alpha \]}
+Para eliminar {\verde $ A\rightarrow B$}, a\~nadimos todas las producciones
+{\blue $A\rightarrow \alpha$} donde {\verde $B \rightarrow \alpha$} es una
+producci\'on. }
+
+\only<3->{\LINE}
+
+\only<3->{Si tenemos {\verde $B \rightarrow C$}
+introducir\'{i}amos una unitaria que habr\'{\i}a que eliminar
+despu\'es.}
+
+\only<3->{Para poder eliminar todas de una vez calculamos,
+  {\blue $H$:  conjunto de  parejas
+{\verde $(A,B)$} tales que {\verde $B$}  derivable a partir de {\verde $A$}}.
+}
+
+\end{slide}
+}
+
+\begin{slide}{Algoritmo}
+
+\vspace*{-2mm}
+{\blue Se supone que no hay transiciones nulas
+
+  {\verde $H$}  conjunto de  parejas
+{\verde $(A,B)$} tales que {\verde $B$}  derivable a partir de {\verde $A$}.
+}
+\vspace{0.3cm}
+
+
+\begin{tabbing}
+\quad\=\quad\=\quad\=\quad\= \kill
+        \Red{1.} {\verde $H = \emptyset$} \\
+        \Red{2.} Para toda produccion de la forma {\verde $A \rightarrow B$}, \\
+\>\>              la pareja {\verde $(A,B)$} se introduce en {\verde $H$}.\\
+        \Red{3.} Mientras {\verde $H$}  cambie\\
+     \>      \Red{4.} Para cada dos parejas {\verde $(A,B), (B,C) \in H$} \\
+    \>\>          \Red{5.} Si la pareja {\verde $(A,C)$} no esta en {\verde $H$}\\
+    \>\>\>\>                 {\verde $(A,C)$} se introduce en {\verde $H$}\\
+        \Red{6.} Se eliman las producciones unitarias\\
+        \Red{7.}  Para cada pareja {\verde $(B,A) \in  H$}\\
+         \>  \Red{8.}  Para cada produccion {\verde $A \rightarrow \alpha$}\\
+          \>\>    \Red{9.} Se a\~nade una produccion {\verde $B \rightarrow \alpha$} \\
+\end{tabbing}
+
+
+
+\end{slide}
+
+{
+\begin{slide}{Ejemplo (I)}
+
+\verde
+\[
+\begin{array}{lll}
+\rnode{r1}{S \rightarrow aBc} & \rnode{r2}{S \rightarrow A} & \rnode{r3}{A \rightarrow aAb}\\
+\rnode{r4}{A \rightarrow B}  & \rnode{r5}{A \rightarrow cd} & \rnode{r6}{B \rightarrow ccBS}\\
+\rnode{r7}{B \rightarrow dc} &                               &
+\end{array}
+\]
+
+\SpecialCoor
+\only<2>{\rput(r2){\Red{$S \rightarrow A$}}\rput(r4){\Red{$A \rightarrow B$}}%
+}%
+\only<5->{\psdot[dotstyle=+,dotangle=45,dotsize=10pt,linewidth=2pt,linecolor=red](r2)
+\psdot[dotstyle=+,dotangle=45,dotsize=10pt,linewidth=2pt,linecolor=red](r4)}%
+\NormalCoor
+
+
+\black
+\only<2|handout:0>{%
+C\'alculo de \blue $H = \{(S,\rnode{finA}{A}),(\rnode{prinA}{A},B)$}%
+
+\only<3|handout:0>{%
+C\'alculo de \blue $H = \{\Red{(S,\rnode{finA}{A})},\Red{(\rnode{prinA}{A},B)}$%
+\ncbar[nodesep=2pt,angle=-90]{**->}{finA}{prinA}%
+}%
+
+\only<4->{%
+C\'alculo de \blue $H = \{{(S,\rnode{finA}{A})},(\rnode{prinA}{A},B),(S,B)$%
+\only<5->{$\}$}%
+}%
+
+
+
+\end{slide}
+}
+
+{
+\begin{slide}{Ejemplo (II)}
+
+\verde
+\[
+\begin{array}{lll}
+\rnode{r1}{S \rightarrow aBc} & \rnode{r2}{A \rightarrow aAb} & \rnode{r3}{A \rightarrow cd} \\
+\rnode{r4}{B \rightarrow ccBS} & \rnode{r5}{B \rightarrow dc} &
+ \only<2|handout:0>{\Red{S\rightarrow aAb}} \only<3->{\Blue{S\rightarrow aAb}}                \\
+ \only<2|handout:0>{\Red{S\rightarrow cd}} \only<3->{\Blue{S\rightarrow cd}}
+& \only<3|handout:0>{\Red{A\rightarrow ccBS}} \only<4->{\Blue{A\rightarrow ccBS}}
+&   \only<3|handout:0>{\Red{A\rightarrow dc}} \only<4->{\Blue{A\rightarrow dc}}\\
+ \only<4|handout:0>{\Red{S\rightarrow ccBS}} \only<5->{\Blue{S\rightarrow ccBS}}
+&   \only<4|handout:0>{\Red{S\rightarrow dc}} \only<5->{\Blue{S\rightarrow dc}}
+&
+              \end{array}
+\]
+
+\SpecialCoor
+\only<2|handout:0>{$\rput(r2){\Red{A \rightarrow aAb}}%
+\rput(r3){\Red{A \rightarrow cd}}$}%
+\only<3|handout:0>{$\rput(r4){\Red{B \rightarrow ccBS}}%
+\rput(r5){\Red{B \rightarrow dc}}$}%
+\only<4|handout:0>{$\rput(r4){\Red{B \rightarrow ccBS}}%
+\rput(r5){\Red{B \rightarrow dc}}$}%
+\NormalCoor
+
+
+\only<1>{%
+\large \verde%
+\[ H=\{(S,A),(A,B),(S,B)\} \]%
+}%
+
+\only<2|handout:0>{%
+\large \verde%
+\[ H=\{\Red{(S,A)}\verde,(A,B),(S,B)\} \]%
+}%
+
+\only<3|handout:0>{%
+\large \verde%
+\[ H=\{(S,A),\Red{(A,B)}\verde,(S,B)\} \]%
+}%
+
+
+\only<4|handout:0>{%
+\large \verde%
+\[ H=\{(S,A),(A,B),\red{(S,B)}\verde\} \]%
+}%
+
+
+\only<5->{%
+\large \verde%
+\[ H=\{(S,A),(A,B),(S,B)\} \]%
+\Maroon{Esta es la gram\'atica resultante.}
+}%
+
+
+\end{slide}
+}
+
+
+
+{
+\begin{slide}{El problema de la pertenencia(II)}
+\vspace*{-3mm}
+ \BF{Problema}
+ Dada  {\verde $G$} {\blue sin producciones
+ nulas ni unitarias} y  {\verde $u$} de longitud {\verde $n$}, ¿pertenece {\verde $u$}
+  a {\verde $L(G)$}?
+
+ \only<2->{
+   \psset{doubleline=true,nodesep=2pt}
+   \begin{center}
+   \pstree[arrows=->]{\TR{\Blue{$S$}}}{
+   \pstree{\TR{\Blue{$\alpha_1$}}}{
+   \TR{\Blue{$\beta_1$}}  \TR{\Blue{$\beta_2$}}
+   }
+    \pstree{\TR{\Blue{$\alpha_2$}}}{
+    \TR{\Blue{$\beta_3$}}  \TR{\Blue{$\beta_4$}}}
+    \pstree{\TR{\Blue{$\alpha_3$}}}{
+    \TR{\Blue{$\beta_5$}}  } }
+\end{center}
+   }
+
+   \only<3->{  Si la palabra \Blue{no es generada},
+   ¿Hasta \Blue{qu\'e profundidad} tenemos que
+   generar para convencernos de que no se puede?
+   }\only<4->{\Red{{\bf $2n-1$}} (en cada paso o sacamos al menos un nuevo
+   s\'{\i}mbolo terminal ({\verde $n$}) o aumenta al menos en {\verde 1} la longitud
+    ({\verde $n-1$}))}
+
+
+
+
+
+   \end{slide}
+}
+
+
+
+
+{
+\begin{slide}{Forma Normal de Chomsky}
+
+
+ Una gramática está en \alert{forma normal de Chomsky} si todas las producciones tienen la forma
+
+{\verde         \[ A \rightarrow BC,~~~   A \rightarrow a,  \]}
+\noindent
+donde {\verde $A,B,C \in  V$}, {\verde $ a \in  T$}.
+
+\LINE
+
+\only<2->{Hay un algoritmo que transforma cualquier gramática  sin producciones nulas ni unitarias en otra gramática en forma normal de Chomsky que genera el mismo lenguaje.}
+
+\only<3->{Hay dos operaciones b\'asicas:}
+
+\only<3->{\BF{\Blue{Eliminar terminales en producciones que
+no sean {\verde $A \rightarrow a$}}}}
+
+
+\only<3->{\BF{\Blue{Transformar producciones con más de dos variables en la parte derecha en un conjunto de producciones equivalentes
+ de la forma $A \rightarrow BC$}}}
+\end{slide}
+}
+
+\begin{slide}{Eliminar terminales en producciones que
+no sean  \White{$A \rightarrow a$}}
+
+{$ \rnode{inic}{\psframebox{\begin{array}{l}
+              \rnode{r1}{B \rightarrow aBc}\\
+              \rnode{r2}{E \rightarrow aBEd}\\
+                \end{array}}
+               }
+$
+}
+\only<2->{
+$\rnode{final}{\psframebox{\begin{array}{ll}
+\verde C_a \rightarrow a &  B \rightarrow C_aBC_c\\
+\verde C_c \rightarrow c &  E \rightarrow C_aBEC_d\\
+\verde C_d \rightarrow d &
+\end{array}}}
+$
+\ncline[linewidth=2pt]{->}{inic}{final}
+\SpecialCoor
+\psdot[dotstyle=+,dotangle=45,dotsize=10pt,linewidth=2pt,linecolor=red](r1)
+\psdot[dotstyle=+,dotangle=45,dotsize=10pt,linewidth=2pt,linecolor=red](r2)
+\NormalCoor
+}
+\end{slide}
+
+
+{
+\begin{slide}{Bases (2)}
+\BF{\Blue{Eliminar producciones con una longitud en la parte derecha mayor de 2}}
+\psset{nodesep=2pt}
+
+\verde
+  \pstree[treefit=tight]{\TR{$A\rightarrow BEFG$}}{
+       \only<2->{\TR{\Maroon{$A\rightarrow BD_1$}}
+        \pstree{\verde \TR{$D_1 \rightarrow EFG$}}
+            {
+           \only<3->{\TR{\Maroon{$D_1\rightarrow ED_2$}}
+                  {\TR{\Maroon{$D_2 \rightarrow FG$}}}
+                     }
+             }
+           }
+           }
+
+
+
+\end{slide}
+}
+
+\begin{slide}{Algoritmo}\small
+\begin{tabbing}
+ \Red{1.} \= Para cada producci\a'on  {\verde $A \rightarrow \alpha_1 \ldots \alpha_n,~~~
+\alpha_i  \in (V\cup T), n \geq 2$}\\
+\>\Red{2.} \= Para cada {\verde $\alpha_i$}  , si {\verde $\alpha_i$}   es terminal:
+{\verde $\alpha_i   = a \in  T$}\\
+ \> \>
+\Red{3.} Se a\~nade la produccion {\verde $C_a  \rightarrow a$}\\
+    \>  \> \Red{4.} Se cambia {\verde $\alpha_i$}   por {\verde $C_a$}
+      en {\verde $A \rightarrow \alpha_1 \ldots \alpha_n$} \\
+\Red{5.} \= Para cada produccion de la forma {\verde $A \rightarrow B_1, \ldots  B_m,~~~ m\geq 3$}\\
+  \> \Red{6.} Se a\~naden {\verde $(m-2)$} variables {\verde $D_1 ,D_2 ,\ldots,D_{m-2}$}  \\
+\>\>  (distintas para cada produccion) \\
+  \> \Red{7.} \= La produccion {\verde $A \rightarrow B_1 \ldots B_m$}  se reemplaza por\\
+   \> \>  {\verde $A \rightarrow B_1D_1,\quad  D_1  \rightarrow B_2 D_2,\quad \ldots ,
+        \quad D_{m-2}    \rightarrow B_{m-1}B_m$}\\
+\end{tabbing}
+
+\end{slide}
+
+{
+\begin{slide}{Ejemplo}
+
+\verde
+\[
+\rnode{inic}{
+\begin{array}{llll}
+          S \rightarrow bA & S \rightarrow aB &     A \rightarrow bAA  & A \rightarrow AS\\
+          A \rightarrow a & B \rightarrow aBB & B \rightarrow   bS   &  B\rightarrow b
+\end{array}
+}
+\]
+
+
+\vspace{2cm}
+
+\verde
+\only<2>{
+\[\rnode{final}{
+\begin{array}{llll}
+          S \rightarrow C_bA & S \rightarrow C_aB &     A \rightarrow C_bAA  & A \rightarrow AS\\
+          A \rightarrow a & B \rightarrow C_aBB & B \rightarrow   C_bS   &  B\rightarrow b \\
+         C_a \rightarrow a & C_b \rightarrow b & &
+\end{array}
+}
+\ncline[nodesep=2pt,linewidth=3pt,linecolor=blue]{->}{inic}{final}
+\]
+}
+
+\end{slide}
+}
+
+{
+\begin{slide}{Ejemplo (II)}
+\verde
+\[
+\begin{array}{llll}
+ S \rightarrow C_bA & S \rightarrow C_aB &     \only<1|handout:0>{A \rightarrow C_bAA}
+ \only<2>{{\Red{A \rightarrow C_bAA}}}  &
+\verde A \rightarrow AS\\
+           A \rightarrow a & B \rightarrow C_aBB & B \rightarrow   C_bS   &
+B\rightarrow b \\          C_a \rightarrow a & C_b \rightarrow b &
+\only<2->{\Blue{A\rightarrow C_bD_1}} & \only<2->{\Blue{D_1\rightarrow AA}}
+\end{array}
+\]
+
+
+
+
+\end{slide}
+}
+
+{
+\begin{slide}{Ejemplo (II)}
+\verde
+\[
+\begin{array}{llll}
+ S \rightarrow C_bA & S \rightarrow C_aB &
+    &
+A \rightarrow AS\\
+           A \rightarrow a & \only<1|handout:0>{B \rightarrow C_aBB}
+  \only<2->{\Red{B \rightarrow C_aBB}} \verde  & B \rightarrow   C_bS   &
+B\rightarrow b \\          C_a \rightarrow a & C_b \rightarrow b &
+A\rightarrow C_bD_1 & D_1\rightarrow AA\\
+\only<2->{\Blue{B\rightarrow C_aE_1}} &  \only<2->{\Blue{E_1\rightarrow BB}} &&
+\end{array}
+\]
+
+\only<3->{
+{\bf \blue Resultado:}
+\verde
+\[
+\psframebox[linecolor=red]{\begin{array}{llll}
+ S \rightarrow C_bA & S \rightarrow C_aB &
+    &
+A \rightarrow AS\\
+           A \rightarrow a &
+    & B \rightarrow   C_bS   &
+B\rightarrow b \\
+    C_a \rightarrow a & C_b \rightarrow b &
+A\rightarrow C_bD_1 & D_1\rightarrow AA\\
+{{B\rightarrow C_aE_1}} &  {{E_1\rightarrow BB}} & &
+\end{array}}
+\]
+}
+
+
+\end{slide}
+}
+
+\begin{slide}{Forma Normal de Greibach}
+
+ Todas  las
+producciones tienen la forma
+
+
+ { \verde  \[   A \rightarrow a\alpha, \quad a \in T, \alpha \in V^* \]}
+
+
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+Existe un algoritmo para transformar una gramática en otra equivalente en forma normal de Greibach.
+
+\noindent
+
+\end{slide}
+
+\begin{slide}{Condiciones para aplicar el algoritmo}
+\Maroon{{\bf Condiciones para aplicar el algoritmo}}
+\vspace{0.2cm}
+
+Todas las producciones tienen la forma:
+
+\verde
+\begin{itemize}
+\item \mbox{}\hspace{-1mm}\verde $A \rightarrow a\alpha, \quad a\in T, \alpha \in V^*$.
+\item \mbox{}\hspace{-1mm}\verde $A \rightarrow \alpha, \quad \alpha \in V^*, \quad |\alpha|\geq 2$.
+\end{itemize}
+
+\black
+Se cumplen si la gramática está en forma normal de Chomsky, pero esto no es necesario.
+
+Basta tener una gramática sin producciones nulas y unitarias y aplicar lo siguiente:
+
+\begin{itemize}
+\item Para toda producción $A\rightarrow \alpha$, cambiar todo símbolo terminal $a$ que aparezca en $\alpha$ a partir del segundo símbolo por $C_a$ y añadir $C_a \rightarrow a$ (Si $a$ aparece al principio de $\alpha$ este símobolo terminal no se cambia).
+\end{itemize}
+
+
+\end{slide}
+
+
+
+{
+\begin{slide}{Dos operaciones b\'asicas:}
+
+
+
+$
+\begin{array}{llll}
+   \Red{A \rightarrow \Blue{B}\alpha} & \Blue{B}\rightarrow \verde \beta_1 &
+\Blue{B}\rightarrow \verde \beta_2 & \Blue{B}\rightarrow \verde\beta_3
+\end{array}
+ $
+
+\only<2->{
+Concentramos las dos reglas en una:
+\verde
+\[ \rnode{inic}{A} \Rightarrow \Blue{B}{\verde\alpha} \Rightarrow
+\rnode{final}{\verde\beta_2\alpha} \] }
+
+
+\only<3->{\ncbar[nodesep=2pt,angleA=-90,armA=16pt,armB=16pt,linecolor=verde,doubleline=true]{->}{inic}{final}}
+
+\black
+\vspace{-0.3cm} \only<4->{ Pasamos a:}
+
+ \only<4->{$
+\begin{array}{lll}
+   \Blue{A \rightarrow \beta_1\alpha} &  \Blue{A \rightarrow \beta_2\alpha}&
+     \Blue{A \rightarrow \beta_3\alpha}\\
+\verde   {B}\rightarrow \beta_1 &
+\verde {B}\rightarrow \beta_2 & \verde {B}  \rightarrow \beta_3
+\end{array}
+ $
+} \vspace{0.5cm} \only<5->{
+\black
+\noindent
+\psframebox{\begin{minipage}{10cm} \Blue{ELIMINA$_1$}({\verde $A
+\rightarrow B\alpha$})
+\begin{tabbing}
+\quad\=\quad\=\quad\=\quad\=\kill
+\Red{1.} Eliminar {\verde $A \rightarrow B\alpha$}\\
+\Red{2.} Para cada produccion {\verde $B \rightarrow \beta$}\\
+\> \Red{3.} A\~nadir {\verde $A \rightarrow \beta\alpha$}\\
+\end{tabbing}
+\end{minipage}
+}
+}
+\end{slide}
+}
+
+{
+\begin{slide}{Segunda Operaci\'on}
+
+\vspace*{-3mm}
+$
+\begin{array}{lll}
+   \Red{A \rightarrow A\alpha_1} &   \Red{A \rightarrow A\alpha_2}& \Red{A
+   \rightarrow A\alpha_3}\\
+  \verde  A \rightarrow \beta_1 &    \verde   A \rightarrow \beta_2 &   \verde   A \rightarrow \beta_3
+   \end{array}
+   $
+
+
+     \pstree[nodesep=2pt,levelsep=0.9cm]{\TR{\verde $A$}}
+   {\pstree{\TR{\verde $A$}}
+   {\pstree{\TR{\verde $A$}}
+     {\pstree{\TR{\verde $A$}}
+     {\TR{\verde $\beta3$}}\TR{\verde $\alpha_1$}}\TR{\verde $\alpha_3$}}\TR{\verde $\alpha_1$}}
+      \hspace{2cm}
+   \only<2->{\pstree[nodesep=2pt,levelsep=0.9cm]{\TR{\verde $A$}}
+   { \TR{\verde $\beta_3$}\pstree{\TR{\Blue{$B_A$}}}
+   {\only<3>{\TR{\verde $\alpha_1$}\pstree{\TR{\Blue{$B_A$}}}
+     {\TR{\verde $\alpha_3$}\pstree{\TR{\Blue{$B_A$}}}
+      {\TR{\verde $\alpha_1$}}}}}}}
+
+      \only<2->{
+      \BF{Queda}
+  \verde
+      $
+\begin{array}{lll}
+A \rightarrow \beta_1 &   A \rightarrow \beta_2 &   A \rightarrow \beta_3 \\
+      \blue A \rightarrow \beta_1B_A &   \blue  A \rightarrow \beta_2B_A &   \blue  A
+      \rightarrow \beta_3B_A\\
+   \only<3->{  \blue   B_A \rightarrow \alpha_1} &  \only<3->{    \blue    B_A \rightarrow \alpha_2} &  \only<3->{   \blue    B_A
+      \rightarrow \alpha_3}\\
+    \only<3->{   \blue     B_A \rightarrow \alpha_1B_A} &    \only<3->{  \blue    B_A \rightarrow \alpha_2B_A }&   \only<3->{   \blue   B_A
+      \rightarrow \alpha_3B_A}
+   \end{array}
+   $
+      }
+
+
+
+\end{slide}
+}
+
+\begin{slide}{Segunda Operaci\'on: Algoritmo}
+\noindent
+\Blue{ELIMINA$_2$}($A$)
+
+\begin{tabbing}
+\quad\=\quad\=\quad\=\quad\=\kill
+\Red{1.} A\~nadir una nueva variable {\verde $B_A$} \\
+\Red{2.} Para cada produccion {\verde $A \rightarrow A\alpha$}\\
+\> \Red{3.} A\~nadir {\verde  $B_A \rightarrow \alpha$} y {\verde $B_A \rightarrow \alpha B_A$}\\
+\> \Red{4.} Eliminar {\verde $A\rightarrow A\alpha$}\\
+\Red{5.} Para cada produccion {\verde $A \rightarrow \beta$}, {\verde $\quad \beta$} no empieza por
+{\verde $A$}\\
+\> \Red{6.} A\~nadir {\verde $A \rightarrow \beta B_A$}.\\
+\end{tabbing}
+
+
+\end{slide}
+
+
+
+\begin{slide}{Primera parte}
+
+\Peach{Objetivo:} todas las producciones son de la forma:
+
+\begin{itemize}
+\item \mbox{}\hspace{-1mm}\verde $A \rightarrow a\alpha, \quad a\in T, \alpha \in V^*$.
+\item \mbox{}\hspace{-1mm}\verde $A_i \rightarrow A_j\alpha, \quad j>i, \alpha \in V^*$.
+\item \mbox{}\hspace{-1mm}\verde  $B_j \rightarrow A_i\alpha, \quad \alpha \in V^*$
+\end{itemize}
+donde ({\verde $B_k$} variable que se a\~nade al eliminar
+{\verde $A_k$} con ELIMINA$_2$({\verde $A_k$})).
+\vspace{0.2cm}
+\hrule
+\vspace{0.2cm}
+
+\black
+\begin{tabbing}
+\quad\=\quad\=\quad\=\quad\=\kill
+\Red{1.} Para cada {\verde $k=1,\ldots,m$}\\
+ \>          \Red{2.} Para cada {\verde $j=1,\ldots,k-1$}\\
+\>\>               \Red{3.} Para cada produccion {\verde $A_k  \rightarrow A_j \alpha$}\\
+\>\>\>                 \Red{4.} ELIMINA$_1$({\verde $A_k \rightarrow A_j\alpha$})\\
+ \>           \Red{5.} Si existe alguna produccion de la forma {\verde $A_k \rightarrow A_k \alpha$}\\
+\>\> \Red{6.} ELIMINA$_2$({\verde $A_k$})\\
+\end{tabbing}
+
+
+\end{slide}
+
+\begin{slide}{Segunda parte}
+
+
+
+
+\begin{tabbing}
+\quad\=\quad\=\quad\=\quad\=\kill
+\Red{1.} Para cada {\verde $i=m-1,\ldots,1$}\\
+        \> \Red{2.} Para cada produccion de la forma {\verde $A_i  \rightarrow A_j \alpha, \quad j>i$}\\
+\>\>\Red{3.}  ELIMINA$_1$({\verde $A_i \rightarrow A_j\alpha$})\\
+\Red{4.} Para cada {\verde $i=1,2,\ldots,m$}\\
+ \> \Red{5.} Para cada produccion de la forma {\verde $B_j  \rightarrow A_i \alpha$}.\\
+ \>\> \Red{6.}  ELIMINA$_1$({\verde $B_j \rightarrow A_i\alpha$})\\
+\end{tabbing}
+
+
+\end{slide}
+
+{
+\begin{slide}{Ejemplo (Primera parte)}
+
+\verde
+
+\[ \Red{\underline{\Blue{A_1}  \rightarrow A_2 A_3}}, \quad      \Red{A_2  \rightarrow
+A_3 A_1}, \quad \verde A_2  \rightarrow b, \]
+           \[      \Red{\psframebox{A_3  \rightarrow \Blue{A_1} A_2}}, \quad
+               \verde         A_3  \rightarrow a \]
+
+\black
+\only<2->{ \vspace{0.5cm} \hrule \vspace{0.5cm} Aplicamos
+ELIMINA$_1$ a $\Red{A_3 \rightarrow A_1A_2}$}
+
+
+\only<2->{   Se elimina esta producci\'on y se a\~nade:
+   $\Red{A_3 \rightarrow A_2A_3A_2}$}
+
+\only<2->{Queda:}
+
+\verde
+\only<2->{\[ \Red{A_1  \rightarrow A_2 A_3}, \quad
+\Red{{A_2  \rightarrow A_3 A_1}}, \quad   {\verde {A_2  \rightarrow b}},
+\]
+           \[
+                  \verde      A_3  \rightarrow a, \quad   \Red{{A_3
+            \rightarrow A_2A_3A_2}}  \]
+}
+\end{slide}
+}
+
+
+\begin{slide}{Ejemplo  (Primera parte)}
+
+\[ \Red{A_1  \rightarrow A_2 A_3}, \quad      \Red{\underline{\Blue{A_2}  \rightarrow
+A_3 A_1}}, \quad   {\underline{\Blue{A_2}\verde  \rightarrow b}}, \]
+           \[
+                 \verde       A_3  \rightarrow a, \quad   \Red{\psframebox{A_3
+            \rightarrow \Blue{A_2}A_3A_2}}  \]
+
+
+ Aplicamos  ELIMINA$_1$ a $ \Red{A_3 \rightarrow A_2A_3A_2}$
+
+
+  Se elimina esta producci\'on y se a\~naden:
+
+ $\Red{A_3 \rightarrow A_3 A_1 A_3A_2} ,\verde \quad A_3 \rightarrow  bA_3A_2$
+
+Queda:
+
+
+\[ \Red{A_1  \rightarrow A_2 A_3}, \quad      \Red{A_2  \rightarrow A_3 A_1},
+\quad\verde A_2  \rightarrow b, \]
+           \[
+                     \verde   {A_3  \rightarrow a}, \quad \Red{{A_3
+            \rightarrow A_3 A_1 A_3A_2}} , \quad {\verde A_3
+            \rightarrow  bA_3A_2} \]
+
+
+
+
+\end{slide}
+
+
+
+\begin{slide}{Ejemplo  (Primera parte)}
+
+
+\[
+\begin{array}{llll}
+\Red{A_1  \rightarrow A_2 A_3}, &      \Red{A_2  \rightarrow A_3 A_1}, & \verde A_2  \rightarrow b,
+& \underline{\Blue{A_3}\verde  \rightarrow a},\\
+ \Red{\psframebox{A_3\rightarrow \Blue{A_3} A_1 A_3A_2}} , & \underline{\Blue{A_3}\verde
+            \rightarrow  bA_3A_2}
+&
+&
+\end{array}
+\]
+
+
+ Aplicamos ELIMINA$_2$ a {\verde $A_3$}
+
+Se a\~nade $B_3$ y las producciones
+ $\Red{B_3 \rightarrow  A_1 A_3A_2}, \quad  \Red{B_3 \rightarrow  A_1 A_3A_2B_3}$
+
+Se elimina  \Red{$A_3 \rightarrow A_3 A_1 A_3A_2$}.
+
+Se a\~naden las producciones:
+{\verde $ A_3  \rightarrow a B_3, \quad A_3 \rightarrow  bA_3A_2 B_3$}
+
+Queda:
+
+\[
+\begin{array}{llll}
+ \Red{A_1  \rightarrow A_2 A_3}, &      \Red{{A_2  \rightarrow A_3
+A_1}}, & \verde A_2  \rightarrow b,  &
+{\verde A_3  \rightarrow a},  \\
+ {\verde A_3 \rightarrow  bA_3A_2}  &  \Red{B_3 \rightarrow  A_1 A_3A_2}, & \Red{B_3 \rightarrow
+ A_1 A_3A_2B_3} & {\verde A_3  \rightarrow a B_3}, \\
+ {\verde A_3
+\rightarrow bA_3A_2 B_3} & & &
+\end{array}
+\]
+
+\end{slide}
+
+\begin{slide}{Ejemplo (Segunda parte)}
+
+\vspace*{-5mm}
+\[
+\begin{array}{llll}
+ \Red{A_1  \rightarrow A_2 A_3}, &      \Red{\psframebox{A_2  \rightarrow \Blue{A_3}
+A_1}}, & \verde A_2  \rightarrow b,  &
+\underline{\Blue{A_3}\verde  \rightarrow a},  \\
+ \underline{\Blue{A_3}\verde \rightarrow  bA_3A_2}  &  \Red{B_3 \rightarrow  A_1 A_3A_2}, & \Red{B_3
+\rightarrow  A_1 A_3A_2B_3} & \underline{\Blue{A_3}\verde  \rightarrow a B_3}, \\
+ \underline{\Blue{A_3}\verde
+\rightarrow bA_3A_2 B_3} & & &
+\end{array}
+\]
+
+
+ Se aplica ELIMINA$_1$ a  $\Red{A_2  \rightarrow A_3 A_1}$
+
+Se elimina esta producci\'on y se a\~naden:
+
+\[ \verde A_2 \rightarrow a A_1, \quad A_2  \rightarrow a B_3 A_1,\quad A_2
+\rightarrow bA_3A_2 B_3 A_1, \quad A_2  \rightarrow bA_3A_2 A_1\]
+
+
+\end{slide}
+
+
+\begin{slide}{Ejemplo (Segunda parte)}\small
+
+\vspace*{-1cm}
+\[
+\begin{array}{llll}
+\Red{\psframebox{A_1  \rightarrow \Blue{A_2} A_3}},  &
+          \underline{\Blue{A_2}\verde  \rightarrow b}, &
+ \underline{\Blue{A_2}\verde \rightarrow a A_1}, & \underline{\Blue{A_2}\verde  \rightarrow a B_3
+A_1},\\
+ \underline{\Blue{A_2}\verde \rightarrow bA_3A_2 B_3 A_1}, &  \underline{\Blue{A_2}\verde
+\rightarrow bA_3A_2 A_1}, &
+\verde A_3  \rightarrow a,  & \verde A_3 \rightarrow  bA_3A_2,   \\
+  \Red{B_3 \rightarrow  A_1 A_3A_2}, & \Red{B_3 \rightarrow  A_1
+A_3A_2B_3} & \verde A_3  \rightarrow a B_3, &\verde A_3 \rightarrow  bA_3A_2 B_3
+\end{array}
+\]
+
+ Se aplica ELIMINA$_1$ a $\Red{A_1  \rightarrow A_2 A_3}$:
+
+Se elimina esta producci\'on y se a\~naden:
+
+
+\[ \verde A_1  \rightarrow b  A_3, \quad  A_1 \rightarrow aA_1A_3, \quad A_1
+\rightarrow a B_3 A_1 A_3, \] \[ \verde A_1
+\rightarrow bA_3A_2 B_3 A_1 A_3,\quad A_1  \rightarrow bA_3A_2 A_1 A_3  \]
+
+\end{slide}
+
+
+\begin{slide}{Ejemplo (Segunda parte)}\small
+
+\vspace*{-1cm}
+\verde          \[
+\begin{array}{lll}
+A_2  \rightarrow b, & A_2 \rightarrow a A_1 &
+ A_2  \rightarrow a B_3 A_1,\\
+ A_2  \rightarrow bA_3A_2 B_3 A_1, &  A_2
+\rightarrow bA_3A_2A_1, &
+A_3  \rightarrow a,  \\
+A_3 \rightarrow  bA_3A_2,  &  \Red{\psframebox{B_3 \rightarrow  \Blue{A_1} A_3A_2}},
+&  \Red{B_3
+\rightarrow  A_1 A_3A_2B_3}, \\
+\verde A_3  \rightarrow a B_3, &\verde A_3 \rightarrow  bA_3A_2 B_3,  &
+ \underline{\Blue{A_1}\verde  \rightarrow b  A_3},\\
+\underline{\Blue{A_1}\verde \rightarrow aA_1A_3},
+& \underline{\Blue{A_1}\verde \rightarrow a  B_3 A_1 A_3}, & \underline{\Blue{A_1}
+\verde\rightarrow bA_3A_2 B_3 A_1 A_3}, \\
+ \underline{\Blue{A_1}\verde  \rightarrow bA_3A_2 A_1A_3}
+\end{array}
+\]
+
+
+\black
+
+ Se aplica ELIMINA$_1$ a $\Red{B_3 \rightarrow  A_1 A_3A_2}$
+Se elimina esta producci\'on y se a\~naden:
+\[ \hspace{-1cm}
+\verde
+\begin{array}{lll}
+B_3 \rightarrow  b  A_3A_3A_2, & B_3 \rightarrow  aA_1A_3A_3A_2, &
+B_3 \rightarrow a  B_3 A_1 A_3A_3A_2, \\
+ B_3 \rightarrow bA_3A_2 B_3 A_1
+A_3A_3A_2,  & B_3 \rightarrow bA_3A_2 A_1A_3 A_3A_2 , &
+\end{array}
+\]
+
+
+
+\end{slide}
+
+\begin{slide}{Ejemplo (Segunda parte)}\small
+
+\vspace*{-1cm}
+ \verde         \[
+\begin{array}{lll}
+A_2  \rightarrow b, &  A_2 \rightarrow a A_1 &
+ A_2  \rightarrow a B_3 A_1,\\
+ A_2  \rightarrow bA_3A_2 B_3 A_1, &  A_2
+\rightarrow bA_3A_2 A_1 &
+A_3  \rightarrow a,  \\
+ A_3 \rightarrow  bA_3A_2,  &    \Red{\psframebox{B_3
+\rightarrow \Blue{A_1} A_3A_2B_3}}, &
+\verde A_3  \rightarrow a B_3, \\
+\verde A_3 \rightarrow  bA_3A_2
+B_3,  & \underline{\Blue{A_1}\verde  \rightarrow b  A_3},&  \underline{\Blue{A_1}\verde \rightarrow
+aA_1A_3},   \\
+  \underline{\Blue{A_1}\verde \rightarrow a  B_3 A_1 A_3},  &  \underline{\Blue{A_1}\verde
+\rightarrow bA_3A_2 B_3 A_1 A_3},&
+\underline{\Blue{A_1}\verde  \rightarrow bA_3A_2 A_1 A_3}  \\
+\verde B_3 \rightarrow  b  A_3A_3A_2, &\verde B_3 \rightarrow  aA_1A_3A_3A_2, &
+\verde B_3 \rightarrow a  B_3 A_1 A_3A_3A_2, \\\verde B_3 \rightarrow bA_3A_2 B_3 A_1
+A_3A_3A_2,  &\verde B_3 \rightarrow bA_3A_2 A_1A_3 A_3A_2, &
+\end{array}
+ \]
+
+
+\black
+
+ Se aplica ELIMINA$_1$ a $\Red{B_3 \rightarrow  A_1 A_3A_2B_3}$.
+Se elimina esta producci\'on y se a\~naden:
+\[ \verde
+\hspace{-1cm}
+\begin{array}{lll}
+ B_3 \rightarrow  b  A_3A_3A_2B_3, & B_3 \rightarrow
+aA_1A_3A_3A_2B_3, & B_3 \rightarrow a  B_3 A_1 A_3A_3A_2B_3, \\
+ B_3
+\rightarrow bA_3A_2 B_3 A_1 A_3A_3A_2B_3,  & B_3 \rightarrow bA_3A_2 A_1 A_3 A_3A_2B_3, &
+\end{array}
+\]
+
+\end{slide}
+
+\begin{slide}{Ejemplo: Resultado}\small
+
+\verde
+\vspace*{-1cm}
+         \[
+ \hspace*{-0.9cm}\begin{array}{lll}
+A_2  \rightarrow b, & A_2 \rightarrow a A_1, &
+ A_2  \rightarrow a B_3 A_1,\\
+A_2  \rightarrow bA_3A_2 B_3 A_1, &
+ A_2 \rightarrow bA_3A_2 A_1      &
+A_3  \rightarrow a,  \\
+ A_3 \rightarrow  bA_3A_2,   &
+ A_3  \rightarrow a B_3, & A_3 \rightarrow  bA_3A_2 B_3,  \\
+ A_1  \rightarrow b  A_3, & A_1 \rightarrow aA_1A_3,   & A_1
+\rightarrow a  B_3 A_1 A_3,  \\
+ A_1
+\rightarrow bA_3A_2 B_3 A_1 A_3, & A_1  \rightarrow bA_3A_2 A_1 A_3,  &
+ B_3 \rightarrow  b  A_3A_3A_2, \\
+ B_3 \rightarrow  aA_1A_3A_3A_2, &
+B_3 \rightarrow a  B_3 A_1 A_3A_3A_2, & B_3 \rightarrow bA_3A_2 B_3 A_1A_3A_3A_2, \\
+B_3 \rightarrow  bA_3A_2 A_1A_3 A_3A_2 , &  B_3 \rightarrow  b  A_3A_3A_2B_3,&
+B_3 \rightarrow  aA_1A_3A_3A_2B_3, \\
+ B_3 \rightarrow a  B_3 A_1 A_3A_3A_2B_3, & B_3
+\rightarrow bA_3A_2 B_3 A_1 A_3A_3A_2B_3,  & B_3 \rightarrow bA_3A_2 A_1 A_3 A_3A_2B_3
+\end{array}
+\]
+
+
+
+\end{slide}
+
+
+
+{
+\begin{slide}{El problema de la pertenencia(III)}\small
+ \BF{Problema}
+ Dada {\verde $G$} {\blue en forma normal de
+ Greibach} y  {\verde $u$} de longitud {\verde $n$}, ¿pertenece {\verde $u$} a {\verde $L(G)$}?
+
+ \only<2->{
+   \psset{doubleline=true,nodesep=2pt}
+   \begin{center}
+   \pstree[arrows=->]{\TR{\Blue{$S$}}}{
+   \pstree{\TR{\Blue{$\alpha_1$}}}{
+   \TR{\Blue{$\beta_1$}}  \TR{\Blue{$\beta_2$}}
+   }
+    \pstree{\TR{\Blue{$\alpha_2$}}}{
+    \TR{\Blue{$\beta_3$}}  \TR{\Blue{$\beta_4$}}}
+    \pstree{\TR{\Blue{$\alpha_3$}}}{
+    \TR{\Blue{$\beta_5$}}  } }
+\end{center}
+   }
+
+   \only<3->{  Si la palabra \Blue{no es generada},
+   ¿Hasta \Blue{qu\'e profundidad} tenemos que
+   generar para convencernos de que no se puede?
+   }\only<4->{\Red{{\bf $n$}} (en cada paso o sacamos al menos un nuevo
+   s\'{\i}mbolo terminal ({\verde $n$})). Adem\'as suele haber menos ramificaci\'on.}
+
+
+
+
+
+   \end{slide}
+}
+
+
+
+\begin{slide}{Aplicaciones de los Lenguajes Independientes del Contexto}
+
+\begin{itemize}
+\item Construcción de compiladores: {\tt yacc} {\em Yet Another Compiler Compiler}.
+
+
+\item Para definir textos con instrucciones para formato, como HTML o Latex.
+
+\item Para definir datos estructurados como en XML ({\em Extensible
+ Markup Language}). Los documentos en XML constituyen un lenguaje
+ independiente del contexto.
+
+Visitar:
+
+{\tt http://www.w3schools.com/xml/default.asp}
+
+
+Además se pueden validar frente a definiciones en DTD ({\em Document Type Definition}).
+Una definición en DTD es una gramática independiente del contexto cómo ha de ser un dato
+válido.
+
+\end{itemize}
+
+
+\end{slide}
+\end{document}

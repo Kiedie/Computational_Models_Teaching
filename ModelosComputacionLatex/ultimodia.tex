@@ -1,0 +1,692 @@
+% !LW recipe = pstricks
+\documentclass[dvips]{beamer}
+% \documentclass[dvips,handout]{beamer}
+
+% \usepackage{ucs}
+% \usepackage[utf8x]{inputenc}
+
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+
+\mode<presentation> {
+  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Warsaw}
+
+% \usecolortheme{seahorse}
+
+  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+
+
+\setbeamercolor{math text}{fg=green!50!black}
+\setbeamercolor{normal text in math text}{parent=math text}
+
+\usepackage{colordvi}
+
+% \documentclass[ps,ic-bn,accumulate]{prosper}
+
+\usepackage{pstricks,pst-node,pst-text,pst-3d,pst-tree}
+%\usepackage{amsmath}
+\usepackage{mathptm}
+
+\usepackage{pifont}
+
+\usepackage{epsfig}
+\usepackage{fancybox}
+%\usepackage{epic,eepic}
+
+\usepackage{pifont}
+% \usepackage[usenames]{color}
+\usepackage{multicol}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{colordvi}
+
+ \usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{listings}
+
+% comandos
+
+\newcommand{\p}{^\prime}
+\newcommand{\tp}{\textbf{T}$^\prime$}
+
+
+\newcommand{\loopaut}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[bl]([angle=60,nodesep=10pt]#1){#2}}
+
+
+
+\newcommand{\loopautb}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[br]([angle=120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\lowloop}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tl]([angle=-60,nodesep=10pt]#1){#2}}
+
+\newcommand{\lowloopb}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tr]([angle=-120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\rigloop}[2]{
+\pscurve{->}([angle=30]#1)([angle=15,nodesep=15pt]#1)([angle=0,nodesep=18pt]#1)([angle=-15,nodesep=15pt]#1)([angle=-30]#1)
+\rput[tl]([angle=0,nodesep=20pt]#1){#2}}
+
+\newcommand{\pasabatras}[4]{
+\pscurve{->}([angle=225]#1)([angle=270,nodesep=15pt]#2)([angle=-45]#3)
+\rput[bl]([angle=270,nodesep=13pt]#2){#4}}
+
+\newcommand{\inicial}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=180,nodesep=5pt]#1)([angle=180]#1)}
+\newcommand{\ficha}[2]{\begin{array}{|c|}\hline
+                         #1\\\hline
+                         #2\\\hline
+                       \end{array}
+                       }
+
+
+\newcommand{\iniciald}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=0,nodesep=5pt]#1)([angle=0]#1)}
+
+\newrgbcolor{lyellow}{1 1 0.7}\newrgbcolor{lgreen}{0.75 1 0.75}
+\newrgbcolor{verde}{0.1 0.5 0.0}
+\newrgbcolor{rojos}{0.7 0.2 0.2}
+\newrgbcolor{gris}{0.6 0.6 0.6}
+\newrgbcolor{naranja}{1.0 0.6 0.6}
+
+
+\newrgbcolor{grisclaro}{0.6 0.6 0.6}
+
+\setbeamercolor{theorem title}{bg=red}
+\setbeamercolor{theorem body}{bg=red!60}
+
+\setbeamercolor{udemocol}{fg=white,bg=gray}%
+\setbeamercolor{ldemocol}{fg=black,bg=gray!70}%
+
+\colorlet{bgreen}{green!32!black}
+
+\setbeamercolor{uejemplocol}{fg=white,bg=bgreen}%
+\setbeamercolor{lejemplocol}{fg=black,bg=bgreen!15}%
+
+
+\newenvironment{demo}{\begin{beamerboxesrounded}[upper=udemocol,lower=ldemocol,shadow=true]{Demostración}}
+{\end{beamerboxesrounded}}
+
+
+
+\newenvironment{ejemplos}{\begin{beamerboxesrounded}[upper=uejemplocol,lower=lejemplocol,shadow=true]{Ejemplo}}
+{\end{beamerboxesrounded}}
+
+
+\newcommand{\pasaaltras}[4]{
+\pscurve{->}([angle=135]#1)([angle=90,nodesep=20pt]#2)([angle=45]#3)
+\rput[bl]([angle=90,nodesep=22pt]#2){#4}}
+
+
+\newcommand{\BF}[1]{{\bf  #1:}\hspace{1em}\ignorespaces}
+\newcommand{\SP}{\par\bigskip\noindent}
+\newcommand{\LINE}{\noindent\rule[0.0in]{3.7in}{0.5pt}\vspace{0.1cm}}
+
+
+\newrgbcolor{lred}{1 0.7 0.7}
+\newcommand{\heading}[1]{
+  \begin{center}
+    \large
+    \shadowbox{{\RoyalBlue{#1}}}
+  \end{center}
+  \vspace{1ex minus 1ex} }
+
+
+        % actually see the overlays.
+
+
+\input{macros.sty}
+
+
+\newenvironment{slide}[1]{\begin{frame}{#1}}{\end{frame}}
+
+\title{Máquinas de Turing y Otros Temas de Interés en Modelos Avanzados}
+\author{Seraf\'{\i}n Moral}
+
+
+\institute{Universidad de Granada}
+
+\date{Diciembre, 2023}
+
+
+% \usepackage{macrostalf}
+
+
+% comandos
+
+\newrgbcolor{verde}{0.0 0.5 0.0}\newrgbcolor{grisclaro}{.8 0.8 0.8}
+\newrgbcolor{lyellow}{1 1 0.7}\newrgbcolor{lgreen}{0.75 1 0.75}
+\newrgbcolor{celeste}{0.2 0.2 0.6}
+
+
+
+
+
+
+
+
+
+
+% From formac.tex
+\def\bsk{\bigskip}
+\def\msk{\medskip}
+\def\ssk{\smallskip}
+\def\pagebreak{\vfill\eject}
+\def\leftdisplay#1$${\leftline{\hskip 36pt$\displaystyle{#1}$}$$}
+
+% created 18/5/90
+\newcount\commenton
+\def\comment#1 \par{\ifnum\commenton=1
+    \medskip{\it [#1]}\medskip\fi}
+
+\def\myitem#1{\par\setbox1=\hbox{#1\enspace} \noindent
+\hangindent=\wd1 \hangafter=0 \llap{#1\enspace}\ignorespaces}
+
+
+
+% In the following, \medskip replaces \ssubsectionskip (bsk)
+\def\result#1\par{\medskip\leftline{\bf
+                  #1}\nobreak\noindent}
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+
+
+\begin{frame}{Máquinas de Turing}
+
+\begin{block}{¿Qué es una Máquina de Turing}
+Una Máquina de turing es la formalización matemática de algoritmo tratando de ser lo más simple posible.
+\end{block}
+
+\pause
+
+Podría definirse como un programa en Python, pero ya no sería tan simple.
+
+Según la \alert{tesis de Church-Turing} todos los modelos de cálculo mecanizables se pueden traducir a una MT.
+
+\end{frame}
+
+
+
+
+
+
+
+
+\begin{frame}{Máquinas de Turing}
+\vspace*{-2mm}
+
+ Una \alert{Máquina de Turing} (MT) es una séptupla {$(Q,A,B,\delta ,q_0 , \#,F)$} en la que
+
+\begin{itemize}
+        \item {$\verde Q$} es un conjunto finito de estados
+        \item {$\verde A$} es un alfabeto de entrada
+        \item  {$\verde B$} es el alfabeto de símbolos de la cinta que incluye a $A$
+        \item {$\verde \delta$}  es la funci\'on de transici\'on que asigna a cada estado $q\in Q$
+        y símbolo $b\in B$, el valor $\delta(q,b)$ que puede ser vacío (no definido) o una tripleta
+        $(p,c,M)$ donde $p\in Q, c\in B, M\in \{I,D\}$ donde $I$ indica izquierda y $D$ indica derecha.
+        \item  { $\verde q_0$}  es el estado inicial
+        \item {$\#$}  es un símbolo de $B\setminus A$ llamado símbolo blanco
+         \item {$\verde F$} es el conjunto de estados finales
+\end{itemize}
+
+
+\end{frame}
+
+
+\begin{frame}{Ejemplo}
+Consideremos la MT $M=(\{q_0,q_1,q_2,q_3,q_4\}, \{0,1\}, \{0,1,X,Y,\#\}, \delta,q_0,\#,\{q_4\})$
+donde las transiciones no nulas son las siguientes:
+
+\[
+\begin{array}{ll}
+\delta(q_0,0) = (q_1,X,D) & \delta(q_0,Y) = (q_3,Y,D) \\
+\delta(q_1,0) = (q_1,0,D) & \delta(q_1,1) = (q_2,Y,I)\\
+\delta(q_1,Y) = (q_1,Y,D) & \delta(q_2,0) = (q_2,0,I)\\
+\delta(q_2,X) = (q_0,X,D) & \delta(q_2,Y) = (q_2,Y,I)\\
+\delta(q_3,Y) = (q_3,Y,D) & \delta(q_3,\#) = (q_4,\#,D)\\
+\end{array}
+\]
+
+
+\end{frame}
+
+\begin{frame}{Funcionamiento}
+\[
+\begin{array}{lll}
+\delta(q_0,0) = (q_1,X,D) & \delta(q_0,Y) = (q_3,Y,D)& \delta(q_1,0) = (q_1,0,D) \\
+  \delta(q_1,1) = (q_2,Y,I)& \delta(q_1,Y) = (q_1,Y,D) & \delta(q_2,0) = (q_2,0,I)\\
+\delta(q_2,X) = (q_0,X,D) & \delta(q_2,Y) = (q_2,Y,I)\\
+\delta(q_3,Y) = (q_3,Y,D) & \delta(q_3,\#) = (q_4,\#,D)\\
+\end{array}
+\]
+
+
+\pspicture(0.8,0)(15,4)
+\only<26>{\rput(7,3.5){La palabra $000111$ es aceptada}}
+
+
+\psset{linewidth=1pt}
+\psframe(0.4,0)(1.2,0.8)
+\psframe(1.2,0)(2,0.8)
+{\psframe(2,0)(2.8,0.8)}%
+\psframe(2.8,0)(3.6,0.8)
+\psframe(3.6,0)(4.4,0.8)
+\psframe(4.4,0)(5.2,0.8)
+\psframe(5.2,0)(6,0.8)
+\psframe(6,0)(6.8,0.8)
+\psframe(6.8,0)(7.6,0.8)
+\psframe(7.6,0)(8.4,0.8)
+\psframe(8.4,0)(9.2,0.8)
+\psframe(9.2,0)(10,0.8)
+\rput(1.6,0.4){$\#$}
+\rput(0.8,0.4){\ldots}
+\only<1>{\rput(2.4,0.4){\red 0}}\only<2-6,8-|handout:0>{\rput(2.4,0.4){X}}\only<7|handout:0>{\rput(2.4,0.4){\red X}}
+\only<1>{\rput(3.2,0.4){0}}\only<2,6,8|handout:0>{\rput(3.2,0.4){\red 0}}\only<3-5,7|handout:0>{\rput(3.2,0.4){0}}\only<9-13,15-|handout:0>{\rput(3.2,0.4){X}}\only<14|handout:0>{\rput(3.2,0.4){\red X}}
+\only<-2>{\rput(4,0.4){0}}\only<3,5,9,13,15|handout:0>{\rput(4,0.4){\red 0}}\only<4,6-8,10-12,14|handout:0>{\rput(4,0.4){0}}\only<16-20,22-|handout:0>{\rput(4,0.4){X}}\only<21|handout:0>{\rput(4,0.4){\red X}}
+\only<-3>{\rput(4.8,0.4){1}}\only<4|handout:0>{\rput(4.8,0.4){\red 1}}\only<5-9,11,13-15,17-19,21,23-|handout:0>{\rput(4.8,0.4){Y}}\only<10,12,16,20,22|handout:0>{\rput(4.8,0.4){\red Y}}
+\only<-10>{\rput(5.6,0.4){1}}\only<11|handout:0>{\rput(5.6,0.4){\red 1}}\only<12-16,18,20-22,24-|handout:0>{\rput(5.6,0.4){Y}}\only<17,19,23|handout:0>{\rput(5.6,0.4){\red Y}}
+\only<-17>{\rput(6.4,0.4){1}}\only<18|handout:0>{\rput(6.4,0.4){\red 1}}\only<19-23,25-|handout:0>{\rput(6.4,0.4){Y}}\only<24|handout:0>{\rput(6.4,0.4){\red Y}}
+\only<-24,26|handout:0>{\rput(7.2,0.4){\#}}\only<25|handout:0>{\rput(7.2,0.4){\red \#}}
+\only<-25|handout:0>{\rput(8,0.4){\#}}\only<26|handout:0>{\rput(8,0.4){\red \#}}
+\rput(8.8,0.4){\#}
+\rput(9.6,0.4){\ldots}
+\psframe[framearc=0.2](4.4,1.5)(8.6,2.5)%
+\only<1,8,15,22>{\rput(4.9,2){$\red q_0$}}\only<2-7,9-14,16-21,23->{\rput(4.9,2){$q_0$}}
+\only<1,5-8,12-15,19->{\rput(5.7,2){$q_1$}}\only<2-4,9-11,16-18>{\rput(5.7,2){$\red q_1$}}
+\only<-4,8-11,15-18,22->{\rput(6.5,2){$q_2$}}\only<5-7,12-14,19-21>{\rput(6.5,2){$\red q_2$}}
+\only<-22,26>{\rput(7.3,2){$q_3$}}\only<23-25>{\rput(7.3,2){$\red q_3$}}
+\only<-25>{\rput(8.1,2){$q_4$}}\only<26>{\rput(8.1,2){$\red q_4$}}
+\only<1,7>{\psline[linewidth=1pt]{->}(6.5,1.5)(2.4,0.8)}
+\only<2,6,8,14|handout:0>{\psline[linewidth=1pt]{->}(6.5,1.5)(3.2,0.8)}
+\only<3,5,9,13,15,21|handout:0>{\psline[linewidth=1pt]{->}(6.5,1.5)(4,0.8)}
+\only<4,10,12,16,20,22|handout:0>{\psline[linewidth=1pt]{->}(6.5,1.5)(4.8,0.8)}
+\only<11,17,19,23|handout:0>{\psline[linewidth=1pt]{->}(6.5,1.5)(5.6,0.8)}
+\only<18,24|handout:0>{\psline[linewidth=1pt]{->}(6.5,1.5)(6.4,0.8)}
+\only<25|handout:0>{\psline[linewidth=1pt]{->}(6.5,1.5)(7.2,0.8)}
+\only<26|handout:0>{\psline[linewidth=1pt]{->}(6.5,1.5)(8,0.8)}
+%
+
+
+\endpspicture
+
+\end{frame}
+
+
+\begin{frame}{Lenguaje Aceptado por una MT}
+
+\begin{block}{Lenguaje aceptado por una Máquina de Turing}
+Si $M$ es una máquina de Turing, entonces el lenguaje aceptado es el conjunto de palabras $L(M)$ tales que
+comenzando con esa palabra en la cinta de entrada con el cabezal de lectura al principio de la palabra, entonces podemos llegar a una configuración en la que estamos en un estado final.
+
+
+\end{block}
+
+
+
+\begin{block}{Definición: Recursivamente Enumerable o semidecidible}
+Un lenguaje $L\subseteq A^*$ se dice \alert{recursivamente enumerable (e.r.)} si y solo si existe una máquina de Turing $M = (Q,A,C,\delta ,q_0 , \#,F)$
+tal que $L(M) = L$.
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Parada de una MT}
+
+\begin{block}{Parada en las Máquinas de Turing}
+Una máquina \alert{para} cuando en el estado actual y símbolo de la cinta no hay ninguna transición definida.
+
+Cuando se llega a un estado final $q\in F$ podemos suponer que la Máquina de Turing para, es decir no hay ninguna transición definida.
+
+\end{block}
+
+Existe otro criterio de aceptación: una palabra es aceptada cuando la MT para. La clase de lenguajes aceptada por este criterio es también la
+clase de los lenguajes recursivamente enumerables.
+
+\end{frame}
+
+\begin{frame}{Lenguaje Recursivo o decidible}
+
+\begin{block}{Definición}
+Un lenguaje se dice \alert{recursivo} si es aceptado por una MT que siempre para.
+\end{block}
+
+Un lenguaje recursivo es siempre recursivamente enumerable. Los lenguajes recursivos son aquellos cuyo problema de aceptación pueder
+ser resuelto mediante un algoritmo.
+
+En el caso de lenguajes recursivos, podemos suponer que hay dos tipos de estados finales: de aceptación y de rechazo. La máquina acepta cuando
+se llega a un estado de aceptación y rechaza cuando llega a un estado de rechazo.
+
+
+
+
+\end{frame}
+
+\begin{frame}{Máquinas de Turing Calculadoras}
+
+\begin{itemize}
+    \item 
+Una MT tiene siempre asociada una función definida en el conjunto de las entradas $D\subseteq A^*$ en las que la MT para. Si $u\in D$, entonces $f(u)$ es el contenido de la cinta cuando la MT termina (excluyendo los infinitos blancos a la derecha y a la izquierda de lo que hay escrito).
+
+\item Una función calculada por una MT se dice que es \alert{parcialmente calculable}.
+
+\item Cuando la función está definida para todo $A^*$ se dice \alert{calculable total}. 
+
+\end{itemize}
+
+
+
+
+\end{frame}
+
+
+\begin{frame}{Problemas y sus tipos}
+
+\begin{itemize}
+    \item Problemas de decisión: respuesta es SI ó NO
+    \item Problemas de búsqueda: tenemos que buscar un elemento que cumpla unos requisitos
+    \item Problemas de optimización: optimizar una functión para los elementos de un espacio.
+\end{itemize}
+
+\pause
+
+Los más básicos son los de decisión: todo problema de búsqueda u optimización tiene asociado uno de decisión que es ''tan difícil'' como el problema original.
+
+
+\end{frame}
+
+
+
+\begin{frame}{Problemas y su codificación}
+\small
+\begin{itemize}
+\item Si queremos resolver un problema en un ordenador habrá que codificar las entradas y las soluciones en unos datos que pueda entender el ordenador.
+\item Nosotros vamos a suponer que las entradas y soluciones están siempre codificadas como palabras o cadenas de caracteres.
+\item Un problema de decisión y una codificación es equivalente a un lenguaje: el conjunto de las entradas al problema con respuesta positiva.
+
+\end{itemize}
+\end{frame}
+
+
+
+
+
+\begin{frame}{Máquina de Turing Universal}
+
+\begin{block}{Concepto}
+Es una MT que lee otra MT codificada y una palabra de entrada y la simula
+\end{block}
+
+Cualquier simulador de MT es una MT universal.
+
+\end{frame}
+
+
+
+\begin{frame}{El Problema Universal}
+\begin{block}{Enunciado}
+
+Dada una MT $M$ y una palabra de entrada $u$, ¿es cierto que $M$ acepta $u$
+
+\end{block}
+
+
+
+\end{frame}
+
+
+\begin{frame}{El problema de Diagonalización}
+
+Supongamos un sistema para codificar MT, en el que la codificación de $M$ es $<M>$.
+
+\begin{block}{Enunciado}
+Dada $M$, ¿es cierto que $M$ no acepta su propia codificación $<M>$ como entrada?
+\end{block}
+
+\begin{block}{Resultado}
+No existe ninguna MT ( o algoritmo) que acepta las codificaciones de las MT para las que la respuesta al problema de la diagonalización es positiva.
+\end{block}
+
+Si esa MT fuese $M'$ entonces no puede ocurrir que $M'$ acepte $<M'>$ ni tampoco que no acepte $<M'>$ lo que es contradictorio.
+
+Este problema no es semidecidible
+
+\end{frame}
+
+\begin{frame}{Otros Problemas Indecidibles}
+\scriptsize
+ \begin{block}{El Problema de las Correspondencias de Post ({\rm POST(A1,A2)})}
+  Tenemos un alfabeto de referencia $A$, y dos listas con la misma longitud $B_1 = w_1,\ldots,w_k$, $B_2 = u_1,\ldots,u_k$ de palabras sobre $A$. El problema es determinar si existe una secuencia no vacía de enteros $i_1,\ldots,i_m$ tales que  $w_{i_1}\ldots w_{i_m} = u_{i_1}\ldots u_{i_m}$.
+ \end{block}
+ 
+ Podemos pensar en cada pareja $(w_i,u_i)$ como un bloque de construcción:
+
+ $\ficha{w_i}{u_i}$.
+ 
+ La especificación del problema nos da un conjunto de bloques disponibles. Por ejemplo:
+ 
+ \[ \ficha{abb}{a} \quad   \ficha{b}{abb}\quad  \ficha{a}{bb}  \]
+ 
+ \pause
+ 
+ En este caso, la respuesta es afirmativa. Secuencia: $1,3,1,1,3,2,2$
+ 
+ \[ 
+  \ficha{abb}{a} \ficha{a}{bb} \ficha{abb}{a} \ficha{abb}{a}  \ficha{a}{bb} \ficha{b}{abb} \ficha{b}{abb} \rightarrow
+  \begin{array}{l}
+   abbaabbabbabb\\
+   abbaabbabbabb\\
+  \end{array}
+ \]
+
+ 
+ 
+ 
+ \end{frame}
+
+
+ \begin{frame}{Complejidad en Tiempo-Espacio}
+\begin{itemize}
+    \item Estamos acostumbrados a optimizar los algoritmos en tiempo, pero no en espacio.
+    \item Para optimizar el espacio tenemos que pensar de forma diferente: hay una tensión entre las fuerzas de tiempo y espacio que tiran en direcciones opuestas.
+    \item En espacio, sólo se cuenta el espacio auxiliar de cálculo (la entrada no se cuenta si nunca se modifica, la salida no se cuenta si nunca se relee una vez que se ha escrito).
+    
+\end{itemize}
+
+Búsqueda de caminos en grafos óptimo en espacio:  CAMINO(x,y,[log(n)]+1) donde n es el  número de nodos, se resuelve de forma recursiva 
+considerando 
+\[ CAMINO(x,y,i) \Leftrightarrow \exists z \mbox{ tal que }  CAMINO(x,z,i-1) \mbox{ y }  CAMINO(z,y,i-1) \]
+
+Se hace un ciclo en $z$ para resolverlo. Para $i=0$ se contesta de forma positiva si los dos nodos están conectados. Eso hace que la complejidad en espacio sea $O(\log^2(n))$.
+
+
+\end{frame}
+
+
+\begin{frame}{Clases de Cmplejidad No-Deterministas}
+\begin{itemize}
+\item En un algoritmo no-determinista se mide la complejidad del camino más largo que puede seguir el algoritmo (pero sólo la de un camino)
+\item Las clases no deterministas llevan una $N$ delante, la más conocida NP: polinómico no-determinista.
+\item Los problemas NP son los problemas de decisión que se pueden enunciar como dado $x$ determinar si \alert{existe} un objeto $y$ (de tamaño polinómico en función del tamaño de $x$) tal que se da una relación $R(x,y)$ que se puede comprobar en tiempo polinómico.
+\item Son los problemas típicos de los ingenieros.
+
+
+\end{itemize}
+
+
+\end{frame}
+
+
+\begin{frame}{Los problemas contrarios}
+\begin{itemize} 
+\item Todo problema de decisión tiene un problema contrario, en el preguntamos por la negación de la pregunta del problema.
+\item Los contrarios de la clase NP no son de NP (en general) son de su clase espejo CoNP y estos son los problemas que se enuncian como
+dado $x$ determinar si \alert{para todo} objeto $y$ (de tamaño polinómico en función del tamaño de $x$) tal que se da una relación $R(x,y)$ que se puede comprobar en tiempo polinómico
+
+
+\end{itemize}
+
+ \end{frame}
+
+
+
+\begin{frame}{La Jerarquía Polinómica}
+
+Una clase $C^D$ son los problemas que se pueden resolver en complejidad $C$ contando con un oráculo (algoritmo que cuenta sólo un paso) que resuelve $D$
+ 
+\begin{block}{Ejemplos}
+$\Delta_0 = P, \quad \Sigma_0 = P, \quad \Pi_0 = P $
+\vspace{2mm}
+
+$ \Delta_1 = P, \quad \Sigma_1 = NP, \quad \Pi_1 = CoP $
+\vspace{2mm}
+
+$ \Delta_2 = P^{NP}, \quad \Sigma_2 = NP^{NP}, \quad \Pi_2 =  CoNP^{NP} $
+
+
+
+\end{block}
+
+
+\end{frame}
+
+
+
+
+\begin{frame}{Caso Particular}
+  $Problema \in \Sigma_2$ si y solo si se puede enunciar como dado $x$ determinar si \alert{existe} un $y$ tal que \alert{para todo} $z$ se da una relación $R(x,y,z)$ verificable en tiempo polinómico
+  
+  
+  
+  
+  \vspace{1cm}
+  
+   $Problema \in \Pi_2$si y solo si se puede enunciar como dado $x$ determinar si \alert{para todo} $y$  \alert{existe} un $z$ tal que se da una relación $R(x,y,z)$ verificable en tiempo polinómico
+  
+  
+  
+ 
+ 
+\end{frame}
+
+
+\begin{frame}{La Clase {\bf PH} (La Jerarquía Polinómica)}
+
+
+\begin{block}{Definición}
+
+\[ \mathbf{PH} = \bigcup_{i\geq 0} \Sigma_i \]
+
+\end{block}
+
+
+\begin{teorema}
+Si existe un problema $\mathbf{PH}$ completo, entonces la jerarquía polinómica se colapsa en un
+nivel $i$:
+
+\[ \mathbf{PH} = \bigcup_{0\leq j\leq i} \Sigma_j = \Sigma_i \]
+
+\end{teorema}
+
+\end{frame}
+
+\begin{frame}{La clase PH}
+
+\begin{teorema}
+\[ \mathbf{PH} \subseteq \mathbf{PESPACIO} \]
+\end{teorema}
+
+
+\begin{block}{La pregunta: ¿Son iguales $\mathbf{PH}$ y $\mathbf{PESPACIO}$?}
+No existe una distinción clara entre ambas clases (un problema en $\mathbf{PESPACIO}$
+que no esté en $\mathbf{PH}$). 
+
+Si son iguales, la jerarquía polinómica se colapsa en un nivel: $ \mathbf{PH} =  \Sigma_i $.
+
+
+\end{block}
+
+\begin{teorema}
+Si SAT puede ser resuelto por una familia polinómica de circuitos (no necesariamente uniforme), entonces
+la jerarquía polinímica se colapsa en el segundo nivel: $ \mathbf{PH} =  \Sigma_2$.
+\end{teorema}
+
+
+\end{frame}
+
+\begin{frame}{Estructura de clases}
+
+
+\pspicture(11,8)
+
+
+
+\psline[linewidth=2pt](0,1)(12,1)
+
+
+
+\parabola[linecolor=marron](0.7,1)(6,7)
+\rput(6.1,7.2){\marron \scriptsize  PESPACIO}
+
+\parabola[linecolor=blue](1.1,1)(6,6.6)
+\rput(6.1,6.8){\blue \scriptsize  PH}
+
+\psline[linestyle=dotted](6,5.7)(6,6.5)
+
+\parabola[linecolor=violeta](1.5,1)(6,5.6)
+\rput(6.1,5.8){\blue \scriptsize  $\violeta \Delta_3$}
+
+\parabola[linecolor=green](1.8,1)(5.6,5)
+\rput(5.1,5.1){ $\green\scriptsize  \Sigma_2$ }
+\parabola[linecolor=green](2.6,1)(6.4,5)
+\rput(6.9,5.1){\green $\green\scriptsize  \Pi_2$ }
+
+\parabola[linecolor=lred](2.9,1)(6,4.1)
+\rput(6.1,4.2){\blue \scriptsize  $\lred \Delta_2$}
+\parabola[linecolor=blue](3,1)(6,3.6)
+\rput(6.1,3.8){\blue \scriptsize  DP}
+\parabola[linecolor=marron](3.2,1)(5.2,3.1)
+\rput(5.4,3.3){\marron \scriptsize NP}
+\parabola[linecolor=marron](4.8,1)(6.8,3.1)
+\rput(6.6,3.3){\marron \scriptsize Co-NP}
+\parabola[linecolor=violeta](5.2,1)(6,2.4)
+\rput(6,1.6){\violeta P}
+
+\parabola[linecolor=red](2.7,1)(6,2.6)
+\rput(6.9,2.2){\red \scriptsize BPP}
+
+
+
+
+
+\endpspicture
+
+
+
+
+\end{frame}
+ 
+\end{document}
+

@@ -1,0 +1,333 @@
+% !LW recipe = pstricks
+\documentclass{article}
+\usepackage{pstricks}
+
+\usepackage{graphicx}
+\usepackage{epsfig}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+
+
+
+%
+% SIZES
+%
+\usepackage{pstricks,pst-node,pst-text,pst-3d,pst-tree}
+
+
+\newcommand{\loopaut}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[bl]([angle=60,nodesep=10pt]#1){#2}}
+
+
+
+\newcommand{\loopautb}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[br]([angle=120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\lowloop}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tl]([angle=-60,nodesep=10pt]#1){#2}}
+
+\newcommand{\lowloopb}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tr]([angle=-120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\rigloop}[2]{
+\pscurve{->}([angle=30]#1)([angle=15,nodesep=15pt]#1)([angle=0,nodesep=18pt]#1)([angle=-15,nodesep=15pt]#1)([angle=-30]#1)
+\rput[tl]([angle=0,nodesep=20pt]#1){#2}}
+
+\newcommand{\pasabatras}[4]{
+\pscurve{->}([angle=225]#1)([angle=270,nodesep=15pt]#2)([angle=-45]#3)
+\rput[bl]([angle=270,nodesep=13pt]#2){#4}}
+
+\newcommand{\inicial}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=180,nodesep=5pt]#1)([angle=180]#1)}
+
+
+\newcommand{\iniciald}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=0,nodesep=5pt]#1)([angle=0]#1)}
+\setlength{\textwidth}{14.5truecm}
+\setlength{\textheight}{22truecm}
+\setlength{\oddsidemargin}{8mm}
+\setlength{\evensidemargin}{8mm}
+\setlength{\topmargin}{0mm}
+\def\baselinestretch{1.5}
+\input{macros.sty}
+\title {}
+\author {
+        }
+\date{ \  \ }
+\begin{document}
+
+\setcounter{page}{1}
+\vspace*{-2cm}
+\begin{center}
+{\bf\LARGE MODELOS DE COMPUTACI\'ON}
+
+
+{\bf RELACION DE PROBLEMAS 2}
+\end{center}
+
+\begin{enumerate}
+
+\item  Considera el siguiente Autómata Finito Determinista (AFD) $M = (Q,A, \delta, q_0, F)$, donde 
+
+\begin{itemize}
+\item $Q=\{ q_0, q_1,q_2\}$, 
+\item $A=\{0,1\}$
+\item La función de transición viene dada por:
+\[\begin{array}{ll}
+\delta(q_0, 0)= q_1, & \delta(q_0, 1)= q_0\\
+\delta(q_1, 0)= q_2, & \delta(q_1, 1)= q_0\\
+\delta(q_2, 0)= q_2, & \delta(q_2, 1)= q_2\\
+\end{array}\]
+
+\item $F = \{q_2\}$
+\end{itemize}
+ Describe informalmente el lenguaje aceptado.
+
+\item  Dado el AFD
+
+\vspace{0.5cm}
+
+\pspicture(14,2)
+
+
+\psset{labelsep=1.5pt}
+\rput(2,1){\circlenode{q0}{$q_0$}}
+\rput(5,1){\circlenode{q1}{$q_1$}}
+\rput(8,1){\circlenode[doubleline=true]{q2}{$q_2$}}
+
+
+\psset{fillstyle=none,arcangle=20}
+\ncline{->}{q0}{q1}\Aput{$a$}
+\ncarc{->}{q1}{q2}\Aput{$a$}
+\ncarc{->}{q2}{q1}\Aput{$a$}
+
+\SpecialCoor
+\inicial{q0}\loopaut{q1}{$b$}\loopaut{q0}{$b$}\loopaut{q2}{$b$}
+\NormalCoor
+\endpspicture
+
+describir el lenguaje aceptado por dicho autómata.
+
+\item  Dibujar AFDs que acepten los siguientes lenguajes con alfabeto $\{0,1\}$:
+\begin{enumerate}
+\item  El lenguaje vacío, 
+\item  El lenguaje formado por la palabra vacía, o sea, $\{\epsilon\}$,
+\item  El lenguaje formado por la palabra $01$, o sea, $\{01\}$,
+\item  El lenguaje $\{11,00\}$, 
+\item  El lenguaje $\{ (01)^i \,|\, i\geq 0\}$
+\item  El lenguaje formado por las cadenas con 0's y 1's donde el número de unos es divisible por 3.
+\end{enumerate}
+
+
+	\item Obtener a partir de la gram\'{a}tica regular
+	$G = ( \{S,B\} , \{1,0\}, P , S)$, con \[P=\{
+	S \rightarrow 110B, B \rightarrow 1B, B \rightarrow 0B,
+	B \rightarrow \epsilon \},\] un AFND que
+	reconozca el lenguaje generado por esa gram\'{a}tica.
+
+	\item Dada la gram\'{a}tica regular
+	$G = ( \{S\} , \{1,0\}, P , S)$, con \[P=\{
+	S \rightarrow S10, S \rightarrow 0 \},\]
+	obtener
+	un AFD que
+	reconozca el lenguaje generado por esa gram\'{a}tica.
+
+	\item Construir un Autómata Finito No Determinista (AFND) que acepte las cadenas
+	$u \in \{0,1\}^*$ que contengan la subcadena 010.
+        Construir un Autómata Finito No Determinista que acepte las cadenas
+	$u \in \{0,1\}^*$ que contengan la subcadena 110.
+	Obtener un AFD que acepte las cadenas
+	$u \in \{0,1\}^*$ que contengan simultaneamente las
+	subcadenas 010 y 110.
+
+
+\item Construir un AFD que acepte el
+lenguaje generado por la siguiente gram\'atica:
+
+\[ S \rightarrow AB,~~~~A \rightarrow aA,~~~~A \rightarrow c \]
+\[ B \rightarrow bBb,~~~~~ B \rightarrow b \]
+
+   \item Construir un AFD que
+   acepte el lenguaje $L \subseteq \set{a,b,c}^*$ de todas las palabras
+   con un n\'umero impar de ocurrencias de la subcadena $abc$.
+
+
+\item Sea $L$ el lenguaje de todas las palabras sobre el alfabeto $\{0,1\}$ que no contienen dos 1s que
+estén separados por un número impar de símbolos. Describir un AFD que acepte este lenguaje.
+
+	\item Dada la expresi\'{o}n regular $(a+ \epsilon)b^*$ encontrar
+	un AFND asociado y, a partir de este, calcular un AFD que acepte el lenguaje
+
+
+\item Obtener una expresi\'on regular para el lenguaje complementario
+al 
+  aceptado por la gram\'atica
+
+\[ S \rightarrow abA|B|baB|\epsilon \]
+\[ A \rightarrow bS|b \]
+\[ B \rightarrow aS \]
+
+Pista. Construir un AFD asociado.
+
+
+\item Dar expresiones regulares para los lenguajes sobre el alfabeto
+$\{a,b\}$ dados por las si\-guien\-tes condiciones:
+\begin{enumerate}
+   
+   \item Palabras que no contienen la subcadena $a$
+   \item Palabras que no contienen la subcadena $ab$
+   \item Palabras que no contienen la subcadena $aba$
+   
+\end{enumerate}
+
+  \item Determinar si el lenguaje generado por
+   la siguiente gram\'atica es regular:
+
+\[ 
+\begin{array}{c}
+   S\rightarrow AabB, \\
+    A \rightarrow aA, \quad  A \rightarrow bA,
+   \quad A \rightarrow \epsilon, \\
+    B \rightarrow Bab, \quad  B \rightarrow Bb,
+   \quad B \rightarrow ab, \quad B \rightarrow b 
+   \\
+   \end{array}
+   \]
+
+En caso de que lo sea, encontrar una expresi\'on
+regular asociada.
+
+\item Sobre el alfabeto $A=\{0,1\}$ realizar las siguientes tareas:
+\begin{enumerate}
+\item Describir un autómata finito determinista que acepte todas las
+palabras que contengan a $011$ o a $010$ (o las dos) como subcadenas.
+
+\item Describir un autómata finito determinista que acepte todas las
+palabras que empiecen o terminen (o ambas cosas) por $01$.
+
+\item Dar una expresión regular para el conjunto de las palabras en las que
+hay dos ceros  separados por un número de símbolos que es multiplo de 4 (los símbolos que
+separan los ceros pueden ser ceros y puede haber otros símbolos delante o detrás de estos dos ceros). 
+
+\item Dar una expresión regular para las palabras en las que el número de ceros es divisible por 4.
+
+\end{enumerate}
+
+
+\item Construye una gramática regular que genere el siguiente lenguaje:
+
+        \[ L_1 = \{u\in\{0,1\}^*  ~|~ \mbox{ el número de 1's y de 0's es impar}\} \]
+
+\item Encuentra una expresión regular que represente el siguiente lenguaje:
+
+  \[ L_2 = \{ 0^n1^m ~|~  n\geq 1, m\geq 0, n \mbox{ múltiplo de 3 y } m \mbox{ es par}\} \]
+
+\item Diseña un autómata finito determinista que reconozca el siguiente lenguaje:
+
+    \[      L_3 = \{u\in\{0,1\}^*  ~|~ \mbox{ el número de 1's no es múltiplo de 3 y el número de 0's es par} \}\]
+
+
+\item Dar una expresión regular para el lenguaje aceptado por el siguiente autómata:
+
+
+\pspicture(14,4)
+
+
+\psset{labelsep=1.5pt}
+\rput(2,2.5){\circlenode[doubleline=true]{q0}{$q_0$}}
+\rput(5,2.5){\circlenode{q1}{$q_1$}}
+\rput(3.5,0.5){\circlenode[doubleline=true]{q2}{$q_2$}}
+
+
+\psset{fillstyle=none,arcangle=20}
+\ncline{->}{q0}{q1}\Aput{$a,b$}
+\ncline{->}{q2}{q0}\Aput{$a$}
+\ncarc{->}{q1}{q2}\Aput{$b$}
+\ncarc{->}{q2}{q1}\Aput{$b$}
+
+\SpecialCoor
+\inicial{q0}\loopaut{q1}{$a$}
+\NormalCoor
+\endpspicture
+
+
+
+	\item Dado el lenguaje \[L = \{ u110 \mid u \in \{1,0\}^* \},\]
+	encontrar la expresi\'{o}n regular, la gram\'{a}tica lineal por la
+	derecha, la gram\'{a}tica lineal por la izquierda y el
+	AFD asociado.
+
+	\item Dado un AFD, determinar el proceso que habr\'{\i}a que
+	seguir para construir una Gram\'{a}tica lineal por la izquierda
+	capaz de generar el Lenguaje aceptado por dicho aut\'{o}mata.
+
+
+\item Construir un aut\'omata finito determinista  que acepte
+el lenguaje de todas las palabras sobre el alfabeto $\set{0,1}$ que
+no contengan la subcadena $001$.
+
+Construir una gram\'atica regular por la izquierda a partir de dicho aut\'omata.
+
+
+
+
+\item Sea $B_n = \{ a^k \,|\, k \mbox{ es multiplo de } n\}$. Demostrar que $B_n$ es regular para todo $n$.
+
+\item Decimos que $u$ es un prefijo de $v$ si existe $w$ tal que $uw=v$. Decimos que $u$ es un prefijo propio de $v$ si además
+$u\neq v$ y $u\neq \epsilon$. Demostrar que si $L$ es regular, también lo son los lenguajes
+\begin{enumerate}
+\item $NOPREFIJO(L) = \{ u \in L \,|\, \mbox{ ningún prefijo propio de } u \mbox{ pertenece a } L\}$
+\item $NOEXTENSION(L) = \{ u \in L \,|\, u \mbox{ no es un prefijo propio de ninguna palabra de  }  L\}$
+\end{enumerate}
+
+
+
+\item Si $L\subseteq A^*$, define la relación $\equiv$ en $A^*$ como sigue: si $u,v\in A^*$, entonces $u\equiv v$ si y solo si 
+para toda $z\in A^*$, tenemos que $(uz\in L \Leftrightarrow vz\in L)$.
+\begin{enumerate}
+\item Demostrar que $\equiv$ es una relación de equivalencia.
+\item Calcular las clases de equivalencia de $L=\{a^ib^i \,|\, i \geq 0\}$
+\item Calcular las clases de equivalencia de $L=\{a^ib^j \,|\, i,j \geq 0\}$
+\item Demostrar que $L$ es aceptado por un autómata finito determinístico si y solo si el número de clases de equivalencia
+es finito.
+\item ¿Qué relación existe entre el número de clases de equivalencia y el autómata finito minimal que acepta $L$?
+
+
+\end{enumerate}
+
+
+\item  Dada una palabra $u=a_1\ldots a_n \in A^*$, se llama $Per(u)$ al conjunto
+\[\{ a_{\sigma(1)},\ldots, a_{\sigma(n)} \st \sigma \mbox{ es una
+permutaci\'on de } \set{1,\ldots,n}\}\].
+
+Dado un lenguaje $L$, se llama $Per(L) = \bigcup_{u\in L} Per(u)$.
+
+
+
+Dar expresiones regulares y aut\'omatas minimales para $Per(L)$
+en los siguientes casos:
+
+\begin{itemize}
+\item [a)] $L=(00+1)^*$
+\item [b)] $L = (0+1)^*0$
+\item [c)] $L=(01)^*$
+\end{itemize}
+
+¿Es posible que, siendo $L$ regular, $Per(L)$ no lo sea?
+
+
+
+
+
+
+\end{enumerate}
+
+ \end{document}
+
+
+

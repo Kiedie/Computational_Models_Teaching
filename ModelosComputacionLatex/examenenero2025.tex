@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper,aguaugr]{examen}
+
+%%\graphicspath{{./}}
+%%\graphicspath{{../../../../ModeloExamen/img/}}
+\graphicspath{{img/}}
+
+\usepackage{hyperref}
+\usepackage{shortvrb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+% Datos de la asignatura
+\setasignatura{Modelos de Computación}
+\settitulacion{ Doble Grado de Ingeniería Informática y (Matemáticas ó ADE)}
+\setcurso{3º}
+\setanno{2023/24}
+\setfecha{15 de febrero de 2024}
+
+% Si se desea modificar la separación entre párrafos
+\parskip=4pt
+
+\setnormaspersonalizadas{
+\item Es conveniente seguir los procedimientos algorítmicos vistos en clase.
+\item Se deben de explicar las ideas básicas en las que se basa la construcción de un autómata o gramática.
+\item el problema 7 es opcional y puntúa como nota adicional sobre 10.
+\item Solo los que tengan evaluación única global, deben de hacer los ejercicios 8 y 9. 
+
+  	
+}
+
+\begin{document}
+
+%% ------------ Instrucciones del examen
+%\Instrucciones{p}{1.5}
+\Instrucciones{p}{2.5+1}
+%\Instrucciones{}{2.5}
+%\Instrucciones{p}{2:30}
+%\Instrucciones{p}{0}
+
+%\Instrucciones{p}{1}
+
+\begin{Pregunta}{Problema}{2}
+Decir cuales de los siguientes lenguajes sobre el alfabeto $\{0,1\}$ son regulares y/o independientes del contexto. Justificar las respuestas.
+\begin{ListaItemsNum}
+\item $L_1 = \{ 0^i1^j0^{i*j} ~|~ i,j\geq 1\}$.
+\item $L_2$: palabras que interpretadas como un número en binario son múltiplo de 5.
+\item $L_3$: palabras que se pueden descomponer como sucesiones de palabras del conjunto $\{010,101,1100\}$
+\item $L_4 = \{ uvu^{-1} ~|~ u,v\in \{0,1\}^*,  |v|\leq 5\}$
+\end{ListaItemsNum}
+
+
+
+  
+    
+    
+    \end{Pregunta}
+
+\begin{Pregunta}{Problema}{2}
+Encuentra un AFD y una expresión regular para el conjunto de palabras sobre $\{0,1\}$ que no contienen la subcadena $0011$ siguiendo el siguiente procedimiento:
+
+\begin{ListaItemsNum}
+    \item Realizar un autómata para el conjunto de palabras que si contienen la mencionada cadena.
+    \item Calcula el autómata complementario.
+    \item Calcula la expresión regular asociada a dicho autómata por cualquiera de los procedimientos vistos en clase.
+\end{ListaItemsNum}
+
+    
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Si $L$ es independiente del contexto, ¿qué podemos afirmar sobre su complemtario $\overline{L}$? ¿y si $L$ es independiente del contexto determinista? Justifica brevemente las respuestas.
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Enuncia los criterios de aceptación de los autómatas con pila, explica en qué sentido son equivalentes y justifica dicha equivalencia.
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Describe un algoritmo que lea dos expresiones regulares y nos diga si estas expresiones representan el mismo lenguaje.  Se supone que se puden utilizar algoritmos para pasar una expresión regular a autómata, para pasar de autómata no determinista a determinista y para saber si un autómata acepta el lenguaje vacío. Lo demás hay que explicarlo con detalle.
+\end{Pregunta}
+
+\begin{Pregunta}{Cuestión}{1.5}
+Razona si son verdaderas o falsas las siguientes afirmaciones:
+
+\begin{ListaItemsNum}
+\item Para que un lenguaje pueda ser aceptado por una autómata con pila determinista por el criterio de pila vacía tiene que verificar la propiedad prefijo.
+\item Si $L$ es regular y $f$ un homomorfismo, entonces si $f(L)$ es regular, necesariamente $L$ también lo es.
+\item Si $\mathbf{r,s}$ son expresiones regulares cuyo lenguajes contienen la palabra vacía, entonces $\mathbf{(r^+s^+)^*  = (r+s)^*}. $
+ \end{ListaItemsNum}
+
+\end{Pregunta}
+
+
+\begin{Pregunta}{Problema Adicional}{+1.0}
+Si $M$ es una autómata con pila con alfabeto de la pila $B$, demostrar que el conjunto de palabras de $B^*$ que pueden ser contenido de la pila en un cálculo arbitrario del autómata es un lenguaje regular. Demostrar también que el conjunto de palabras que pueden ser el contenido de la pila en un cálculo que termina en aceptación es también regular.
+\end{Pregunta}
+
+\newpage
+
+\begin{Pregunta}{Problema Prácticas 1}{5}
+ Dados los alfabetos $A=\{0,1,2,3\}$ y $B=\{0,1\}$ y el
+homomorfismo $f$ de $A^*$ en $B^*$ dado por:
+
+
+\begin{itemize}
+
+\item $f(0) = 00, \quad f(1) = 01, \quad f(2) = 10, \quad f(3) = 11$
+\end{itemize}
+
+Sea $L$ el conjunto de las palabras de $B^*$ en las que el n\'umero
+de s\'{\i}mbolos 0 es par y el de s\'{\i}mbolos 1 no es m\'ultiplo
+de 3. Construir un aut\'omata finito determinista que
+acepte el lenguaje $f^{-1}(L)$.
+\end{Pregunta}
+
+\begin{Pregunta}{Problema Prácticas 2}{5}
+
+
+
+Encuentra una gramática independiente del contexto en forma normal de Chomsky que genere el siguiente lenguaje:
+\[ L = \{ucv  ~|~  u,v \in \{0,1\}^+  \mbox{ y nº de subcadenas } '01' \mbox{ en } u \mbox{ es igual al nº subcadenas } '10' \mbox{ en } v\} \]
+Comprueba con el algoritmo CYK si la cadena $010c101$ pertenece al lenguaje generado por la gramática.
+
+\end{Pregunta}
+
+
+
+
+\end{document}

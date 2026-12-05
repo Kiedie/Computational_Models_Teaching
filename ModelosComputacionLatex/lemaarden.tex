@@ -1,0 +1,231 @@
+% !LW recipe = pstricks
+% \documentclass[dvips,handout]{beamer}
+ \documentclass[dvips]{beamer}
+
+% \usepackage{ucs}
+% \usepackage[utf8x]{inputenc}
+
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+
+\mode<presentation> {
+  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Warsaw}
+
+% \usecolortheme{seahorse}
+
+  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+
+
+\setbeamercolor{math text}{fg=green!50!black}
+\setbeamercolor{normal text in math text}{parent=math text}
+
+\usepackage{colordvi}
+
+% \documentclass[ps,ic-bn,accumulate]{prosper}
+
+\usepackage[latin1]{inputenc}
+\usepackage{pstricks,pst-node,pst-text,pst-3d,pst-tree}
+%\usepackage{amsmath}
+\usepackage{mathptm}
+
+\usepackage{pifont}
+
+\usepackage{epsfig}
+\usepackage{fancybox}
+\usepackage{epic,eepic}
+
+\usepackage{pifont}
+% \usepackage[usenames]{color}
+\usepackage{multicol}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{colordvi}
+
+ \usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+% comandos
+
+\newcommand{\p}{^\prime}
+\newcommand{\tp}{\textbf{T}$^\prime$}
+
+
+\newcommand{\loopaut}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[bl]([angle=60,nodesep=10pt]#1){#2}}
+
+
+
+\newcommand{\loopautb}[2]{
+\pscurve{->}([angle=60]#1)([angle=75,nodesep=15pt]#1)([angle=90,nodesep=18pt]#1)([angle=105,nodesep=15pt]#1)([angle=120]#1)
+\rput[br]([angle=120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\lowloop}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tl]([angle=-60,nodesep=10pt]#1){#2}}
+
+\newcommand{\lowloopb}[2]{
+\pscurve{->}([angle=-60]#1)([angle=-75,nodesep=15pt]#1)([angle=-90,nodesep=18pt]#1)([angle=-105,nodesep=15pt]#1)([angle=-120]#1)
+\rput[tr]([angle=-120,nodesep=10pt]#1){#2}}
+
+
+\newcommand{\rigloop}[2]{
+\pscurve{->}([angle=30]#1)([angle=15,nodesep=15pt]#1)([angle=0,nodesep=18pt]#1)([angle=-15,nodesep=15pt]#1)([angle=-30]#1)
+\rput[tl]([angle=0,nodesep=20pt]#1){#2}}
+
+\newcommand{\pasabatras}[4]{
+\pscurve{->}([angle=225]#1)([angle=270,nodesep=15pt]#2)([angle=-45]#3)
+\rput[bl]([angle=270,nodesep=13pt]#2){#4}}
+
+\newcommand{\inicial}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=180,nodesep=5pt]#1)([angle=180]#1)}
+
+
+\newcommand{\iniciald}[1]{\pcline[arrowsize=3pt,arrowinset=0.6]{->}([angle=0,nodesep=5pt]#1)([angle=0]#1)}
+
+\newrgbcolor{lyellow}{1 1 0.7}\newrgbcolor{lgreen}{0.75 1 0.75}
+\newrgbcolor{verde}{0.1 0.5 0.0}
+\newrgbcolor{rojos}{0.7 0.2 0.2}
+\newrgbcolor{gris}{0.6 0.6 0.6}
+\newrgbcolor{naranja}{1.0 0.6 0.6}
+
+\newcommand{\pasaaltras}[4]{
+\pscurve{->}([angle=135]#1)([angle=90,nodesep=20pt]#2)([angle=45]#3)
+\rput[bl]([angle=90,nodesep=22pt]#2){#4}}
+
+
+\newcommand{\BF}[1]{{\bf  #1:}\hspace{1em}\ignorespaces}
+\newcommand{\SP}{\par\bigskip\noindent}
+\newcommand{\LINE}{\noindent\rule[0.0in]{3.7in}{0.5pt}\vspace{0.1cm}}
+
+
+\newrgbcolor{lred}{1 0.7 0.7}
+\newcommand{\heading}[1]{
+  \begin{center}
+    \large
+    \shadowbox{{\RoyalBlue{#1}}}
+  \end{center}
+  \vspace{1ex minus 1ex} }
+
+
+        % actually see the overlays.
+
+
+
+\input{macros.sty}
+
+
+\newenvironment{slide}[1]{\begin{frame}{#1}}{\end{frame}}
+
+\title{Lema de Arden: Demostración}
+\author{Seraf\'{\i}n Moral}
+
+
+\institute{Universidad de Granada}
+
+\date{Octubre, 2020}
+
+
+\usepackage{macrostalf}
+
+
+\begin{document}
+\frame{\titlepage}
+
+
+
+
+
+
+
+
+
+\begin{frame}{Lema de Arden}
+
+\begin{block}{Lema de Arden}
+Si $\beta$ es una e.r. que no contiene la palabra vacía, entonces la única solución de la ecuación: $\alert{\mathbf{r}} =   \alpha + \beta \alert{\mathbf{r}}$  es $\alert{\mathbf{r}} = {\beta^*\alpha}$
+\end{block}
+
+Es inmediato comprobar que $\alert{\mathbf{r}} = {\beta^*\alpha}$ es una solución ya que si la sustituimos en la parte de la derecha de la ecuación obtenemos:
+
+ $\alpha + \beta \alert{\mathbf{r}} = \alpha + \beta (  {\beta^*\alpha}) = (\epsilon + \beta \beta^*) \alpha  = \beta^*\alpha = \alert{\mathbf{r}}.$
+ 
+ Es decir obtenemos otra vez la misma expresión regular y se satisface la ecuación. 
+
+
+\end{frame}
+
+
+
+
+\begin{frame}{Lema de Arden}
+
+\begin{block}{Lema de Arden}
+Si $\beta$ es una e.r. que no contiene la palabra vacía, entonces la única solución de la ecuación: $\alert{\mathbf{r}} =   \alpha + \beta \alert{\mathbf{r}}$  es $\alert{\mathbf{r}} = {\beta^*\alpha}$
+\end{block}
+
+
+
+Para demostrar que es única, sea $\alert{\mathbf{r}}$ una solución cualquiera, entonces $\alert{\mathbf{r}} =   \alpha + \beta \alert{\mathbf{r}}$. Sustituyendo $\alert{\mathbf{r}}$ en la parte derecha por $\alpha + \beta \alert{\mathbf{r}}$ obtenemos:
+
+\[ \alert{\mathbf{r}} =   \alpha + \beta (\alpha + \beta \alert{\mathbf{r}}    )  =  \alpha + \beta\alpha + \beta^2\alert{\mathbf{r}}\]
+
+Si lo volvemos a sustituir, se obtiene:
+\[ \alert{\mathbf{r}} = \alpha + \beta\alpha + \beta^2 \alpha + \beta^3\alert{\mathbf{r}} \] 
+Si se repite esto $k$ veces se obtiene:
+\[ \alert{\mathbf{r}} = \alpha + \beta\alpha + \beta^2 \alpha + \cdots + \beta^k \alpha + \beta^{k+1}\alert{\mathbf{r}} \] 
+
+
+\end{frame}
+
+
+\begin{frame}{Lema de Arden}
+
+\begin{block}{Lema de Arden}
+Si $\beta$ es una e.r. que no contiene la palabra vacía, entonces la única solución de la ecuación: $\alert{\mathbf{r}} =   \alpha + \beta \alert{\mathbf{r}}$  es $\alert{\mathbf{r}} = {\beta^*\alpha}$
+\end{block}
+Tenemos que para cada $k\geq 0$:
+\[ \alert{\mathbf{r}} = \alpha + \beta\alpha + \beta^2 \alpha + \cdots + \beta^k \alpha + \beta^{k+1}\alert{\mathbf{r}}\] 
+Por tanto para cada $k\geq 0$:
+\[ \alert{\mathbf{r}} \supseteq \alpha + \beta\alpha + \beta^2 \alpha + \cdots + \beta^k \alpha  \] 
+Y entonces:
+\[ \alert{\mathbf{r}} \supseteq  \beta^* \alpha  \] 
+ya que $\beta^* \alpha  = \bigcup_{k\geq 0} \beta^k\alpha$.
+
+\end{frame}
+
+\begin{frame}{Lema de Arden}
+
+\begin{block}{Lema de Arden}
+Si $\beta$ es una e.r. que no contiene la palabra vacía, entonces la única solución de la ecuación: $\alert{\mathbf{r}} =   \alpha + \beta \alert{\mathbf{r}}$  es $\alert{\mathbf{r}} = {\beta^*\alpha}$
+\end{block}
+\[ \alert{\mathbf{r}} \supseteq  \beta^* \alpha  \]  
+Para demostrar la inclusión inversa. Sea, $u \in \alert{\mathbf{r}}$ de longitud $k$. Como 
+\[ \alert{\mathbf{r}} = \alpha + \beta\alpha + \beta^2 \alpha + \cdots + \beta^k \alpha + \beta^{k+1}\alert{\mathbf{r}} \] 
+
+\noindent
+se verifica que $u \in \alpha + \beta\alpha + \beta^2 \alpha + \cdots + \beta^k \alpha + \beta^{k+1}\alert{\mathbf{r}}$. Pero como $u$ tiene longitud $k$ y $\beta$ no contiene la palabra vacía $u\not\in \beta^{k+1}\alert{\mathbf{r}}$, por lo tanto
+
+$u \in \alpha + \beta\alpha + \beta^2 \alpha + \cdots + \beta^k \alpha \subseteq {\beta^*\alpha}$.
+
+Y por lo tanto, tenemos la inclusión en el otro sentido y la igualdad
+$\alert{\mathbf{r}} = \beta^* \alpha$.
+
+
+
+\end{frame}
+
+
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass[a4paper,12pt]{report}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{anysize}
+\usepackage{graphicx}
+\usepackage{amsfonts,amssymb,amsmath}
+\usepackage{color}
+\setlength{\parindent}{0pt}
+\marginsize{3cm}{3cm}{1cm}{3cm}
+\pagestyle{empty}
+\newcommand{\sol}[1]{\ifdefined\SOL{\par\smallskip\noindent{\color{blue}\textbf{Solución.} #1\par}}\fi}
+\newcommand{\cabecera}[1]{%
+\begin{minipage}{.25\textwidth}\includegraphics[width=2\textwidth]{ugr}\end{minipage}%
+\begin{minipage}{.75\textwidth}\flushright\vspace{0.4cm}
+{\Large \textbf{Modelos de Computación}}\par{\large \textbf{DGIIM (Curso 26/27)}}\end{minipage}\par
+\vspace{0.6cm}
+\centerline{{\Large \textbf{Examen de incidencias -- Tema 3 (#1)}}}\par
+\vspace{0.8cm}}

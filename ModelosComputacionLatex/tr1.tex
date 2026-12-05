@@ -1,0 +1,1632 @@
+% !LW recipe = pstricks
+% \documentclass[dvips,handout]{beamer}
+\documentclass[dvips]{beamer}
+% \usepackage{ucs}
+% \usepackage[utf8x]{inputenc}
+
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+
+\mode<presentation> {
+  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Warsaw}
+
+% \usecolortheme{seahorse}
+
+  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+
+
+\setbeamercolor{math text}{fg=green!50!black}
+\setbeamercolor{normal text in math text}{parent=math text}
+
+\usepackage{colordvi}
+\usepackage{xcolor}
+
+
+% \documentclass[ps,ic-bn,accumulate]{prosper}
+
+\usepackage{pstricks,pst-node,pst-text,pst-3d,pst-tree}
+%\usepackage{amsmath}
+\usepackage{mathptm}
+
+\usepackage{pifont}
+% \usepackage[usenames]{color}
+% \usepackage{multicol}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+
+ \usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+
+
+% \usepackage{pgfpages}
+% \usepackage{times}
+ % \pgfpagesuselayout{8 on 1}[a4paper,border, shrink=5mm]
+% comandos
+
+\newcommand{\p}{^\prime}
+\newcommand{\tp}{\textbf{T}$^\prime$}
+
+\newrgbcolor{verde}{0.0 0.5 0.0}\newrgbcolor{grisclaro}{.8 0.8 0.8}
+\newrgbcolor{lyellow}{1 1 0.7}\newrgbcolor{lgreen}{0.75 1 0.75}
+\newrgbcolor{celeste}{0.2 0.2 0.6}
+\newrgbcolor{lred}{1 0.7 0.7}
+\newrgbcolor{otro}{1 0.5 1}
+\newrgbcolor{rojos}{0.7 0.2 0.2}
+\newrgbcolor{gris}{0.6 0.6 0.6}
+\newrgbcolor{naranja}{1.0 0.6 0.6}
+\newrgbcolor{blanco}{1.0 1.0 1.0}
+
+\newcommand{\BF}[1]{{\bf #1:}\hspace{1em}\ignorespaces}
+\newcommand{\SP}{\par\bigskip\noindent}
+\newcommand{\LINE}{\noindent\rule[0.0in]{3.7in}{0.5pt}\vspace{0.1cm}}
+
+\input{macros.sty}
+
+\newcommand{\heading}[1]{
+  \begin{center}
+    \large
+    \shadowbox{{\RoyalBlue{#1}}}
+  \end{center}
+  \vspace{1ex minus 1ex} }
+
+
+
+\newenvironment{slide}[1]{\begin{frame}{#1}}{\end{frame}}
+
+\title{Tema 1: Introducción a la Computación}
+\author{Seraf\'{\i}n Moral}
+
+
+\institute{Universidad de Granada}
+
+\date{Septiembre, 2026}
+
+
+
+\begin{document}
+\frame{\titlepage}
+
+
+\begin{slide}{Contenido}
+
+\Maroon{{\large \bf Tema 1: Introducción a la Computación}}
+
+\begin{itemize}
+
+\item Breve introducción histórica a la computación
+
+\item Definiciones: palabras y lenguajes
+
+\item Operaciones con palabras y lenguajes
+
+\item Gramáticas
+
+\item Jerarquía de Chomsky
+
+\end{itemize}
+
+
+\end{slide}
+
+
+{
+\begin{slide}{La Computaci\'on}
+
+
+
+
+Vamos a tratar de responder varias preguntas:
+
+\begin{itemize}
+
+\item ¿Qu\'e puede ser resuelto de forma autom\'atica?
+
+\item ¿Qu\'e puede ser resuelto de forma eficiente?
+
+\item ¿Qué estructuras son comunes en la computación con palabras y símbolos
+y cómo se pueden procesar en un ordernador?
+
+\end{itemize}
+
+\pause 
+{
+Consecuencia: {\em  {\red Estudio de Modelos de Computaci\'on}}}
+\end{slide}
+}
+
+
+\begin{slide}{Historia}
+
+
+{\footnotesize
+
+\begin{itemize}
+
+
+\item\mbox{}\RoyalBlue{{\em Russell, Hilbert y Boole:}} Los precursores.
+
+\item\mbox{}\RoyalBlue{{\em Turing y Church:}} Los primeros a\~nos (30 y 40).
+
+\item\mbox{}\RoyalBlue{FORTRAN, COBOL, LISP:} Los primeros lenguajes.
+
+\item\mbox{}\RoyalBlue{{\em Rabin, Scott, Chomsky:}} Aut\'omatas y Lenguajes
+Formales (los 50).
+
+\item\mbox{}\RoyalBlue{{\em Hartmanis, Lewis, Cook:}} Complejidad Algor\'{\i}tmica
+(los 60).
+
+\item Complejidad (circuitos, tiempo-espacio), sem\'antica
+y estructuras de datos (los 70).
+
+\item Complejidad paralela, computaci\'on distribuida y
+criptograf\'{\i}a (los 80 y 90).
+\end{itemize}
+}
+\end{slide}
+
+\begin{slide}{El problema de la parada}
+
+   ¿Existe un programa que lea un programa y unos datos y nos diga si ese
+   programa termina o cicla indefinidamente?
+
+
+No existe, ya que si existiera (programa \Blue{\texttt{Stops(P,x)}})
+podr\'{\i}amos construir el algoritmo \Blue{\texttt{Turing(P)}}  con entrada \Blue{\texttt{P}}.
+
+ \Blue{\texttt{
+\vspace{1cm}
+\begin{tabbing}
+   L \hspace{1.5cm}   If Stops(P,P) GOTO L
+   \end{tabbing}
+}}
+
+\vspace{1cm}
+
+ \Maroon{¿Cual es el resultado de  \Blue{\texttt{Turing(Turing)}}?}
+
+\end{slide}
+
+\begin{slide}{Alfabetos}
+
+Un \alert{\bf alfabeto} es un conjunto finito { $A$}. Sus elementos se
+llamar\'an
+\alert{s\'{\i}mbolos} o \alert{letras}.
+
+
+ \vspace{0.5cm}\noindent
+ \alert{\bf Notaci\'on - } {\em Alfabetos:} { $A,B,C,\ldots$}. \\
+ \hspace{2.2cm} {\em S\'{\i}mbolos:} { $a,b,c,\ldots$} o
+n\'umeros.
+
+\begin{block}{Ejemplos}
+
+
+
+\begin{itemize}
+
+   \item { $A = \set{0,1}$}
+ \item { $B = \set{<0,0>,<0,1>,<1,0>,<1,1>}$}
+
+\end{itemize}
+\end{block}
+
+\end{slide}
+
+
+
+\begin{slide}{Palabras}
+
+
+Una \alert{\bf palabra} sobre el alfabeto { $A$} es una sucesi\'on finita de
+elementos
+de { $A$}.
+
+{
+\[ u=a_1\ldots a_n\]
+}
+
+\noindent
+donde { $a_i \in A$}, { $\forall i=1,\ldots,n$}.
+
+\begin{block}{Ejemplo}
+
+
+
+Si { $A = \set{0,1}$} entonces { $0111$} es una palabra
+sobre este alfabeto.
+\end{block}
+
+\end{slide}
+
+
+
+{
+\begin{slide}{Palabras}
+
+{\scriptsize
+El {\blue conjunto de todas las palabras} sobre un alfabeto { $A$} se nota
+como { $A^*$}.
+
+\vspace{0.2cm}
+
+ \Maroon{{\bf Notaci\'on -}} {\em Palabras:}  { $u,v,x,y,z,\ldots$}.
+
+\pause
+
+{
+Si { $u \in A^*$}, entonces la \Blue{{\em longitud}} de la palabra { $u$} es el
+n\'umero de
+s\'{\i}mbolos de { $A$} que contiene.
+}
+
+{
+\Maroon{{\bf Notaci\'on:}} { $|u|$}
+}
+
+{
+Si { $u=a_1\ldots a_n$}, entonces { $|u|=n$}.
+}
+
+
+
+\pause 
+{
+\Sepia{La {{\em \blue palabra vac\'{\i}a}} es la palabra de longitud cero.}
+}
+
+{
+\Maroon{{\bf Notaci\'on:}} { $\epsilon$}
+}
+
+\pause 
+
+{
+\Maroon{{\bf Notaci\'on:}} El conjunto de cadenas sobre un alfabeto { $A$} excluyendo la cadena
+vac\'{\i}a se nota como { $A^+$}.
+}
+}
+\end{slide}
+}
+
+{
+\begin{slide}{Operaciones: Concatenaci\'on}
+
+ Si { $u,v \in A^*$}, { $u=a_1\ldots a_n$}, { $v=b_1\ldots
+b_m$}, se llama
+\alert{{\bf concatenaci\'on}} de { $u$} y { $v$} a la cadena { $u.v$} (o simplemente
+{ $uv$}) dada
+por { $a_1\ldots a_nb_1\ldots b_m$}.
+
+\pause 
+
+\begin{block}{Ejemplo}
+
+{
+Si { $u=\Peach{011}, v=\Sepia{1010}$}, entonces { $uv=\Peach{011}\Sepia{1010}$}
+}
+\end{block}
+
+
+
+
+\pause 
+
+\begin{block}{Propiedades}
+
+
+{
+\begin{enumerate}
+\item\mbox{}{ $|u.v| = |u|+|v|, ~~~\forall u,v \in A^*$}
+\item {\em Asociativa.-} { $u.(v.w) = (u.v).w, ~~~\forall u,v,w \in A^*$}
+\item {\em Elemento Neutro.-} { $u.\epsilon = \epsilon.u = u,
+~~~\forall u \in A^*$}
+\end{enumerate}
+}
+
+{
+Estructura de
+\Peach{monoide}
+}
+\end{block}
+\end{slide}
+}
+
+
+\begin{frame}{Prefijos, Sufijos y subcadenas}
+ \begin{block}{Prefijo}
+  Si $u\in A^*$ entonces $v$ es un \alert{prefijo} de $u$ si $\exists z\in A^*$ tal que $vz=u$
+  
+  Un prefijo $v$ de $u$ se dice propio si $v\neq \epsilon$ y $v\neq u$.
+ \end{block}
+
+ \begin{block}{Sufijo}
+  Si $u\in A^*$ entonces $v$ es un \alert{sufijo} de $u$ si $\exists z\in A^*$ tal que $zv=u$
+  
+  Un sufijo $v$ de $u$ se dice propio si $v\neq \epsilon$ y $v\neq u$.
+ \end{block}
+ 
+  \begin{block}{Subcadena}
+  Si $u\in A^*$ entonces $v$ es una \alert{subcadena} de $u$ si $\exists z_1,z_2\in A^*$ tal que $z_1vz_2=u$
+  
+  Una subcadena  $v$ de $u$ se dice propia si $v\neq \epsilon$ y $v\neq u$.
+ \end{block}
+\end{frame}
+
+
+
+{
+\begin{slide}{Iteraci\'on y Palabra Inversa}
+
+Se define la \alert{{\bf iteraci\'on}} $n$-\'esima de una cadena ({ $u^n$}) como la concatenaci\'on con ella misma { $n$} veces.
+
+Si { $u \in A^*$} entonces
+\begin{itemize}
+\item { $u^0 = \epsilon$}
+\item {  $u^{i+1} = u^i.u,~~~\forall i\geq 0$}
+\end{itemize}
+
+\begin{block}{Ejemplo}
+ Si { $u=010$}, entonces { $u^3=010010010$}.
+\end{block}
+\pause 
+
+
+{
+Si { $u = a_1\ldots a_n \in A^*$}, entonces la \alert{{\em palabra inversa}} de { $u$}
+}
+
+{
+es la cadena { $u^{-1} = a_n\ldots a_1 \in A^*$}.
+}
+
+
+\begin{block}{Ejemplo}
+Si { $u=011$}, entonces { $u^{-1}=110$}.
+
+\end{block}
+
+\end{slide}
+}
+
+
+
+{
+\begin{slide}{Lenguajes}
+
+
+Un \alert{{\bf lenguaje}} sobre el alfabeto { $A$} es un subconjunto del conjunto
+de las
+cadenas sobre { $A$}: { $L \subseteq A^*$}.
+
+
+
+\Maroon{{\bf Notaci\'on} - } {\em Lenguajes:} { $L,M,N, \ldots$}.
+
+
+
+
+
+\BF{\Maroon{Ejemplos}}
+
+
+\begin{itemize}
+\item { $L_{1} = \{a,b,\epsilon \}$} \only<2->{\gray \em Tres palabras}
+
+\item { $L_{2} = \{a^{i}b^{i}~|~i=0,1,2,\ldots\}$} \only<3->{\gray \em Una sucesión de { $a$}
+seguida de una de { $b$} de la misma longitud}
+
+\item { $L_{3} = \{uu^{-1}~|~u\in A^{*}\}$} \only<4->{\gray \em Palíndromos de longitud par}
+
+\item { $L_{4} = \{a^{n^{2}}~|~n=1,2,3,\ldots\}$} \only<5->{\gray \em Sucesiones de { $a$}
+de longitud un cuadrado perfecto}
+
+\end{itemize}
+
+\end{slide}
+}
+
+
+
+\begin{slide}{Conjuntos Numerables}
+Un conjunto se dice {\blue numerable} si existe una aplicación inyectiva de este conjunto en el conjunto de
+los números naturales, o lo que es lo mismo, se le puede asignar un número natural a cada elemento del conjunto
+de tal manera que dos elementos distintos tengan números distintos.
+
+
+
+\begin{block}{Ejemplos}
+ 
+ { $A^*$} es siempre numerable. Si { $A=\{a_1,\ldots,a_n\}$}
+entonces puedo asignar un número binario distinto de 0 y de la misma longitud a cada { $a_i$} de tal manera que símbolos distintos reciben números distintos  y a cada palabra
+{ $b_1\ldots b_k$} se le asigna el número cuya representación en binario es el que se obtiene sustituyendo cada { $b_i$}
+por su número binario.
+
+
+\vspace{6mm}
+\BF{\Maroon{Ejemplo}} El conjunto de programas bien escritos en C es numerable.
+
+\end{block}
+\end{slide}
+
+
+\begin{slide}{Un conjunto no numerable}
+\small
+
+
+\BF{\Maroon{Ejemplo}} El conjunto de lenguajes sobre { $A^*$} (si { $A$} no es vacío) nunca es numerable.
+
+Haremos la demostración por reducción al absurdo.
+
+Si lo fuese,  se podría asignar un número natural distinto $f(L)$ a cada lenguaje $L$.
+
+Sea { $a\in A$}. 
+
+Definamos el lenguaje { $L$} formado por palabras de la forma $a^i$ de acuerdo a lo siguiente:
+para cada { $i$} número natural:
+
+\begin{itemize}
+\item Si este número no es de un lenguaje, entonces { $a^i\in L$}.
+\item Si este número es del lenguaje, { $M$}, ($i=f(M)$)
+\begin{itemize}
+
+\item Si { $a^i \not\in M$}
+entonces { $a^i\in L$}.
+
+\item Si { $a^i \in M$}
+entonces { $a^i\not\in L$}.
+\end{itemize}
+
+\end{itemize}
+
+{ $L$} no puede tener ningún número asociado. Si fuese { $ j=f(L)$}, entonces
+la pertenencia de { $a^j$} a { $L$} es contradictoria:
+
+\pause
+\begin{itemize}
+\item Si $a^j \in L$ como $j=f(L)$, entonces $a^j \not\in L$
+\item Si $a^j \not\in L$ y $j=f(L)$, entonces $a^j \in L$
+\end{itemize}
+
+\end{slide}
+
+
+\begin{slide}{Operaciones}
+
+{\scriptsize
+Aparte de las operaciones de \alert{uni\'on}, \alert{intersecci\'on} y \alert{complementario} de
+lenguajes,
+dada su condici\'on de conjuntos existe la operaci\'on de
+concatenaci\'on.
+}
+\LINE
+
+{\small
+Si { $L_1, L_2$} son dos lenguajes sobre el alfabeto { $A$}, la
+\alert{\bf concatenaci\'on}
+de estos dos lenguajes se define como,
+\vspace{-0.2cm}
+ { \[ L_{1}L_{2} = \{u_{1}u_{2}~|~u_{1}\in L_{1}, u_{2}\in
+L_{2}\}\]}
+}
+
+\pause
+
+\begin{block}{Ejemplo}
+Si { $L_1 = \set{0^i1^i \st i \geq 0},\quad L_2 =  \set{1^i0^i \st i \geq 0}$}
+entonces,
+\[ L_1L_2 =  \pause {\set{0^i1^i1^j0^j \st i,j \geq 0}}\] 
+\black
+\end{block}
+
+
+\end{slide}
+
+{
+\begin{slide}{Propiedades}
+
+\begin{block}{Propiedades}
+\begin{itemize}
+ \item\mbox{}{  $L\emptyset= \emptyset L  =  \emptyset$}
+
+
+\item {\em Elemento Neutro.-} { $\{\epsilon \}L = L\{\epsilon \} =
+L$}
+\item {\em Asociativa.- } { $L_1(L_2L_3) = (L_1L_2)L_3$}
+\end{itemize}
+\end{block}
+
+\end{slide}
+}
+
+\begin{slide}{Operaciones}
+
+La \alert{\bf  iteraci\'on} de lenguajes se define  de forma recursiva:
+
+\vspace{-0.5cm}
+
+{ \[ L^{0} = \{\epsilon \}, \quad\quad L^{i+1} = L^{i}L \]}
+
+  Si { $L$} es un lenguaje sobre el alfabeto { $A$},  la
+{\em \blue clausura de Kleene} de { $L$} es
+
+\vspace{0.5cm}
+
+\begin{center}
+{ ${ L^{*} =\bigcup^{}_{i \ge 0} L^{i}}$}
+\end{center}
+
+\vspace{0.3cm}
+
+
+\LINE
+
+\begin{center}
+{ ${ L^{+} =\bigcup^{}_{i \ge 1} L^{i}}$}
+\end{center}
+
+\end{slide}
+
+{
+\begin{slide}{Operaciones}
+
+\Maroon{\BF{Propiedades}}
+
+
+\begin{itemize}
+\item\mbox{}{ $L^{+} = L^{*}\hbox{       si }\epsilon  \in  L$}
+\item\mbox{}{  $L^{+} = L^{*} \setminus \{\epsilon \}\hbox{   si }\epsilon  \not\in
+L$}
+\end{itemize}
+
+\pause 
+
+{
+\LINE
+}
+
+
+\begin{block}{Ejemplo}
+
+{Si { $L = \set{0, 01}$}, entonces:}
+
+
+
+
+
+{$L^* = $ }\only<3->{\Peach{Conjunto de palabras sobre $\set{0,1}$ en las que un uno va siempre
+precedido de un cero.}}
+
+\vspace{3mm}
+
+{  $L^+  = $ }\only<3->{\Peach{Conjunto de palabras sobre $\set{0,1}$ en las que un uno va siempre
+precedido de un cero y distintas de la palabra vacía.}}
+
+\end{block}
+\end{slide}
+}
+
+\begin{slide}{Lenguaje Inverso}
+
+El \alert{\bf lenguaje inverso} de { $L$} es
+el lenguaje dado por:
+
+
+{  \[L^{-1} = \{u~|~u^{-1}\in L\}\]}
+
+
+\end{slide}
+
+
+
+
+{
+\begin{slide}{Operaciones}
+
+
+La
+\alert{\bf cabecera} de { $L$} es el lenguaje dado por
+
+{
+\[
+\hbox{CAB}(L) = \{u~|~u\in A^{*} \mbox{ y }\exists v\in
+A^{*}\hbox{ tal que }uv\in L\}
+\]}
+
+
+\begin{block}{Ejemplo}
+ 
+ Si { $L=\set{0^i1^i \st i\geq 0}$}, \pause {entonces {$\hbox{CAB}(L)=\set{0^i1^j \st i\geq j \geq 0}$  }}.
+
+\end{block}
+
+\end{slide}
+}
+
+
+\begin{slide}{Operaciones}
+
+ Si { $A_{1}$} y { $A_{2}$} son dos alfabetos, una
+aplicaci\'{o}n
+
+{
+\[
+h:A^{*}_{1} \rightarrow  A^{*}_{2}
+\]}
+
+\noindent
+se dice que es un \alert{\bf homomorfismo} si y solo si
+
+{
+\[
+h(uv) = h(u)h(v)
+\]
+}
+
+\begin{block}{Consecuencias}
+
+\begin{itemize}
+\item\mbox{}{ $h(\epsilon ) = \epsilon$}
+\item\mbox{}{  $h(a_{1}\ldots
+a_{n}) = h(a_{1})\ldots
+h(a_{n})
+$}
+\end{itemize}
+\end{block}
+
+\end{slide}
+
+\begin{slide}{Homomorfismo}
+
+
+
+
+ Si { $A_{1} = \{0,1,2,3,4,5,6,7,8,9\}, A_{2} = \{0,1\}$}
+
+\vspace{0.5cm}
+
+
+\Peach{
+\begin{center}
+\begin{math}
+\begin{array}{llll}
+h(0) = \Peach{0000},~~& h(1) = 0001,~~& h(2) = 0010,~~& h(3) = \Sepia{0011}\\
+h(4) = \Salmon{0100},~~& h(5) = 0101,~~& h(6) = 0110,~~& h(7) = 0111\\
+h(8) = 1000~~& h(9) = 1001~~&&
+\end{array}
+\end{math}
+\end{center}
+}
+
+\vspace{0.5cm}
+
+
+\[ h(034) = \Peach{0000}\Sepia{0011}\Salmon{0100}, \quad\quad\quad  h(\epsilon) = \epsilon \]
+
+\end{slide}
+
+{
+\begin{slide}{Preguntas}
+¿Verdadero of falso?
+
+\begin{itemize}
+\item Si { $A$} es un afabeto, la aplicación que transforma cada palabra { $u\in A^*$}
+en su inversa es un homomorfismo de { $A^*$} en { $A^*$}.
+
+\pause 
+
+{{\red FALSO}}
+
+\item La transformación que a cada palabra sobre { $\set{0,1}^*$} le añade { $00$} al principio y
+{ $11$} al final es un homomorfismo.
+
+\pause 
+
+{\red FALSO}
+
+
+\end{itemize}
+
+\end{slide}
+}
+
+\begin{slide}{Gram\'{a}ticas Generativas}
+
+{\small
+ Una \alert{\bf gram\'{a}tica generativa} es un cuadrupla { $(V,T,P,S)$} en la
+que
+\begin{itemize}
+
+
+\item\mbox{}{ $V$} \black es un alfabeto, llamado de {\blue variables} o
+s\'{\i}mbolos no terminales. Sus elementos se suelen representar
+con letras may\'{u}sculas.
+
+\item\mbox{}{  $T$} \black es un alfabeto, llamado de {\blue s\'{\i}mbolos
+terminales}. Sus elementos se suelen representar con letras
+min\'{u}sculas.
+
+\item\mbox{}{  $P$} \black es un  conjunto finito de  pares { $(\alpha ,\beta )$},
+llamados  {\blue reglas  de  producci\'{o}n},  donde
+{ $\alpha ,\beta \in (V\cup T)^{*} $} y { $ \alpha $} contiene, al
+menos un s\'{\i}mbolo de { $V$}.
+
+El par { $(\alpha ,\beta )$} se suele representar como { $\alpha
+\rightarrow \beta $}.
+
+\item\mbox{}{  $S$} \black es un elemento de { $V$}, llamado {\blue s\'{\i}mbolo de
+partida}.
+\end{itemize}
+}
+\end{slide}
+
+
+
+
+\begin{slide}{Gramática}
+
+
+
+{ $G =  (V,T,P,S)$} dada por,
+
+\begin{itemize}
+\item\mbox{}{ $V = \{E\}$}
+ \item\mbox{}{ $T = \{+,*,(,),a,b,c\}$}
+
+\item\mbox{}{ $P$} est\'{a}  compuesto por las siguientes reglas de producci\'{o}n
+
+
+
+\begin{center}
+
+$
+\begin{array}{lll}
+E \rightarrow  E+E, & E \rightarrow  E*E, & E \rightarrow (E), \\
+E \rightarrow  a, &   E \rightarrow  b, & E \rightarrow c
+\end{array}
+$
+\end{center}
+\item { $S = E$}
+\end{itemize}
+
+\end{slide}
+
+{
+\begin{slide}{Lenguaje Generado: idea intuitiva}
+
+Una gramática sirve para determinar un lenguaje.
+
+
+\begin{center}
+$
+\begin{array}{lll}
+\only<-4>{ E \rightarrow  E+E}\only<5|handout:0>{\Red{E \rightarrow  E+E}}\only<6-| handout:0>{E \rightarrow  E+E},
+ & \only<-2>{E \rightarrow  E*E}\only<3| handout:0>{\Red{E \rightarrow  E*E}}
+\only<4-| handout:0>{ {E \rightarrow  E*E}}, &
+\only<-3>{E \rightarrow (E)}\only<4| handout:0>{\Red{E \rightarrow (E)}}\only<5-| handout:0>{ {E \rightarrow (E)}}, \\
+\only<-5>{E \rightarrow  a}\only<6| handout:0>{\Red{E \rightarrow  a}}\only<7-| handout:0>{E \rightarrow  a},
+&
+\only<-6>{E \rightarrow  b}\only<7| handout:0>{\Red{E \rightarrow  b}}\only<8| handout:0>{\Red{E \rightarrow  b}}\only<9-| handout:0>{E \rightarrow  b},
+ & E \rightarrow c
+\end{array}
+$
+\end{center}
+
+\black
+Las palabras son las de { $T^*$} que se obtienen a partir del símbolo inicial efectuando
+pasos de derivación. Cada paso consiste en elegir una parte de la palabra que
+coincide con la parte izquierda de una producción y sustituir esa parte por la derecha
+de la misma producción.
+
+
+\begin{block}{Ejemplo}
+
+
+
+$\only<2>{E}\only<3| handout:0>{\Red{E}}
+\only<3| handout:0>{\Rightarrow} \only<3| handout:0>{\Red{E*E}}
+\only<4->{E \Rightarrow }
+\only<4| handout:0>{\Red{E}*E}\only<4| handout:0>{\Rightarrow \Red{(E)}*E}
+\only<5->{E*E \Rightarrow}
+\only<5| handout:0>{(\Red{E})*E}
+\only<5| handout:0>{\Rightarrow (\Red{E+E})*E}
+\only<6->{(E)*E \Rightarrow}
+\only<6| handout:0>{(\Red{E}+E)*E \Rightarrow (\Red{a} +E)*E}
+\only<7->{(E+E)*E \Rightarrow}
+\only<7| handout:0>{(a + \Red{E})*E \Rightarrow}
+\only<8->{(a + {E})*E \Rightarrow}$
+\vspace{2mm}
+
+$
+\only<7| handout:0>{(a +\Red{b})*E}
+\only<8| handout:0>{(a +{b})*\Red{E} \Rightarrow (a+b) * \Red{b}}
+\only<9>{(a +{b})*{E} \Rightarrow \RoyalBlue{(a+b) * {b}}}
+$
+\hspace{1.5cm}\only<9>{\RoyalBlue{Palabra Generada}}
+
+
+\end{block}
+\end{slide}
+}
+
+
+\begin{slide}{Paso de Derivaci\'on}
+
+
+\noindent
+Gram\'atica { $G = (V,T,P,S)$} y dos  palabras { $\alpha
+,\beta \in (V\cup T)^{*}$}
+
+\noindent
+{ $\beta$}  es \alert{\bf derivable} a partir de { $\alpha$}  \alert{\bf en un paso}
+{ $(\alpha  \Longrightarrow  \beta )$}
+
+\vspace{0.3cm}
+\noindent
+si y solo si
+\vspace{0.3cm}
+
+\noindent
+existe una producci\'{o}n
+{ $\gamma  \rightarrow  \varphi $} tal que
+
+
+\begin{itemize}
+\item\mbox{}{ $\alpha$} contiene a { $\gamma$}
+como subcadena.
+\item\mbox{}{ $\beta$} se obtiene sustituyento { $\gamma$}
+por { $\varphi$} en { $\alpha$} .
+
+
+\end{itemize}
+
+
+\end{slide}
+
+\begin{slide}{Secuencia de Derivaci\'on}
+\noindent
+{ $\beta$}  es \alert{\bf derivable} de { $\alpha~~ (\alpha
+\stackrel{*}{\Longrightarrow}  \beta )$},
+
+\noindent si y solo si existe  una
+sucesi\'{o}n  de  palabras
+{ $\gamma _{1},\ldots,\gamma _{n}~~ (n \ge 1)$}
+
+\noindent
+tales que
+
+{
+\[\alpha  = \gamma _{1} \Longrightarrow  \gamma _{2}
+\Longrightarrow  \ldots
+\Longrightarrow  \gamma _{n} = \beta \]
+}
+\end{slide}
+
+\begin{slide}{Lenguaje Generado}
+
+
+
+{\blue Lenguaje generado} por una gram\'{a}tica { $G = (V,T,P,S)$}
+al  conjunto
+de cadenas formadas por s\'{\i}mbolos terminales y  que  son
+derivables  a  partir  del
+s\'{\i}mbolo de partida.
+
+\noindent
+ Es decir,
+
+ {
+\[
+L(G) = \{u\in T^{*} ~|~S \stackrel{*}{\Longrightarrow}  u\}
+\]
+}
+
+
+\end{slide}
+
+
+{
+\begin{slide}{Ejemplo}
+
+
+
+{ $G = (V,T,P,S)$}, donde { $V = \{S,A,B\},~~ T = \{a,b\}$}, el s\'{\i}mbolo de partida es { $S$}
+y las reglas son
+
+    
+\begin{center}
+{
+\begin{math}
+{
+\begin{array}{llll}
+S \rightarrow  aB,~~& S \rightarrow  bA,~~& A \rightarrow  a,~~& A \rightarrow  aS,\\
+A \rightarrow  bAA ,~~& B \rightarrow  b,~~& B \rightarrow  bS,~~& B \rightarrow aBB
+\end{array}
+}
+\end{math}
+}
+\end{center}
+
+\black
+
+\pause
+{
+Esta gram\'{a}tica genera el lenguaje
+\[
+\Maroon{L(G) = \{u~|~u\in \{a,b\}^{+} \mbox{ y } N_{a}(u) = N_{b}(u)\}}
+\]
+\noindent donde { $N_{a}(u)$} y { $N_{b}(u)$}
+ son el n\'{u}mero  de  apariciones  de  s\'{\i}mbolos { $a$} y { $b$}, en { $u$},
+respectivamente.
+}
+\end{slide}
+}
+
+\begin{slide}{Demostraci\'on}
+
+Esto es f\'{a}cil de ver interpretando,
+
+\begin{itemize}
+\item\mbox{}{ $A$}  palabra con una { $a$} de m\'{a}s
+
+\item\mbox{}{  $B$}   palabra con una { $b$} de m\'{a}s
+
+\item\mbox{}{  $S$}   palabra con igual n\'{u}mero de { $a$} que de { $b$}.
+\end{itemize}
+
+
+Hay que demostrar dos cosas:
+
+\begin{itemize}
+
+\item Todas las palabras generadas por la gramática tienen el mismo
+número de { $a$} que de { $b$}.
+
+\item Cualquier palabra con el mismo número de { $a$} que de { $b$} es generada.
+
+
+
+\end{itemize}
+
+\end{slide}
+
+\begin{slide}{Demostración}
+
+
+Para lo primero, podemos considerar { $N_{a,A}(\alpha)$} (número de { $a$} + número de { $A$})
+y { $N_{b,B}(\alpha)$} (número de { $b$} + número de { $B$}) y tener en cuenta lo siguiente
+para una generación { $S \stackrel{*}{\Longrightarrow} u$}:
+
+\begin{itemize}
+
+\item  Al principio de la generación tenemos: { $N_{a,A}(S) =N_{b,B}(S) =0$}
+
+\item Al aplicar cualquier regla { $\alpha_1 \Rightarrow \alpha_2$}, si   { $N_{a,A}(\alpha_1) =N_{b,B}(\alpha_1)$},
+entonces  { $N_{a,A}(\alpha_2) =N_{b,B}(\alpha_2)$}
+
+\item Luego al final { $N_{a,A}(u) =N_{b,B}(u)$}, y como { $u$} no contiene variables,
+{ $N_{a}(u) =N_{b}(u)$}, como se quería demostrar.
+
+
+\end{itemize}
+
+
+\end{slide}
+
+
+
+{
+\begin{slide}{Algoritmo de Generaci\'on}
+
+{\scriptsize \em Generaci\'on por la izquierda, un s\'{\i}mbolo cada vez}.
+
+
+{\small
+
+\begin{itemize}
+ {\item Para generar una { $a$}
+    \begin{itemize}
+        \item Si es el { $a$} \'ultimo s\'{\i}mbolo de la palabra,
+              aplicar { $A \rightarrow a$}
+         \item Si no es el \'ultimo  s\'{\i}mbolo
+              \begin{itemize}
+                 \item Si la primera variable es { $S$} aplicar { $S \rightarrow aB$}
+                 \item Si la primera variable es { $B$} aplicar { $B \rightarrow aBB$}
+                 \item Si la primera variable es { $A$}
+                   
+\begin{description}[abc] 
+                        \item[$\bullet$] Si hay m\'as variables aplicar { $A \rightarrow a$}
+                        \item[$\bullet$] Si no hay m\'as, aplicar { $A \rightarrow aS$}
+                       \end{description}
+              \end{itemize}
+     \end{itemize}}
+      {
+\item Para generar una { $b$}
+    \begin{itemize}
+        \item Si es el { $b$} \'ultimo s\'{\i}mbolo de la palabra, aplicar { $B \rightarrow b$}
+        \item Si no es el \'ultimo  s\'{\i}mbolo
+              \begin{itemize}
+                 \item Si la primera variable es { $S$} aplicar { $S \rightarrow bA$}
+                 \item Si la primera variable es { $A$} aplicar { $A \rightarrow bAA$}
+                 \item Si la primera variable es { $B$}
+                      \begin{description}[abc]  % for indentation of length of abc
+                         \item[$\bullet$]  Si hay m\'as variables aplicar { $B \rightarrow b$}
+                        \item[$\bullet$] Si no hay m\'as, aplicar { $B \rightarrow bS$}
+                      \end{description}
+              \end{itemize}
+     \end{itemize}}
+\end{itemize}
+}
+
+\end{slide}
+}
+
+
+\begin{slide}{Condiciones de Garant\'{\i}a}
+
+{\scriptsize
+   \begin{itemize}
+      \item Las palabras generadas tienen primero s\'{\i}mbolos
+      terminales y despu\'es variables.
+      \item Se genera un s\'{\i}mbolo de la palabra en cada paso
+      de derivaci\'on
+      \item Las variables que aparecen en la palabra pueden ser:
+      \begin{itemize}
+     \item Una cadena de { $A$} (si hemos generado m\'as { $b$} que { $a$})
+    \item Una cadena de { $B$} (si hemos generado m\'as { $a$} que { $b$})
+   \item Una { $S$} si hemos generado las mismas { $a$} que { $b$}
+   \end{itemize}
+   \item Antes de generar el \'ultimo s\'{\i}mbolo tendremos como variables:
+   \begin{itemize}
+      \item Una { $A$} si tenemos que generar { $a$}
+      \item Una { $B$} si tenemos que generar { $b$}
+   \end{itemize}
+   \item Entonces aplicamos la primera opci\'on para generar los s\'{\i}mbolos
+   y la palabra queda generada.
+ \end{itemize}
+
+}
+
+   \end{slide}
+
+
+\begin{frame}{Otra gramática para el mismo lenguaje, pero incluyendo también la palabra vacía.}
+
+La siguiente gramática genera todas las palabras con el mimso número de símbolos a's que b's (incluyendo también la palabra vacía). 
+    \[\begin{array}{l}
+    S \rightarrow aSbS\\
+    S \rightarrow bSaS\\
+    S \rightarrow \epsilon
+    \end{array}
+    \]
+
+    Si no se quiere incluir a la palabra vacía, se puede usar:
+  \[\begin{array}{l}
+    S \rightarrow SS\\
+    S \rightarrow ab\\
+    S \rightarrow ba\\
+    S \rightarrow aSb\\
+    S \rightarrow bSa\\
+    \end{array}
+    \]
+    
+\end{frame}
+
+
+
+
+\begin{slide}{Ejemplo}
+
+
+Sea { $G = (\{S,X,Y\},\{a,b,c\},P,S)$} donde { $P$} tiene las reglas,
+
+
+\begin{center}
+\begin{math}
+\begin{array}{llll}
+S \rightarrow abc~~~& S \rightarrow  aXbc~~~&Xb \rightarrow  bX~~~& Xc \rightarrow  Ybcc  \\
+    bY \rightarrow  Yb ~~~&  aY \rightarrow  aaX ~~~& aY \rightarrow  aa & ~~
+\end{array}
+\end{math}
+\end{center}
+
+\end{slide}
+
+\begin{slide}{Lenguaje Generado}
+
+
+\begin{center}
+
+$
+\begin{array}{llll}
+S \rightarrow abc~~~& S \rightarrow  aXbc~~~&Xb \rightarrow  bX~~~& Xc \rightarrow  Ybcc  \\
+    bY \rightarrow  Yb ~~~&  aY \rightarrow  aaX ~~~& aY \rightarrow  aa & ~~
+\end{array}
+$
+\end{center}
+
+Esta gram\'{a}tica genera el  lenguaje: \Maroon{$\{a^{n}b^{n}c^{n}~|~n=1,2,\ldots\}.$}
+
+
+\LINE
+
+Inicialmente tenemos dos posibilidades:
+
+{ \[ S \Longrightarrow abc, \quad\quad  S \Longrightarrow aXbc\]}
+
+Con la primera generamos la palabra \vm{abc}.
+
+ Si seguimos la segunda opción, sólo se puede seguir cómo:
+
+
+
+\[ aXbc \Longrightarrow  abXc \Longrightarrow  abYbcc \Longrightarrow  aYbbcc \]
+\black
+
+\end{slide}
+
+
+
+\begin{slide}{Lenguaje Generado: $\White{\{a^{n}b^{n}c^{n}~|~n=1,2,\ldots\}}$}
+
+$
+\begin{array}{llll}
+S \rightarrow abc~~~& S \rightarrow  aXbc~~~&Xb \rightarrow  bX~~~& Xc \rightarrow  Ybcc  \\
+    bY \rightarrow  Yb ~~~&  aY \rightarrow  aaX ~~~& aY \rightarrow  aa & ~~
+\end{array}
+$
+
+
+Ya tenemos \vm{abc}.
+
+
+\LINE
+\scriptsize
+
+ Habíamos generado también: \vm{aYbbcc}. En este momento podemos aplicar dos reglas:
+
+\begin{itemize}
+\item\mbox{} $aY \rightarrow  aa$\black,  en  cuyo caso producimos  $aabbcc = a^{2}b^{2}c^{2} \in  L(G)$
+
+\item\mbox{} $aY \rightarrow  aaX$\black, en cuyo caso producimos  $aaXbbcc$
+\end{itemize}
+
+A partir de \vm{aaXbbcc} repetimos el proceso: sólo se puede mover la \vm{X} a la derecha hasta la frontera
+\vm{b-c}. Entonces se añade una \vm{b} y una \vm{c} y se cambia \vm{X} por \vm{Y}.
+
+Después, se mueve la \vm{Y} a la izquierda hasta que encuentra la frontera \vm{a-b}. Entonces, tiene dos opciones:
+añadir sólo \vm{a}, obteniendo la siguiente palabra, o  \vm{aX} con lo que se vuelven a generar las otras palabras.
+
+\end{slide}
+
+
+\begin{slide}{Jerarqu\'{\i}a de Chomsky}
+
+
+
+
+\begin{itemize}
+\item\mbox{} \Maroon{\bf  Tipo 0}   Cualquier gram\'{a}tica. Sin
+restricciones. \alert{Lenguajes recursivamente enumerables}.
+
+\item\mbox{}  \Maroon{\bf Tipo 1}   Si todas las producciones tienen la
+forma
+
+{
+\[ \alpha _{1}A\alpha _{2} \rightarrow  \alpha _{1}\beta \alpha
+_{2}\]
+}
+
+\noindent
+donde { $\alpha _{1},\alpha _{2},\beta \in (V\cup T)^{*}, A\in V,
+\mbox{\black y } \beta \neq \epsilon$}, excepto posiblemente la regla
+{ $S \rightarrow  \epsilon$} (cuando se necesite generar la palabra vacía), en cuyo caso { $S$} no aparece a la
+derecha de las reglas. \alert{Lenguajes dependientes del contexto}.
+
+\end{itemize}
+
+\end{slide}
+
+
+\begin{slide}{Jerarqu\'{\i}a de Chomsky}
+
+\begin{itemize}
+\item\mbox{}  \Maroon{\bf  Tipo 2}   Si cualquier producci\'{o}n tiene la
+forma
+
+{
+\[ A \rightarrow  \alpha \]
+}
+
+\noindent
+donde { $A\in V, \alpha \in (V\cup T)^{*}$}.
+
+\alert{Lenguajes Independientes del Contexto}
+
+\item\mbox{}  \Maroon{\bf Tipo 3}   Si toda regla tiene la forma
+
+{
+\[ A \rightarrow  uB\hbox{ \black \'{o} }A \rightarrow  u\]
+}
+
+\noindent
+donde { $u\in T^{*}$} y { $A,B\in V$}.
+
+\alert{Lenguajes Regulares}
+\end{itemize}
+\end{slide}
+
+
+\begin{slide}{Clases de Lenguajes}
+
+
+\vspace{0.7cm}
+
+Un lenguaje se dice que es de \alert{tipo} { $i$} ({ $i=0,1,2,3$}) si y solo si
+es  generado  por
+una gram\'{a}tica de tipo { $i$}.
+
+La clase o familia de lenguajes de
+tipo { $i$} se  denota  por
+{ ${\mathcal L}_{i}$}.
+
+\vspace{0.3cm}
+
+
+\noindent
+\Maroon{{\bf Propiedad}}
+
+{
+\[ {\mathcal L}_{3} \subseteq  {\mathcal L}_{2}
+\subseteq  {\mathcal L}_{1} \subseteq  {\mathcal L}_{0}\]
+}
+
+\psset{fillstyle=solid,fillcolor=otro,labelsep=1.5pt}
+\pspicture(10,4)
+\psellipse(5,2.7)(2.7,1.7)
+\psellipse[fillcolor=lyellow](5,2.7)(2.1,1.3)
+\psellipse[fillcolor=lred](5,2.7)(1.5,0.9)
+\psellipse[fillcolor=lgreen](5,2.7)(0.9,0.5)
+
+
+
+\rput(7.4,2.7){${\mathcal L}_{0}$}
+\rput(6.8,2.7){${\mathcal L}_{1}$}
+\rput(6.15,2.7){${\mathcal L}_{2}$}
+\rput(5.4,2.7){${\mathcal L}_{3}$}
+\endpspicture
+\end{slide}
+
+
+{
+\begin{slide}{Ejercicios}
+
+Demostrar que la gram\'{a}tica
+
+{
+\[
+G = (\{S\},\{a,b\},\{S \rightarrow  \epsilon , S \rightarrow \hbox{ aSb}\},S)
+\]}
+\noindent
+genera el lenguaje
+{ $
+L = \{a^{i}b^{i}~|~i=0,1,2,\ldots\}
+$}
+
+\LINE
+
+\gray
+\pause 
+
+{Inicialmente tenemos dos opciones:
+{ \[ S \Rightarrow \epsilon, \quad\quad S\Rightarrow aSb \]}
+}
+
+\pause 
+
+{
+Con eso generamos la palabra vac\'{\i}a, o continuamos generando. Otra vez hay dos opciones:}
+
+{
+ { $S \Rightarrow aSb \Rightarrow ab , \quad\quad S\Rightarrow aSb \Rightarrow aaSbb $
+}
+}
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{Ejercicios}
+
+Demostrar que la gram\'{a}tica
+
+{
+\[
+G = (\{S\},\{a,b\},\{S \rightarrow  \epsilon , S \rightarrow \hbox{ aSb}\},S)
+\]}
+\noindent
+genera el lenguaje
+{ $
+L = \{a^{i}b^{i}~|~i=0,1,2,\ldots\}
+$}
+
+\LINE
+
+\gray
+ \small
+Si seguimos este procedimiento, nos encontramos que podemos ir generando todas
+las palabras de la forma { $a^{i}b^{i}$}, y siempre nos queda la palabra
+{ $a^{i}Sb^{i}$}
+para seguir generando las palabras de mayor longitud.
+
+\vspace{4mm}
+\pause {
+Por otra parte, estas son las \'unicas palabras que se pueden generar.
+}
+
+
+\end{slide}
+}
+
+
+
+{
+\begin{slide}{Ejercicios}
+
+
+
+Encontrar el lenguaje generado por la gram\'{a}tica { $G = (\{A,B,C\},\{a,b\},P,S)$} donde { $P$}
+contiene las siguientes producciones
+\only<1>{
+\begin{center}
+
+$
+\begin{array}{lll}
+S \rightarrow aAB~~~&bB \rightarrow  a~~~& Ab \rightarrow  SBb ~~~\\
+Aa \rightarrow SaB~~~&B \rightarrow  SA~~~ &B \rightarrow  ab
+\end{array}
+$
+\end{center}
+}
+
+\only<2-| handout:0>{
+\begin{center}
+$
+\begin{array}{lll}
+{\red S} \rightarrow a{\red A}B~~~&bB \rightarrow  a~~~& {\red A}b \rightarrow  {\red S}Bb ~~~\\
+{\red A}a \rightarrow {\red S}aB~~~&B \rightarrow  SA~~~ &B \rightarrow  ab
+\end{array}
+$
+\end{center}
+\LINE}
+
+\only<2->{
+{\small \gray El resultado es el {\red Lenguaje vac\'{\i}o}: nunca se puede llegar a generar
+una palabra con s\'{\i}mbolos terminales. Siempre que se sustituye { $S$} aparece { $A$},
+y siempre que se sustituye { $A$} aparece { $S$}.
+}
+}
+
+
+\end{slide}
+}
+
+
+\begin{slide}{Ejercicios}
+
+{\scriptsize Encontrar una gram\'{a}tica  independiente  del  contexto  para  generar  cada  uno  de  los
+siguientes lenguajes
+}
+
+{\small
+\begin{enumerate}
+\item\mbox{} $L = \{a^{i}b^{j}~|~i,j\in {\mathbb N}, i \leq j\}$
+
+\item\mbox{}   $L = \{a^{i}b^{j}a^{j}b^{i}~|~i,j\in {\Nats}\}$
+
+\item\mbox{}  $L = \{a^{i}b^{i}a^{j}b^{j}~|~i,j\in {\Nats}\}$
+
+
+
+
+
+\item\mbox{}  $L = \{a^{i}b^{i}~|~i\in {\Nats}\} \cup  \{b^{i}a^{i}~|~i\in {\Nats}\}$
+\item\mbox{}  $ L = \{uu^{-1}~|~u\in \{a,b\}^{*}\}$
+\item\mbox{}  $ L = \{a^{i}b^{j}c^{i+j}~|~i,j\in {\Nats}\}$
+\end{enumerate}
+}
+\noindent
+{\scriptsize donde { ${\Nats}$} es el conjunto de los n\'{u}meros naturales incluyendo el { 0}.}
+
+\end{slide}
+
+{
+\begin{slide}{$\White{L = \{a^{i}b^{j}~|~i,j\in {\Nats}, i \leq j\}}$}
+
+
+\[ S \rightarrow aSb \]
+
+\[ S \rightarrow \epsilon \]
+
+\pause 
+{
+\[ S\rightarrow Sb \]
+}
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{$\White{ L = \{a^{i}b^{j}a^{j}b^{i}~|~i,j\in {\Nats}\}}$}
+
+Este lenguaje es generado por la siguiente gramática:
+
+\only<2->{ 
+\[  S \rightarrow aSb\]
+}
+\only<2->{
+\[  S \rightarrow B, \quad B\rightarrow bBa, \quad B\rightarrow \epsilon \]
+}
+
+
+
+\end{slide}
+}
+
+{
+\begin{slide}{$\White{L = \{a^{i}b^{i}a^{j}b^{j}~|~i,j\in {\Nats}\}}$}
+
+Podemos generar { $ \{a^{i}b^{i}~|~i\in {\Nats}\}$} con:
+
+\only<2->{
+ \[ S_1 \rightarrow aS_1b, \quad S_1 \rightarrow \epsilon\]
+}
+
+\black
+
+
+
+\only<3->{ El lenguaje { $L$} se puede generar añadiendo:
+\[  S \rightarrow S_1S_1 \]
+siendo { $S$} el símbolo inicial.
+}
+
+
+
+\end{slide}
+}
+
+\begin{slide}{$\White{L = \{a^{\yellow i}b^{\color{orange} j}a^{\yellow i}b^{\color{orange} j}~|~i,j\in {\Nats}\}}$}
+
+\pause
+
+¡No se puede hacer con una gramática independiente del contexto!
+
+
+
+\end{slide}
+
+
+{
+\begin{slide}{ $\White{L = \{a^{i}b^{i}~|~i\in {\Nats}\} \cup  \{b^{i}a^{i}~|~i\in {\Nats}\}}$}
+\only<2->{
+Podemos generar { $ \{a^{i}b^{i}~|~i\in {\Nats}\}$} con:
+ \[ S_1 \rightarrow aS_1b, \quad S_1 \rightarrow \epsilon\]
+\black y  { $\{b^{i}a^{i}~|~i\in {\Nats}\}$} con
+ \[ S_2 \rightarrow bS_2a, \quad S_2 \rightarrow \epsilon\]
+}
+
+\black
+
+
+
+\only<3->{ El lenguaje { $L$} se puede generar añadiendo:
+\[  S \rightarrow S_1, \quad S \rightarrow S_2 \]
+siendo { $S$} el símbolo inicial.
+}
+
+
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{$ \White{L = \{uu^{-1}~|~u\in \{a,b\}^{*}\}}$ }
+
+Este lenguaje se genera con la gramática:
+\pause 
+
+{
+ \[ S \rightarrow aSa, \quad     S \rightarrow bSb,     \quad S \rightarrow \epsilon\]
+}
+
+
+
+
+
+\end{slide}
+}
+
+
+{
+\begin{slide}{ $\White{ L = \{a^{i}b^{j}c^{i+j}~|~i,j\in {\Nats}\}}$}
+
+Este lenguaje se genera con la gramática:
+\pause 
+{
+ \[ S \rightarrow aSc, \quad     S \rightarrow B,\]
+\[    B \rightarrow bBc, \quad    B \rightarrow \epsilon\]
+}
+
+
+
+
+
+\end{slide}
+}
+
+
+{
+
+\begin{slide}{Ejercicios}
+
+
+ {\small
+ Determinar si la gram\'{a}tica { $G = (\{S,A,B\},\{a,b,c,d\},P,S)$} donde { $P$} es el conjunto de
+reglas de producci\'{o}n:
+\begin{center}
+
+$
+\begin{array}{lll}
+S \rightarrow  AB~~~& A \rightarrow  Ab~~~& A \rightarrow  a \\
+
+B \rightarrow  cB~~~& B \rightarrow  d &
+\end{array}
+$
+\end{center}
+\noindent
+\black
+genera un lenguaje de tipo 3.
+
+\pause 
+
+{\gray
+{
+Esta gram\'atica genera el lenguaje: { $\{ab^ic^jd \st i,j \in \Nats\}$}}
+
+\vspace{3mm}
+\gray
+\pause { Y este lenguaje se puede generar mediante la gram\'atica:}
+
+\vspace{3mm}
+ {
+{ $S\rightarrow  aB, \quad B \rightarrow bB, \quad B \rightarrow C,   \quad C \rightarrow cC,   \quad  C  \rightarrow d$}
+}
+
+{
+Como esta gram\'atica es de tipo 3, el lenguaje lo es.
+}
+}
+
+
+}
+\end{slide}
+}
+\end{document}
